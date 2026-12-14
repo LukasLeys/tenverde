@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Icon } from '@/components/Blatt';
-import { KontaktBluete, Kriterien, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
+import { KontaktBluete, Kriterien, Kundenprojekte, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
-import { inhalt } from '@/lib/inhalt';
+import { inhalt, sichtbareKundenprojekte } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
 import { pfad } from '@/lib/routen';
 
@@ -15,6 +15,7 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
   const sprache = await spracheAus(params);
   const t = inhalt(sprache);
   const s = t.start;
+  const kunden = sichtbareKundenprojekte(t.kundenprojekte);
 
   return (
     <>
@@ -46,6 +47,21 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
         </div>
         <Projekte projekte={t.projekte} neuerTab={t.ui.neuerTab} websiteFolgt={s.websiteFolgt} />
       </section>
+
+      {kunden.length > 0 ? (
+        <section className="section wrap" id="kunden" aria-labelledby="kunden-title">
+          <div className="section__head" data-calm="">
+            <Leuchtwort as="h2" id="kunden-title">
+              {s.kundenH2}
+            </Leuchtwort>
+            <p className="lead">{s.kundenLead}</p>
+          </div>
+          <Kundenprojekte liste={kunden} neuerTab={t.ui.neuerTab} marke={s.kundenMarke} />
+          <div className="kunden__links" data-calm="">
+            <WeiterLink href={pfad('bauen', sprache)}>{s.kundenCta}</WeiterLink>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section wrap" id="strategie" aria-labelledby="strategie-title">
         <div className="section__head" data-calm="">

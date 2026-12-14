@@ -1020,6 +1020,34 @@ p { margin: 0; }
 .timeline a span { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: rgba(134, 232, 223, 0.5); }
 .timeline a:hover { color: var(--bloom); }
 .timeline li.is-pruefen::before { background: transparent; box-shadow: 0 0 0 1px var(--lilac) inset, 0 0 12px rgba(187, 168, 244, 0.5); }
+/* Kundenprojekte: Lebenslauf-Ader mit Knoten in der Artfarbe des Projekts */
+.timeline--kunden { max-width: 58rem; }
+.timeline--kunden li { --c: var(--cyan); }
+.timeline--kunden li.kunde--moss { --c: var(--moss); }
+.timeline--kunden li.kunde--lilac { --c: var(--lilac); }
+.timeline--kunden li.kunde--ice { --c: var(--ice); }
+.timeline--kunden li::before {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--c) 18%, transparent), 0 0 18px color-mix(in oklab, var(--c) 85%, transparent);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.timeline--kunden li:hover::before,
+.timeline--kunden li:focus-within::before,
+.timeline--kunden li.is-lit::before {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--c) 28%, transparent), 0 0 30px var(--c);
+}
+.timeline--kunden li.is-pruefen::before { background: transparent; box-shadow: 0 0 0 1px var(--c) inset, 0 0 12px color-mix(in oklab, var(--c) 50%, transparent); }
+.timeline--kunden h3 { color: var(--head); transition: color 0.5s var(--ease), text-shadow 0.5s var(--ease); }
+.timeline--kunden li:hover h3,
+.timeline--kunden li:focus-within h3 { color: var(--bloom); text-shadow: 0 0 24px color-mix(in oklab, var(--c) 60%, transparent); }
+.timeline--kunden .timeline__body > p:not(.kunde__wer):not(.pruefen) { margin-top: 0.75rem; }
+.timeline--kunden .kunde__wer { margin-top: 0.35rem; color: var(--text-3); }
+.timeline--kunden a { color: var(--c); }
+.timeline--kunden a span { text-decoration-color: color-mix(in oklab, var(--c) 50%, transparent); }
+.timeline--kunden a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.timeline--kunden .pruefen { display: table; }
+.kunden__links { margin-top: 1rem; }
+
 .pruefen {
   display: inline-block;
   margin-top: 0.6rem;

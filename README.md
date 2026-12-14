@@ -29,6 +29,10 @@ node tools/pruefe-seiten.mjs http://localhost:3200 --shots <ordner>   # alle Sei
 
 Stationen mit `pruefen: true` in `lib/inhalt.ts` stammen aus öffentlichen Profilen und sind noch nicht bestätigt. Live werden sie nicht gezeigt. Mit `TENVERDE_VORSCHAU=1` erscheinen sie markiert, zum Durchsehen. Nach Bestätigung `pruefen` entfernen.
 
+## Kundenprojekte
+
+`kundenprojekte` in `lib/inhalt.ts`. Jedes Projekt geht einzeln live, je nach Zustimmung des Kunden: `freigabe: 'offen'` nur in der Vorschau, `'anonym'` live mit Umschreibung statt Namen, `'namentlich'` live mit Name und Link. Einträge mit `beispiel: true` sind Entwurfsbeispiele und erscheinen nie live. Solange kein echtes Projekt freigegeben ist, fehlt der Abschnitt „Für Kunden gebaut“ auf der Startseite.
+
 ## Betrieb
 
 - Live: https://tenverde.vercel.app (Vercel-Projekt `tenverde`, Team NeoJuris). Jeder Push auf `main` wird automatisch ausgeliefert.

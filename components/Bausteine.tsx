@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import lukasLeys from '@/bilder/lukas-leys.jpg';
-import { ADRESSE, EMAIL, TELEFON, inhalt, type Kriterium, type Projekt } from '@/lib/inhalt';
+import { ADRESSE, EMAIL, TELEFON, inhalt, type Kriterium, type Kundenprojekt, type Projekt } from '@/lib/inhalt';
 import { istSprache, type Sprache } from '@/lib/routen';
 import { notFound } from 'next/navigation';
 import { Icon } from './Blatt';
@@ -69,6 +69,44 @@ export function Projekte({ projekte, neuerTab, websiteFolgt }: { projekte: Proje
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Kundenprojekte als Wurzelstrang: Jahr links, Ader mit Knoten in der Artfarbe, rechts Kunde, Feld und Werk. */
+export function Kundenprojekte({
+  liste,
+  neuerTab,
+  marke,
+}: {
+  liste: Kundenprojekt[];
+  neuerTab: string;
+  marke: Record<Kundenprojekt['freigabe'], string>;
+}) {
+  return (
+    <ol className="timeline timeline--kunden" data-calm="" data-anchor="">
+      {liste.map((k, i) => {
+        const mitName = k.freigabe === 'namentlich';
+        return (
+          <li key={k.kunde} className={`kunde--${k.farbe}${k.freigabe === 'offen' ? ' is-pruefen' : ''}`} data-bloom="">
+            <p className="timeline__zeit">{k.jahr !== liste[i - 1]?.jahr ? k.jahr : ''}</p>
+            <div className="timeline__body">
+              <div className="growth__kopf">
+                <h3>{mitName ? k.kunde : k.umschreibung}</h3>
+                <span className="pille">{k.feld}</span>
+              </div>
+              {mitName ? <p className="kunde__wer">{k.umschreibung}</p> : null}
+              <p>{k.text}</p>
+              {mitName && k.url ? (
+                <ExternerLink href={k.url} neuerTab={neuerTab}>
+                  {k.anzeige ?? k.url}
+                </ExternerLink>
+              ) : null}
+              {k.beispiel ? <p className="pruefen">{marke[k.freigabe]}</p> : null}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

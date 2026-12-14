@@ -35,6 +35,28 @@ export type Projekt = {
 
 export type Kriterium = { k: string; v: string };
 
+/**
+ * Projekt, das wir für einen Kunden gebaut haben. Jedes geht einzeln live, sobald der Kunde zustimmt:
+ * 'offen' nur in der Vorschau, 'anonym' live ohne Namen (nur Umschreibung), 'namentlich' live mit Name und Link.
+ */
+export type Kundenprojekt = {
+  /** Name des Kunden, sichtbar erst ab Freigabe 'namentlich'. */
+  kunde: string;
+  /** Umschreibung ohne Namen, z. B. „Rechtsanwaltskanzlei in Wien“. */
+  umschreibung: string;
+  feld: string;
+  jahr: string;
+  /** Was wir gebaut haben, in ein bis zwei Sätzen. */
+  text: string;
+  /** Nur bei 'namentlich' gezeigt. */
+  url?: string;
+  anzeige?: string;
+  farbe: 'cyan' | 'moss' | 'lilac' | 'ice';
+  freigabe: 'offen' | 'anonym' | 'namentlich';
+  /** Erfundenes Beispiel für den Entwurf. Erscheint nie live, nur mit TENVERDE_VORSCHAU=1. */
+  beispiel?: boolean;
+};
+
 export type Station = {
   zeit?: string;
   titel: string;
@@ -97,6 +119,15 @@ const de = {
     projekteH2: 'Unsere Projekte',
     projekteLead: 'Software für Recht, Immobilien und Unternehmen, dazu ein Podcast über Krypto. Alles liegt unter dem Dach von tenverde.',
     websiteFolgt: 'Website folgt',
+    kundenH2: 'Für Kunden gebaut',
+    kundenLead:
+      'Wir entwickeln auch im Auftrag: Software und KI für Kanzleien, Unternehmen und die Immobilienbranche. Hier zeigen wir die Projekte, die wir zeigen dürfen. Die Liste wächst mit jeder Freigabe.',
+    kundenCta: 'Mit uns bauen',
+    kundenMarke: {
+      offen: 'Beispiel, noch nicht freigegeben (nur Vorschau)',
+      anonym: 'Beispiel, freigegeben ohne Namen',
+      namentlich: 'Beispiel, freigegeben mit Namen',
+    },
     strategieH2: 'Wo wir investieren',
     strategieLead:
       'tenverde investiert eigenes Kapital und hält langfristig. Wir entscheiden selbst und schnell, ohne Fonds und ohne Komitee.',
@@ -158,6 +189,43 @@ const de = {
       text: 'Der Krypto-Podcast aus Wien. Bitcoin, Blockchain und Kryptoökonomie verständlich eingeordnet.',
     },
   ] satisfies Projekt[],
+
+  // Kundenprojekte: vorerst nur Beispiele, damit der Entwurf in der Vorschau sichtbar ist. Live erscheint der Abschnitt
+  // erst, wenn hier ein echtes Projekt mit Freigabe 'anonym' oder 'namentlich' steht.
+  kundenprojekte: [
+    {
+      kunde: 'Muster Rechtsanwälte',
+      umschreibung: 'Rechtsanwaltskanzlei in Wien',
+      feld: 'Legal Tech',
+      jahr: '2026',
+      text: 'Ein KI-Assistent, der eingehende Schriftsätze ordnet, Fristen erkennt und Antworten vorbereitet.',
+      url: 'https://example.com',
+      anzeige: 'example.com',
+      farbe: 'cyan',
+      freigabe: 'namentlich',
+      beispiel: true,
+    },
+    {
+      kunde: 'Muster Hausverwaltung',
+      umschreibung: 'Hausverwaltung in Innsbruck',
+      feld: 'PropTech',
+      jahr: '2026',
+      text: 'Ein Portal, über das Mieter Schäden melden und Eigentümer den Stand jeder Meldung sehen.',
+      farbe: 'moss',
+      freigabe: 'anonym',
+      beispiel: true,
+    },
+    {
+      kunde: 'Muster Handel',
+      umschreibung: 'Handelsunternehmen in Tirol',
+      feld: 'Automatisierung',
+      jahr: '2025',
+      text: 'Eine Anwendung, die Bestellungen aus E-Mails liest und direkt in die Warenwirtschaft überträgt.',
+      farbe: 'lilac',
+      freigabe: 'offen',
+      beispiel: true,
+    },
+  ] as Kundenprojekt[],
 
   startups: {
     titel: 'Startup-Beteiligungen',
@@ -407,6 +475,15 @@ const en: Inhalt = {
     projekteH2: 'Our projects',
     projekteLead: 'Software for law, real estate and businesses, plus a podcast about crypto. All of it sits under the tenverde roof.',
     websiteFolgt: 'Website coming soon',
+    kundenH2: 'Built for clients',
+    kundenLead:
+      'We also build on commission: software and AI for law firms, businesses and the real estate sector. This is where we show the projects we are allowed to show. The list grows with every approval.',
+    kundenCta: 'Build with us',
+    kundenMarke: {
+      offen: 'Example, not yet approved (preview only)',
+      anonym: 'Example, approved without name',
+      namentlich: 'Example, approved with name',
+    },
     strategieH2: 'Where we invest',
     strategieLead: 'tenverde invests its own capital and holds for the long term. We decide ourselves and quickly, with no fund and no committee.',
     startupsH3: 'Startups at\npre-seed and seed',
@@ -431,6 +508,12 @@ const en: Inhalt = {
     { ...de.projekte[1], feld: 'Property management', text: 'AI agent for real estate in Austria. Keeps an eye on property, market and law, spots opportunities and sends timely reminders. For owners, landlords, agents and investors.' },
     { ...de.projekte[2], feld: 'HR tech', text: 'AI applications for businesses. Automating workflows that still run by hand today.' },
     { ...de.projekte[3], feld: 'Podcast', text: 'The crypto podcast from Vienna. Bitcoin, blockchain and the crypto economy explained clearly.' },
+  ],
+
+  kundenprojekte: [
+    { ...de.kundenprojekte[0], umschreibung: 'Law firm in Vienna', text: 'An AI assistant that sorts incoming pleadings, spots deadlines and prepares replies.' },
+    { ...de.kundenprojekte[1], umschreibung: 'Property management firm in Innsbruck', text: 'A portal where tenants report damage and owners see the status of every report.' },
+    { ...de.kundenprojekte[2], umschreibung: 'Retail business in Tyrol', feld: 'Automation', text: 'An application that reads orders from emails and transfers them straight into the inventory system.' },
   ],
 
   startups: {
@@ -593,3 +676,9 @@ export function inhalt(sprache: Sprache): Inhalt {
 
 /** Unbestätigte Lebenslaufstationen nur in der Vorschau zeigen (TENVERDE_VORSCHAU=1), nie live. */
 export const ZEIGE_UNBESTAETIGT = process.env.TENVERDE_VORSCHAU === '1';
+
+/** Kundenprojekte, die gezeigt werden dürfen: live nur freigegebene echte, in der Vorschau alle. */
+export function sichtbareKundenprojekte(liste: Kundenprojekt[]): Kundenprojekt[] {
+  if (ZEIGE_UNBESTAETIGT) return liste;
+  return liste.filter((k) => k.freigabe !== 'offen' && !k.beispiel);
+}
