@@ -35,7 +35,7 @@ export type Projekt = {
 
 /** Eine Arbeit für Kunden oder ein Produkt, anonymisiert: ohne Namen, Logos und Gesichter. */
 export type Arbeit = {
-  /** Bild: public/werkstatt/<stufe>/<id>.jpg, aufgenommen mit tools/werkstatt-bilder.mjs */
+  /** Bild: public/werkstatt/<id>.jpg, aufgenommen mit tools/werkstatt-bilder.mjs */
   id: string;
   art: string;
   titel: string;
@@ -112,8 +112,6 @@ const de = {
     werkstattWeiter: 'Nächste Arbeit',
     werkstattVon: 'von',
     werkstattAnonym: 'anonymisiert',
-    werkstattStufen: ['Namen weg', 'Texte weich', 'Nur Form'],
-    werkstattStufeLabel: 'Vorschau, Stufe der Anonymisierung',
     websiteFolgt: 'Website folgt',
     strategieH2: 'Wo wir investieren',
     strategieLead:
@@ -454,8 +452,6 @@ const en: Inhalt = {
     werkstattWeiter: 'Next work',
     werkstattVon: 'of',
     werkstattAnonym: 'anonymised',
-    werkstattStufen: ['Names removed', 'Text blurred', 'Shapes only'],
-    werkstattStufeLabel: 'Preview, level of anonymisation',
     websiteFolgt: 'Website coming soon',
     strategieH2: 'Where we invest',
     strategieLead: 'tenverde invests its own capital and holds for the long term. We decide ourselves and quickly, with no fund and no committee.',

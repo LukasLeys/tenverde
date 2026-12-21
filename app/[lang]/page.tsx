@@ -56,10 +56,7 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
             weiter: s.werkstattWeiter,
             von: s.werkstattVon,
             anonym: s.werkstattAnonym,
-            stufen: s.werkstattStufen,
-            stufeLabel: s.werkstattStufeLabel,
           }}
-          stufeWaehlbar={process.env.VERCEL_ENV !== 'production'}
           kopf={
             <div className="section__head" data-calm="">
               <Leuchtwort as="h2" id="werkstatt-title">

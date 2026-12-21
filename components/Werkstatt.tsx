@@ -5,9 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Arbeit } from '@/lib/inhalt';
 import { Icon } from './Blatt';
 
-type Texte = { zurueck: string; weiter: string; von: string; anonym: string; stufen: string[]; stufeLabel: string };
-
-const STUFEN = ['a', 'b', 'c'] as const;
+type Texte = { zurueck: string; weiter: string; von: string; anonym: string; };
 
 function farbe(art: string) {
   if (art === 'Website') return 'cyan';
@@ -22,17 +20,13 @@ export function Werkstatt({
   arbeiten,
   texte,
   kopf,
-  stufeWaehlbar,
 }: {
   arbeiten: Arbeit[];
   texte: Texte;
   kopf: React.ReactNode;
-  /** Nur in der Vorschau: zwischen den Stufen der Anonymisierung umschalten. */
-  stufeWaehlbar?: boolean;
 }) {
   const bahn = useRef<HTMLUListElement>(null);
   const [aktiv, setAktiv] = useState(0);
-  const [stufe, setStufe] = useState<(typeof STUFEN)[number]>('b');
 
   const schritt = useCallback(() => {
     const el = bahn.current;
@@ -81,16 +75,6 @@ export function Werkstatt({
           </button>
         </div>
       </div>
-      {stufeWaehlbar ? (
-        <div className="werkstatt__stufen" role="group" aria-label={texte.stufeLabel}>
-          <span>{texte.stufeLabel}</span>
-          {STUFEN.map((s, i) => (
-            <button key={s} type="button" aria-pressed={stufe === s} onClick={() => setStufe(s)}>
-              {texte.stufen[i]}
-            </button>
-          ))}
-        </div>
-      ) : null}
       <ul className="werkstatt__bahn" ref={bahn} tabIndex={0} onKeyDown={tasten} aria-label={texte.weiter}>
         {arbeiten.map((a, i) => (
           <li
@@ -108,7 +92,7 @@ export function Werkstatt({
                 <span>{texte.anonym}</span>
               </div>
               <Image
-                src={`/werkstatt/${stufe}/${a.id}.jpg`}
+                src={`/werkstatt/${a.id}.jpg`}
                 width={1800}
                 height={1125}
                 alt={`${a.art}: ${a.titel} (${texte.anonym})`}
