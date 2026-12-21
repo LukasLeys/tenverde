@@ -1179,6 +1179,8 @@ p { margin: 0; }
 
 /* Trieb am Ende der Hauptüberschrift: Knoten und Blatt wachsen aus dem letzten Buchstaben */
 .w--trieb { position: relative; }
+/* Platz für den Trieb am Zeilenende, sonst ragt er am Handy über den Rand */
+:is(h1, h2):has(.trieb) { padding-right: 0.6em; }
 .trieb {
   display: block;
   /* Absolut am letzten Wort: nimmt weder Breite noch Zeilenhöhe ein, der Umbruch bleibt wie ohne Trieb */
