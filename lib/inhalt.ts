@@ -2,6 +2,16 @@ import type { StaticImageData } from 'next/image';
 import logoImmobily from '@/bilder/projekte/immobily.png';
 import logoKryptologen from '@/bilder/projekte/kryptologen.png';
 import logoNeojuris from '@/bilder/projekte/neojuris.png';
+import bildBetrieb from '@/bilder/werkstatt/betrieb.jpg';
+import bildFoerderfinder from '@/bilder/werkstatt/foerderfinder.jpg';
+import bildGeschenk from '@/bilder/werkstatt/geschenk.jpg';
+import bildGruppe from '@/bilder/werkstatt/gruppe.jpg';
+import bildHof from '@/bilder/werkstatt/hof.jpg';
+import bildKanzlei from '@/bilder/werkstatt/kanzlei.jpg';
+import bildKarte from '@/bilder/werkstatt/karte.jpg';
+import bildMarke from '@/bilder/werkstatt/marke.jpg';
+import bildVerein from '@/bilder/werkstatt/verein.jpg';
+import bildVertraege from '@/bilder/werkstatt/vertraege.jpg';
 import type { Seite, Sprache } from './routen';
 
 export type NavEintrag = { seite: Seite; text: string };
@@ -33,6 +43,15 @@ export type Projekt = {
   text: string;
 };
 
+/** Eine Arbeit für Kunden oder ein Produkt, anonymisiert: ohne Namen, Logos und Gesichter. */
+export type Arbeit = {
+  id: string;
+  bild: StaticImageData;
+  art: string;
+  titel: string;
+  text: string;
+};
+
 export type Kriterium = { k: string; v: string };
 
 export type Station = {
@@ -53,10 +72,10 @@ function mailto(betreff: string, text?: string) {
 
 const de = {
   meta: {
-    titel: 'tenverde GmbH · Beteiligungen, Startups und Immobilien in Innsbruck und Wien',
+    titel: 'tenverde GmbH · Wir bauen Software und investieren in Startups und Immobilien',
     kurz: 'tenverde',
     beschreibung:
-      'tenverde ist eine Software- und Beteiligungsgesellschaft mit Sitz in Innsbruck, Tirol. Eigene Softwareprodukte, frühe Beteiligungen an Startups und Immobilien im Raum Innsbruck und Wien.',
+      'tenverde ist eine Software- und Beteiligungsgesellschaft aus Innsbruck. Wir bauen Websites, Apps und Software für eigene Unternehmen und für Kunden und investieren in Startups und Immobilien in Innsbruck und Wien.',
   },
   ui: {
     skip: 'Zum Inhalt springen',
@@ -76,26 +95,33 @@ const de = {
   },
   nav: [
     { seite: 'strategie', text: 'Strategie' },
-    { seite: 'ankaufsprofil', text: 'Ankaufsprofil' },
     { seite: 'bauen', text: 'Projekte bauen' },
+    { seite: 'ankaufsprofil', text: 'Ankaufsprofil' },
     { seite: 'ueber', text: 'Über uns' },
     { seite: 'kontakt', text: 'Kontakt' },
   ] as NavEintrag[],
   fuss: {
     impressum: 'Impressum',
     datenschutz: 'Datenschutz',
-    zeile: 'Beteiligungen, Startups und Immobilien. Innsbruck und Wien.',
+    zeile: 'Wir bauen Software und investieren in Startups und Immobilien. Innsbruck und Wien.',
   },
 
   start: {
     // Geschütztes Leerzeichen hält „die wachsen.“ zusammen: Umbruch wie im Entwurf.
-    h1: 'Wir investieren in Dinge, die\u00A0wachsen.',
+    h1: 'Wir bauen und investieren. In Dinge, die\u00A0wachsen.',
     lead:
-      'tenverde ist eine Software- und Beteiligungsgesellschaft mit Sitz in Innsbruck, Tirol. Wir entwickeln Softwareprodukte, bauen daraus Unternehmen auf, beteiligen uns früh an Startups und investieren in Immobilien im Raum Innsbruck und Wien.',
-    cta1: 'Was wir suchen',
-    cta2: 'Kontakt aufnehmen',
+      'tenverde ist eine Software- und Beteiligungsgesellschaft aus Innsbruck. Wir bauen Websites, Apps und Software, für unsere eigenen Unternehmen und für Kunden. Und wir investieren in Startups und Immobilien in Innsbruck und Wien.',
+    cta1: 'Projekt anfragen',
+    cta2: 'Was wir suchen',
     projekteH2: 'Unsere Projekte',
-    projekteLead: 'Software für Recht, Immobilien und Unternehmen, dazu ein Podcast über Krypto. Alles liegt unter dem Dach von tenverde.',
+    projekteLead: 'Unternehmen, die wir selbst aufbauen: Software für Recht, Immobilien und Unternehmen, dazu ein Podcast über Krypto.',
+    werkstattH2: 'Was wir zuletzt gebaut haben',
+    werkstattLead:
+      'Websites, Apps und Software aus den letzten Monaten, für Kanzleien, Marken, Vereine und Betriebe. Namen, Logos und Gesichter haben wir unkenntlich gemacht.',
+    werkstattZurueck: 'Vorherige Arbeit',
+    werkstattWeiter: 'Nächste Arbeit',
+    werkstattVon: 'von',
+    werkstattAnonym: 'anonymisiert',
     websiteFolgt: 'Website folgt',
     strategieH2: 'Wo wir investieren',
     strategieLead:
@@ -107,13 +133,13 @@ const de = {
     immoText: 'Wir suchen vor allem Wohnungen mit 1 bis 5 Zimmern, bevorzugt Neubau. Immobilien, die sich für Airbnb eignen, immer gern.',
     zurStrategie: 'Strategie lesen',
     zumProfil: 'Zum Ankaufsprofil',
-    bauenH2: 'Wir entwickeln gern mit.',
+    bauenH2: 'Sie haben eine Idee? Wir bauen sie.',
     bauenText:
-      'Neben dem Investieren entwickeln wir selbst Projekte. Wenn Sie etwas aufbauen wollen und dafür Partner suchen, die mit anpacken, melden Sie sich. Wir schauen uns Ihr Projekt gemeinsam an.',
-    bauenCta: 'Projekt vorstellen',
+      'Websites, Apps, Software und KI-Anwendungen: Wir entwerfen und bauen, was Sie brauchen, vom ersten Entwurf bis zum laufenden Betrieb. Schreiben Sie uns ein paar Sätze, wir melden uns mit einem Vorschlag.',
+    bauenCta: 'Projekt anfragen',
     ueberH2: 'Lukas Leys',
     ueberText:
-      'Lukas Leys hat tenverde gegründet und führt die Gesellschaft. Wir entwickeln eigene Software, investieren in junge Firmen und kaufen Immobilien. Was wir aufbauen, wollen wir lange halten und in Ruhe wachsen lassen.',
+      'Lukas Leys hat tenverde gegründet und führt die Gesellschaft. Wir bauen Software für uns und für Kunden, investieren in junge Firmen und kaufen Immobilien. Was wir aufbauen, wollen wir lange halten und in Ruhe wachsen lassen.',
     ueberCta: 'Mehr über uns',
     kontaktH2: 'Schreiben Sie uns.',
   },
@@ -158,6 +184,19 @@ const de = {
       text: 'Der Krypto-Podcast aus Wien. Bitcoin, Blockchain und Kryptoökonomie verständlich eingeordnet.',
     },
   ] satisfies Projekt[],
+
+  werkstatt: [
+    { id: 'kanzlei', bild: bildKanzlei, art: 'Website', titel: 'Rechtsanwaltskanzlei', text: 'Mehrsprachiger Auftritt einer Kanzlei in Wien, mit Rechtsgebieten, Rechtstipps und direkter Nummer für Notfälle im Strafrecht.' },
+    { id: 'hof', bild: bildHof, art: 'Website', titel: 'Hof für Artenvielfalt', text: 'Website für einen Naturhof mit Buchung von Aufenthalten, Patenschaften, Führungen und Feiern.' },
+    { id: 'foerderfinder', bild: bildFoerderfinder, art: 'Software', titel: 'Förderfinder mit KI', text: 'Man beschreibt sein Vorhaben in eigenen Worten, die KI findet passende Förderungen aus 279 Programmen von EU, Bund und Ländern.' },
+    { id: 'marke', bild: bildMarke, art: 'Website', titel: 'Lebensmittelmarke', text: 'Markenauftritt für einen Snack vor dem Marktstart, mit Sorten, Herkunft, Vormerkliste und Bereich für Händler.' },
+    { id: 'verein', bild: bildVerein, art: 'App', titel: 'Spenden für Vereine', text: 'Software, die Spenden erfasst, prüft und automatisch ans Finanzamt meldet. Dazu eine App für Spenderinnen und Spender.' },
+    { id: 'vertraege', bild: bildVertraege, art: 'Software', titel: 'Vertragsplattform für Immobilien', text: 'Mietverträge für einen großen Liegenschaftsbestand, nach eigenen Mustervorlagen, von der rechtlichen Einordnung bis zur Unterschrift.' },
+    { id: 'gruppe', bild: bildGruppe, art: 'Website', titel: 'Immobilien- und Investmentgruppe', text: 'Auftritt einer Gruppe in Wien für Immobilien, Investment, Energie und Förderung.' },
+    { id: 'betrieb', bild: bildBetrieb, art: 'Software', titel: 'KI-Team für Ferienwohnungen', text: 'Bots kümmern sich um Gäste, Marketing und Betrieb. Die Übersicht zeigt, was heute zu entscheiden ist.' },
+    { id: 'geschenk', bild: bildGeschenk, art: 'Web-App', titel: 'Geschenkkarte fürs Kinderdepot', text: 'Karte gestalten, Betrag wählen, per QR-Code überweisen. Das Geld landet im Wertpapierdepot des Kindes.' },
+    { id: 'karte', bild: bildKarte, art: 'Web-App', titel: 'Tierkarte für Reisende', text: 'Höfe, Streichelzoos und Tierparks in ganz Europa auf einer Karte, gefiltert nach Tierart und Umkreis.' },
+  ] satisfies Arbeit[],
 
   startups: {
     titel: 'Startup-Beteiligungen',
@@ -238,21 +277,21 @@ const de = {
     titel: 'Projekte bauen',
     h1: 'Lassen Sie uns etwas bauen.',
     lead:
-      'Wir investieren nicht nur, wir entwickeln auch selbst. Wenn Sie ein Projekt haben und Partner suchen, die mitentwickeln, schreiben Sie uns. Wir schauen uns Ihr Projekt gemeinsam an.',
-    womitH2: 'Woran wir arbeiten',
+      'Wir bauen Websites, Apps und Software, für unsere eigenen Unternehmen und für Sie. Schreiben Sie uns, was Sie brauchen. Und wenn Sie ein Unternehmen aufbauen, steigen wir auch als Partner oder Investor ein.',
+    womitH2: 'Was wir bauen',
     womit: [
-      { titel: 'Software und KI', text: 'Mit neojuris.ai und beamwerk.ai entwickeln wir KI-Software für Recht und für Unternehmen.' },
-      { titel: 'Immobilien', text: 'immobily.io ist ein KI-Agent für Immobilien in Österreich. Dazu kaufen und vermieten wir selbst.' },
-      { titel: 'Medien', text: 'Mit Die Kryptologen erklären wir Bitcoin, Blockchain und Kryptoökonomie verständlich.' },
+      { titel: 'Websites', text: 'Auftritte für Kanzleien, Marken, Betriebe und Vereine. Schnell, mehrsprachig und gut zu finden.' },
+      { titel: 'Apps und Software', text: 'Plattformen, Kundenportale und Werkzeuge, die Ihrem Team Arbeit abnehmen.' },
+      { titel: 'KI-Anwendungen', text: 'Assistenten und Agenten, die recherchieren, prüfen und Abläufe übernehmen, wie in unseren eigenen Produkten.' },
     ],
     wieH2: 'Wie wir anfangen',
     wie: [
       { titel: 'Sie schreiben uns', text: 'Ein paar Sätze reichen: was Sie bauen wollen, wo Sie stehen und was Sie suchen.' },
       { titel: 'Wir schauen es uns an', text: 'In einem Gespräch gehen wir Ihr Projekt gemeinsam durch.' },
-      { titel: 'Wir entscheiden', text: 'Passt es, überlegen wir, wie wir zusammenarbeiten: als Mitgründer, Investor oder Partner.' },
+      { titel: 'Sie bekommen einen Vorschlag', text: 'Passt es, machen wir Ihnen ein Angebot. Oder wir steigen als Mitgründer, Investor oder Partner ein.' },
     ],
-    cta: 'Projekt vorstellen',
-    mail: mailto('Projekt', 'Guten Tag,\n\nich möchte Ihnen ein Projekt vorstellen.\n\nWorum es geht:\nWo wir stehen:\nWas wir suchen:\n\nViele Grüße'),
+    cta: 'Projekt anfragen',
+    mail: mailto('Projekt', 'Guten Tag,\n\nwir haben ein Projekt für Sie.\n\nWas wir brauchen (Website, App, Software):\nWo wir stehen:\nBis wann:\n\nViele Grüße'),
   },
 
   ueber: {
@@ -260,7 +299,7 @@ const de = {
     h1: 'Lukas Leys',
     rolle: 'Gründer und Geschäftsführer der tenverde GmbH',
     text: [
-      'tenverde ist eine Software- und Beteiligungsgesellschaft mit Sitz in Innsbruck. Lukas Leys hat sie gegründet und führt sie. Wir entwickeln eigene Softwareprodukte, beteiligen uns früh an Startups und investieren in Immobilien im Raum Innsbruck und Wien.',
+      'tenverde ist eine Software- und Beteiligungsgesellschaft mit Sitz in Innsbruck. Lukas Leys hat sie gegründet und führt sie. Wir bauen Websites, Apps und Software für eigene Unternehmen und für Kunden, beteiligen uns früh an Startups und investieren in Immobilien im Raum Innsbruck und Wien.',
       'Was wir aufbauen, wollen wir lange halten und in Ruhe wachsen lassen. Das gilt für Unternehmen genauso wie für Immobilien.',
     ],
     portraet: 'Lukas Leys, Gründer und Geschäftsführer der tenverde GmbH',
@@ -341,7 +380,7 @@ const de = {
     wege: [
       { titel: 'Startup', text: 'Pitch Deck, ein paar Sätze zu Team und Produkt, Stand der Runde.', cta: 'Pitch Deck senden', key: 'startups' },
       { titel: 'Immobilie', text: 'Lage, Zimmer, Fläche, Preisvorstellung, Exposé und Fotos.', cta: 'Exposé senden', key: 'immobilien' },
-      { titel: 'Projekt', text: 'Was Sie bauen wollen, wo Sie stehen und was Sie suchen.', cta: 'Projekt vorstellen', key: 'bauen' },
+      { titel: 'Projekt', text: 'Website, App oder Software: was Sie brauchen, wo Sie stehen und bis wann.', cta: 'Projekt anfragen', key: 'bauen' },
     ] as Kontaktweg[],
     anliegenH2: 'Worum geht es?',
     adresseH2: 'Post',
@@ -364,10 +403,10 @@ export type Inhalt = typeof de;
 
 const en: Inhalt = {
   meta: {
-    titel: 'tenverde GmbH · Investments, startups and real estate in Innsbruck and Vienna',
+    titel: 'tenverde GmbH · We build software and invest in startups and real estate',
     kurz: 'tenverde',
     beschreibung:
-      'tenverde is a software and investment company based in Innsbruck, Tyrol. Our own software products, early stakes in startups and real estate in the Innsbruck and Vienna areas.',
+      'tenverde is a software and investment company from Innsbruck. We build websites, apps and software for our own companies and for clients, and invest in startups and real estate in Innsbruck and Vienna.',
   },
   ui: {
     skip: 'Skip to content',
@@ -387,25 +426,32 @@ const en: Inhalt = {
   },
   nav: [
     { seite: 'strategie', text: 'Strategy' },
-    { seite: 'ankaufsprofil', text: 'Acquisition profile' },
     { seite: 'bauen', text: 'Build with us' },
+    { seite: 'ankaufsprofil', text: 'Acquisition profile' },
     { seite: 'ueber', text: 'About' },
     { seite: 'kontakt', text: 'Contact' },
   ],
   fuss: {
     impressum: 'Legal notice',
     datenschutz: 'Privacy',
-    zeile: 'Investments, startups and real estate. Innsbruck and Vienna.',
+    zeile: 'We build software and invest in startups and real estate. Innsbruck and Vienna.',
   },
 
   start: {
-    h1: 'We invest in things that grow.',
+    h1: 'We build and we invest. In things that\u00A0grow.',
     lead:
-      'tenverde is a software and investment company based in Innsbruck, Tyrol. We develop software products, build companies around them, invest early in startups and invest in real estate in the Innsbruck and Vienna areas.',
-    cta1: 'What we look for',
-    cta2: 'Get in touch',
+      'tenverde is a software and investment company from Innsbruck. We build websites, apps and software, for our own companies and for clients. And we invest in startups and real estate in Innsbruck and Vienna.',
+    cta1: 'Start a project',
+    cta2: 'What we look for',
     projekteH2: 'Our projects',
-    projekteLead: 'Software for law, real estate and businesses, plus a podcast about crypto. All of it sits under the tenverde roof.',
+    projekteLead: 'Companies we build ourselves: software for law, real estate and businesses, plus a podcast about crypto.',
+    werkstattH2: 'What we built recently',
+    werkstattLead:
+      'Websites, apps and software from the past few months, for law firms, brands, associations and businesses. We have blurred names, logos and faces.',
+    werkstattZurueck: 'Previous work',
+    werkstattWeiter: 'Next work',
+    werkstattVon: 'of',
+    werkstattAnonym: 'anonymised',
     websiteFolgt: 'Website coming soon',
     strategieH2: 'Where we invest',
     strategieLead: 'tenverde invests its own capital and holds for the long term. We decide ourselves and quickly, with no fund and no committee.',
@@ -415,13 +461,13 @@ const en: Inhalt = {
     immoText: 'Mostly apartments with 1 to 5 rooms, ideally new builds. Properties suited to Airbnb are always welcome.',
     zurStrategie: 'Read the strategy',
     zumProfil: 'See the acquisition profile',
-    bauenH2: 'We like to build with you.',
+    bauenH2: 'Got an idea? We build it.',
     bauenText:
-      'Besides investing, we develop projects ourselves. If you want to build something and are looking for partners who roll up their sleeves with you, get in touch. We will look at your project together.',
-    bauenCta: 'Present your project',
+      'Websites, apps, software and AI applications: we design and build what you need, from the first draft to running it. Write us a few sentences and we will come back with a proposal.',
+    bauenCta: 'Start a project',
     ueberH2: 'Lukas Leys',
     ueberText:
-      'Lukas Leys founded tenverde and runs the company. We develop our own software, invest in young businesses and buy real estate. What we build, we intend to hold for a long time and let grow at its own pace.',
+      'Lukas Leys founded tenverde and runs the company. We build software for ourselves and for clients, invest in young businesses and buy real estate. What we build, we intend to hold for a long time and let grow at its own pace.',
     ueberCta: 'More about us',
     kontaktH2: 'Write to us.',
   },
@@ -431,6 +477,19 @@ const en: Inhalt = {
     { ...de.projekte[1], feld: 'Property management', text: 'AI agent for real estate in Austria. Keeps an eye on property, market and law, spots opportunities and sends timely reminders. For owners, landlords, agents and investors.' },
     { ...de.projekte[2], feld: 'HR tech', text: 'AI applications for businesses. Automating workflows that still run by hand today.' },
     { ...de.projekte[3], feld: 'Podcast', text: 'The crypto podcast from Vienna. Bitcoin, blockchain and the crypto economy explained clearly.' },
+  ],
+
+  werkstatt: [
+    { ...de.werkstatt[0], art: 'Website', titel: 'Law firm', text: 'Multilingual site for a law firm in Vienna, with practice areas, legal tips and a direct emergency line for criminal cases.' },
+    { ...de.werkstatt[1], art: 'Website', titel: 'Biodiversity farm', text: 'Site for a nature farm with bookings for stays, sponsorships, guided tours and events.' },
+    { ...de.werkstatt[2], art: 'Software', titel: 'AI grant finder', text: 'Describe your plan in your own words and the AI finds matching grants among 279 programmes from the EU, the federal state and the regions.' },
+    { ...de.werkstatt[3], art: 'Website', titel: 'Food brand', text: 'Brand site for a snack ahead of its launch, with flavours, origin, a waiting list and an area for retailers.' },
+    { ...de.werkstatt[4], art: 'App', titel: 'Donations for associations', text: 'Software that records and checks donations and reports them to the tax office automatically. Plus an app for donors.' },
+    { ...de.werkstatt[5], art: 'Software', titel: 'Real estate contract platform', text: 'Leases for a large property portfolio, based on in-house templates, from legal assessment to signature.' },
+    { ...de.werkstatt[6], art: 'Website', titel: 'Real estate and investment group', text: 'Site for a Vienna group working in real estate, investment, energy and grants.' },
+    { ...de.werkstatt[7], art: 'Software', titel: 'AI team for holiday rentals', text: 'Bots look after guests, marketing and operations. The overview shows what needs a decision today.' },
+    { ...de.werkstatt[8], art: 'Web app', titel: 'Gift card for a child’s portfolio', text: 'Design a card, pick an amount, pay by QR code. The money goes into the child’s investment account.' },
+    { ...de.werkstatt[9], art: 'Web app', titel: 'Animal map for travellers', text: 'Farms, petting zoos and wildlife parks across Europe on one map, filtered by animal and distance.' },
   ],
 
   startups: {
@@ -513,21 +572,21 @@ const en: Inhalt = {
     titel: 'Build with us',
     h1: 'Let us build something.',
     lead:
-      'We do more than invest, we also develop ourselves. If you have a project and are looking for partners to build it with, write to us. We will look at your project together.',
-    womitH2: 'What we work on',
+      'We build websites, apps and software, for our own companies and for you. Tell us what you need. And if you are building a company, we also come in as a partner or investor.',
+    womitH2: 'What we build',
     womit: [
-      { titel: 'Software and AI', text: 'With neojuris.ai and beamwerk.ai we develop AI software for law and for businesses.' },
-      { titel: 'Real estate', text: 'immobily.io is an AI agent for real estate in Austria. We also buy and rent out property ourselves.' },
-      { titel: 'Media', text: 'With Die Kryptologen we explain bitcoin, blockchain and the crypto economy clearly.' },
+      { titel: 'Websites', text: 'Sites for law firms, brands, businesses and associations. Fast, multilingual and easy to find.' },
+      { titel: 'Apps and software', text: 'Platforms, customer portals and tools that take work off your team.' },
+      { titel: 'AI applications', text: 'Assistants and agents that research, check and take over workflows, as in our own products.' },
     ],
     wieH2: 'How we start',
     wie: [
       { titel: 'You write to us', text: 'A few sentences are enough: what you want to build, where you are and what you are looking for.' },
       { titel: 'We take a look', text: 'We go through your project together in a conversation.' },
-      { titel: 'We decide', text: 'If it fits, we work out how to collaborate: as co-founder, investor or partner.' },
+      { titel: 'You get a proposal', text: 'If it fits, we send you a quote. Or we come in as co-founder, investor or partner.' },
     ],
-    cta: 'Present your project',
-    mail: mailto('Project', 'Hello,\n\nI would like to present a project to you.\n\nWhat it is about:\nWhere we are:\nWhat we are looking for:\n\nBest regards'),
+    cta: 'Start a project',
+    mail: mailto('Project', 'Hello,\n\nwe have a project for you.\n\nWhat we need (website, app, software):\nWhere we are:\nBy when:\n\nBest regards'),
   },
 
   ueber: {
@@ -535,7 +594,7 @@ const en: Inhalt = {
     h1: 'Lukas Leys',
     rolle: 'Founder and managing director of tenverde GmbH',
     text: [
-      'tenverde is a software and investment company based in Innsbruck. Lukas Leys founded it and runs it. We develop our own software products, invest early in startups and invest in real estate in the Innsbruck and Vienna areas.',
+      'tenverde is a software and investment company based in Innsbruck. Lukas Leys founded it and runs it. We build websites, apps and software for our own companies and for clients, invest early in startups and invest in real estate in the Innsbruck and Vienna areas.',
       'What we build, we intend to hold for a long time and let grow at its own pace. That goes for companies as much as for real estate.',
     ],
     portraet: 'Lukas Leys, founder and managing director of tenverde GmbH',
@@ -566,7 +625,7 @@ const en: Inhalt = {
     wege: [
       { titel: 'Startup', text: 'Pitch deck, a few sentences on team and product, status of the round.', cta: 'Send pitch deck', key: 'startups' },
       { titel: 'Property', text: 'Location, rooms, floor area, asking price, exposé and photos.', cta: 'Send exposé', key: 'immobilien' },
-      { titel: 'Project', text: 'What you want to build, where you are and what you are looking for.', cta: 'Present your project', key: 'bauen' },
+      { titel: 'Project', text: 'Website, app or software: what you need, where you are and by when.', cta: 'Start a project', key: 'bauen' },
     ],
     anliegenH2: 'What is it about?',
     adresseH2: 'Post',

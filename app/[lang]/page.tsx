@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Icon } from '@/components/Blatt';
 import { KontaktBluete, Kriterien, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
+import { Werkstatt } from '@/components/Werkstatt';
 import { inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
 import { pfad } from '@/lib/routen';
@@ -26,11 +27,11 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
           </Leuchtwort>
           <p className="lead">{s.lead}</p>
           <div className="hero__actions">
-            <Link className="btn btn--bloom" href={pfad('strategie', sprache)}>
+            <Link className="btn btn--bloom" href={pfad('bauen', sprache)}>
               <span>{s.cta1}</span>
               <Icon name="right" />
             </Link>
-            <Link className="textlink" href={pfad('kontakt', sprache)}>
+            <Link className="textlink" href={pfad('strategie', sprache)}>
               <span>{s.cta2}</span>
             </Link>
           </div>
@@ -45,6 +46,44 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
           <p className="lead">{s.projekteLead}</p>
         </div>
         <Projekte projekte={t.projekte} neuerTab={t.ui.neuerTab} websiteFolgt={s.websiteFolgt} />
+      </section>
+
+      <section className="section wrap" id="werkstatt" aria-labelledby="werkstatt-title">
+        <Werkstatt
+          arbeiten={t.werkstatt}
+          texte={{ zurueck: s.werkstattZurueck, weiter: s.werkstattWeiter, von: s.werkstattVon, anonym: s.werkstattAnonym }}
+          kopf={
+            <div className="section__head" data-calm="">
+              <Leuchtwort as="h2" id="werkstatt-title">
+                {s.werkstattH2}
+              </Leuchtwort>
+              <p className="lead">{s.werkstattLead}</p>
+            </div>
+          }
+        />
+      </section>
+
+      <section className="section section--tight wrap" id="bauen" aria-labelledby="bauen-title">
+        <div className="bauen-band" data-calm="" data-anchor="" data-ring="">
+          <div>
+            <Leuchtwort as="h2" id="bauen-title">
+              {s.bauenH2}
+            </Leuchtwort>
+            <p className="lead">{s.bauenText}</p>
+            <div className="subhero__actions">
+              <MailKnopf href={t.bauen.mail} text={s.bauenCta} />
+              <WeiterLink href={pfad('bauen', sprache)}>{t.bauen.titel}</WeiterLink>
+            </div>
+          </div>
+          <ul className="vein-list vein-list--lilac">
+            {t.bauen.womit.map((w) => (
+              <li key={w.titel}>
+                <h3>{w.titel}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="section wrap" id="strategie" aria-labelledby="strategie-title">
@@ -71,29 +110,6 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
               <WeiterLink href={pfad('ankaufsprofil', sprache)}>{s.zumProfil}</WeiterLink>
             </div>
           </Lichtung>
-        </div>
-      </section>
-
-      <section className="section wrap" id="bauen" aria-labelledby="bauen-title">
-        <div className="split">
-          <div className="section__head" data-calm="">
-            <Leuchtwort as="h2" id="bauen-title">
-              {s.bauenH2}
-            </Leuchtwort>
-            <p className="lead">{s.bauenText}</p>
-            <div className="subhero__actions">
-              <MailKnopf href={t.bauen.mail} text={s.bauenCta} />
-              <WeiterLink href={pfad('bauen', sprache)}>{t.bauen.titel}</WeiterLink>
-            </div>
-          </div>
-          <ul className="vein-list vein-list--lilac" data-calm="" data-anchor="">
-            {t.bauen.womit.map((w) => (
-              <li key={w.titel}>
-                <h3>{w.titel}</h3>
-                <p>{w.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
