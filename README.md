@@ -32,6 +32,7 @@ Stationen mit `pruefen: true` in `lib/inhalt.ts` stammen aus öffentlichen Profi
 ## Betrieb
 
 - Live: https://tenverde.vercel.app (Vercel-Projekt `tenverde`, Team NeoJuris). Jeder Push auf `main` wird automatisch ausgeliefert.
+- Domain: `tenverde.at` (Hauptadresse) und `www.tenverde.at` (308 auf `tenverde.at`) sind im Vercel-Projekt eingetragen. DNS beim Registrar: `A @ 216.150.1.1`, `A @ 216.150.16.1`, `CNAME www bf25a217546a877c.vercel-dns-016.com.`. Das HTTPS-Zertifikat stellt Vercel aus, sobald die Einträge greifen.
 - Serverfunktionen laufen in Frankfurt (`vercel.json`). Sicherheits-Header (CSP, HSTS, X-Frame-Options und weitere) setzt `next.config.ts` im Production-Build.
 - Suchmaschinen sind gesperrt (`noindex`, robots.txt `Disallow: /`), bis in Vercel für Production `TENVERDE_INDEXIEREN=1` gesetzt ist. Erst freischalten, wenn die Seite unter tenverde.at läuft und Impressum und Datenschutz vollständig sind.
 - CI (`.github/workflows/ci.yml`): Typprüfung, Lint, Build und das Prüfskript über alle Seiten.

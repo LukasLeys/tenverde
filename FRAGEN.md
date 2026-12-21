@@ -49,7 +49,7 @@ Stand: 20.10.2026. Zu jeder Frage steht, was die Website heute zeigt, und meine 
 
 ## C. Technik und Betrieb
 
-25. **Domain:** Läuft tenverde.at bei dir, und bei welchem Anbieter? Soll die Seite unter `tenverde.at` laufen, mit Weiterleitung von `www`? *Heute:* nur `tenverde.vercel.app`. Ich verbinde die Domain in Vercel, du setzt danach einen DNS-Eintrag.
+25. **Domain:** ~~Läuft tenverde.at bei dir?~~ Gekauft bei World4You/easyname. In Vercel verbunden: `tenverde.at` als Hauptadresse, `www.tenverde.at` leitet mit 308 dorthin weiter. *Offen:* beim Anbieter die DNS-Einträge setzen: `A @ 216.150.1.1` und `A @ 216.150.16.1` sowie `CNAME www bf25a217546a877c.vercel-dns-016.com.`. Die MX-Einträge für office@tenverde.at bleiben dabei unverändert.
 26. **Suchmaschinen freischalten:** Wann? *Empfehlung:* sobald Domain und Punkte 1 bis 9 erledigt sind. *Heute:* `noindex`, robots.txt sperrt alles. Freischalten mit `TENVERDE_INDEXIEREN=1` in Vercel (Production).
 27. **Repository:** Bleibt es bei `LukasLeys/tenverde`, oder soll es später zu NeoJuris wandern? Für NeoJuris bräuchte die Claude-App dort das Recht, Repositories anzulegen.
 28. **Vorschau-Deployments:** Sollen Vorschauen geschützt sein (nur für Team NeoJuris sichtbar)? *Heute:* Standardeinstellung des Teams.
