@@ -9,6 +9,7 @@ import { Unterholz } from '@/components/Unterholz';
 import { ADRESSE, EMAIL, LINKEDIN, TELEFON, inhalt } from '@/lib/inhalt';
 import { DOMAIN, INDEXIEREN, SPRACHEN, istSprache } from '@/lib/routen';
 import { geist } from '@/lib/schriften';
+import { SchriftProbe } from '@/components/SchriftProbe';
 
 export const dynamicParams = false;
 
@@ -92,6 +93,8 @@ export default async function Layout({ children, params }: { children: ReactNode
           <main id="inhalt">{children}</main>
           <Fuss sprache={lang} />
         </div>
+        {/* Schriftprobe nur in Vorschauen, nie auf der Live-Seite. */}
+        {process.env.VERCEL_ENV !== 'production' ? <SchriftProbe /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

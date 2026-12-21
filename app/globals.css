@@ -1366,3 +1366,73 @@ p { margin: 0; }
   .bauen-band { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; }
   .arbeit__leiste { height: 1.75rem; }
 }
+
+/* Schriftprobe (nur Vorschau): eigene Systemschrift, damit das Feld beim Umschalten stillsteht */
+.schriftprobe {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  max-width: min(26rem, calc(100vw - 2rem));
+  font: 500 0.875rem/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0;
+  color: #f3fff7;
+}
+.schriftprobe button, .schriftprobe select, .schriftprobe input { font: inherit; color: inherit; }
+.schriftprobe__leiste {
+  display: flex;
+  align-items: stretch;
+  border-radius: 999px;
+  background: rgba(14, 23, 18, 0.94);
+  box-shadow: 0 0 0 1px rgba(187, 168, 244, 0.55) inset, 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.schriftprobe__leiste button { border: 0; background: none; cursor: pointer; padding: 0.7rem 0.9rem; min-height: 44px; }
+.schriftprobe__leiste button:hover { background: rgba(187, 168, 244, 0.14); }
+.schriftprobe__name { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.schriftprobe__name span { color: #bba8f4; margin-right: 0.35rem; }
+.schriftprobe__name em { font-style: normal; color: #8ea596; }
+.schriftprobe__feld {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding: 1rem;
+  max-height: min(70vh, 36rem);
+  overflow: auto;
+  border-radius: 18px;
+  background: rgba(14, 23, 18, 0.97);
+  box-shadow: 0 0 0 1px rgba(187, 168, 244, 0.4) inset, 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.schriftprobe.ist-offen { display: flex; flex-direction: column-reverse; }
+.schriftprobe label { display: grid; gap: 0.3rem; color: #a9bdb0; }
+.schriftprobe label b { color: #f3fff7; font-weight: 500; }
+.schriftprobe select { padding: 0.45rem 0.6rem; border-radius: 10px; border: 1px solid rgba(159, 211, 174, 0.3); background: #090f0b; }
+.schriftprobe__paare { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.schriftprobe__paare button {
+  width: 100%;
+  text-align: left;
+  font-size: 1.05rem;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.schriftprobe__paare button:hover { background: rgba(134, 232, 223, 0.1); }
+.schriftprobe__paare button.ist-aktiv { background: rgba(187, 168, 244, 0.2); }
+
+/* Vorschau: Stufe der Anonymisierung wählen */
+.werkstatt__stufen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 2.5rem; }
+.werkstatt__stufen span { color: var(--text-3); font-size: 0.9375rem; margin-right: 0.5rem; }
+.werkstatt__stufen button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  font: 500 0.9375rem/1 var(--f-text);
+  color: var(--text-2);
+  background: rgba(187, 168, 244, 0.06);
+  box-shadow: 0 0 0 1px rgba(187, 168, 244, 0.35) inset;
+  cursor: pointer;
+}
+.werkstatt__stufen button[aria-pressed="true"] { color: #08110c; background: var(--lilac); box-shadow: 0 0 24px rgba(187, 168, 244, 0.45); }

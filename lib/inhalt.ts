@@ -2,16 +2,6 @@ import type { StaticImageData } from 'next/image';
 import logoImmobily from '@/bilder/projekte/immobily.png';
 import logoKryptologen from '@/bilder/projekte/kryptologen.png';
 import logoNeojuris from '@/bilder/projekte/neojuris.png';
-import bildBetrieb from '@/bilder/werkstatt/betrieb.jpg';
-import bildFoerderfinder from '@/bilder/werkstatt/foerderfinder.jpg';
-import bildGeschenk from '@/bilder/werkstatt/geschenk.jpg';
-import bildGruppe from '@/bilder/werkstatt/gruppe.jpg';
-import bildHof from '@/bilder/werkstatt/hof.jpg';
-import bildKanzlei from '@/bilder/werkstatt/kanzlei.jpg';
-import bildKarte from '@/bilder/werkstatt/karte.jpg';
-import bildMarke from '@/bilder/werkstatt/marke.jpg';
-import bildVerein from '@/bilder/werkstatt/verein.jpg';
-import bildVertraege from '@/bilder/werkstatt/vertraege.jpg';
 import type { Seite, Sprache } from './routen';
 
 export type NavEintrag = { seite: Seite; text: string };
@@ -45,8 +35,8 @@ export type Projekt = {
 
 /** Eine Arbeit für Kunden oder ein Produkt, anonymisiert: ohne Namen, Logos und Gesichter. */
 export type Arbeit = {
+  /** Bild: public/werkstatt/<stufe>/<id>.jpg, aufgenommen mit tools/werkstatt-bilder.mjs */
   id: string;
-  bild: StaticImageData;
   art: string;
   titel: string;
   text: string;
@@ -96,8 +86,8 @@ const de = {
   nav: [
     { seite: 'strategie', text: 'Strategie' },
     { seite: 'bauen', text: 'Projekte bauen' },
-    { seite: 'ankaufsprofil', text: 'Ankaufsprofil' },
     { seite: 'ueber', text: 'Über uns' },
+    { seite: 'ankaufsprofil', text: 'Ankaufsprofil' },
     { seite: 'kontakt', text: 'Kontakt' },
   ] as NavEintrag[],
   fuss: {
@@ -122,6 +112,8 @@ const de = {
     werkstattWeiter: 'Nächste Arbeit',
     werkstattVon: 'von',
     werkstattAnonym: 'anonymisiert',
+    werkstattStufen: ['Namen weg', 'Texte weich', 'Nur Form'],
+    werkstattStufeLabel: 'Vorschau, Stufe der Anonymisierung',
     websiteFolgt: 'Website folgt',
     strategieH2: 'Wo wir investieren',
     strategieLead:
@@ -186,16 +178,26 @@ const de = {
   ] satisfies Projekt[],
 
   werkstatt: [
-    { id: 'kanzlei', bild: bildKanzlei, art: 'Website', titel: 'Rechtsanwaltskanzlei', text: 'Mehrsprachiger Auftritt einer Kanzlei in Wien, mit Rechtsgebieten, Rechtstipps und direkter Nummer für Notfälle im Strafrecht.' },
-    { id: 'hof', bild: bildHof, art: 'Website', titel: 'Hof für Artenvielfalt', text: 'Website für einen Naturhof mit Buchung von Aufenthalten, Patenschaften, Führungen und Feiern.' },
-    { id: 'foerderfinder', bild: bildFoerderfinder, art: 'Software', titel: 'Förderfinder mit KI', text: 'Man beschreibt sein Vorhaben in eigenen Worten, die KI findet passende Förderungen aus 279 Programmen von EU, Bund und Ländern.' },
-    { id: 'marke', bild: bildMarke, art: 'Website', titel: 'Lebensmittelmarke', text: 'Markenauftritt für einen Snack vor dem Marktstart, mit Sorten, Herkunft, Vormerkliste und Bereich für Händler.' },
-    { id: 'verein', bild: bildVerein, art: 'App', titel: 'Spenden für Vereine', text: 'Software, die Spenden erfasst, prüft und automatisch ans Finanzamt meldet. Dazu eine App für Spenderinnen und Spender.' },
-    { id: 'vertraege', bild: bildVertraege, art: 'Software', titel: 'Vertragsplattform für Immobilien', text: 'Mietverträge für einen großen Liegenschaftsbestand, nach eigenen Mustervorlagen, von der rechtlichen Einordnung bis zur Unterschrift.' },
-    { id: 'gruppe', bild: bildGruppe, art: 'Website', titel: 'Immobilien- und Investmentgruppe', text: 'Auftritt einer Gruppe in Wien für Immobilien, Investment, Energie und Förderung.' },
-    { id: 'betrieb', bild: bildBetrieb, art: 'Software', titel: 'KI-Team für Ferienwohnungen', text: 'Bots kümmern sich um Gäste, Marketing und Betrieb. Die Übersicht zeigt, was heute zu entscheiden ist.' },
-    { id: 'geschenk', bild: bildGeschenk, art: 'Web-App', titel: 'Geschenkkarte fürs Kinderdepot', text: 'Karte gestalten, Betrag wählen, per QR-Code überweisen. Das Geld landet im Wertpapierdepot des Kindes.' },
-    { id: 'karte', bild: bildKarte, art: 'Web-App', titel: 'Tierkarte für Reisende', text: 'Höfe, Streichelzoos und Tierparks in ganz Europa auf einer Karte, gefiltert nach Tierart und Umkreis.' },
+    { id: 'kanzlei', art: 'Website', titel: 'Rechtsanwaltskanzlei', text: 'Mehrsprachiger Auftritt einer Kanzlei, mit Rechtsgebieten, Rechtstipps und einer direkten Nummer für Notfälle.' },
+    { id: 'hof', art: 'Website', titel: 'Hof für Artenvielfalt', text: 'Website für einen Naturhof mit Buchung von Aufenthalten, Patenschaften, Führungen und Feiern.' },
+    { id: 'foerderfinder', art: 'Software', titel: 'Förderfinder mit KI', text: 'Man beschreibt sein Vorhaben in eigenen Worten, die KI findet passende Förderungen aus Hunderten Programmen.' },
+    { id: 'marke', art: 'Website', titel: 'Lebensmittelmarke', text: 'Markenauftritt für einen Snack vor dem Marktstart, mit Sorten, Herkunft, Vormerkliste und Bereich für Händler.' },
+    { id: 'makex-app', art: 'Software', titel: 'Verwaltung für Mietverträge', text: 'Übersicht über Mieteinnahmen, Auslastung und offene Anfragen. Neue Verträge entstehen aus geprüften Vorlagen, ein KI-Assistent hilft.' },
+    { id: 'verein', art: 'App', titel: 'Spenden für Vereine', text: 'Software, die Spenden erfasst, prüft und automatisch ans Finanzamt meldet. Dazu eine App für Spenderinnen und Spender.' },
+    { id: 'strafverteidigung', art: 'Website', titel: 'Strafverteidigung', text: 'Eigener Auftritt für einen Schwerpunkt im Strafrecht, mit Ablauf, häufigen Fragen und einer Nummer für Eilfälle.' },
+    { id: 'betrieb', art: 'Software', titel: 'KI-Team für Ferienwohnungen', text: 'Bots kümmern sich um Gäste, Marketing und Betrieb. Die Übersicht zeigt, was heute zu entscheiden ist.' },
+    { id: 'gruppe', art: 'Website', titel: 'Immobilien- und Investmentgruppe', text: 'Auftritt einer Unternehmensgruppe für Immobilien, Investment, Energie und Förderung.' },
+    { id: 'immobily', art: 'Website', titel: 'KI-Agent für Immobilien', text: 'Produktseite für einen KI-Agenten, der Immobilie, Markt und Recht im Blick behält, mit Funktionen, Preisen und Produkttour.' },
+    { id: 'geschenk', art: 'Web-App', titel: 'Geschenkkarte fürs Kinderdepot', text: 'Karte gestalten, Betrag wählen, per QR-Code überweisen. Das Geld landet im Wertpapierdepot des Kindes.' },
+    { id: 'foerderkarte', art: 'Software', titel: 'Förderlandkarte', text: 'Fördergeber und Programme nach Bundesland und Ebene geordnet, mit Beträgen, Fristen und Bedingungen.' },
+    { id: 'vertraege', art: 'Software', titel: 'Vertragsplattform für Immobilien', text: 'Mietverträge für einen großen Liegenschaftsbestand, nach eigenen Mustervorlagen, von der rechtlichen Einordnung bis zur Unterschrift.' },
+    { id: 'beamwerk', art: 'Website', titel: 'Agentur für KI-Mitarbeiter', text: 'Auftritt einer Agentur, die für Betriebe Teams aus Bots zusammenstellt und betreut.' },
+    { id: 'hof-patenschaft', art: 'Website', titel: 'Patenschaften für Natur', text: 'Unterseite, auf der Besucher Bäume, Pflanzungen und Wildschutz mit einem Beitrag unterstützen.' },
+    { id: 'kryptologen', art: 'Website', titel: 'Podcast über Krypto', text: 'Auftritt eines Podcasts mit Folgen, Themen und Gastgebern, dunkel gehalten und mit bewegtem Hintergrund.' },
+    { id: 'marke-produkt', art: 'Website', titel: 'Produktseite einer Marke', text: 'Geschmack, Zutaten, Format und Anlass auf einen Blick, inszeniert mit großen Bildern und klarer Typografie.' },
+    { id: 'verein-demo', art: 'App', titel: 'Vereinsverwaltung zum Ausprobieren', text: 'Eine Demo, in der Vereine ohne Anmeldung sehen, wie Spenden erfasst und gemeldet werden.' },
+    { id: 'neojuris', art: 'Website', titel: 'KI für juristische Arbeit', text: 'Auftritt eines Legal-Tech-Unternehmens mit KI-Produkten für Recherche, Entwürfe und Prüfung von Dokumenten.' },
+    { id: 'karte', art: 'Web-App', titel: 'Tierkarte für Reisende', text: 'Höfe, Streichelzoos und Tierparks in ganz Europa auf einer Karte, gefiltert nach Tierart und Umkreis.' },
   ] satisfies Arbeit[],
 
   startups: {
@@ -427,8 +429,8 @@ const en: Inhalt = {
   nav: [
     { seite: 'strategie', text: 'Strategy' },
     { seite: 'bauen', text: 'Build with us' },
-    { seite: 'ankaufsprofil', text: 'Acquisition profile' },
     { seite: 'ueber', text: 'About' },
+    { seite: 'ankaufsprofil', text: 'Acquisition profile' },
     { seite: 'kontakt', text: 'Contact' },
   ],
   fuss: {
@@ -452,6 +454,8 @@ const en: Inhalt = {
     werkstattWeiter: 'Next work',
     werkstattVon: 'of',
     werkstattAnonym: 'anonymised',
+    werkstattStufen: ['Names removed', 'Text blurred', 'Shapes only'],
+    werkstattStufeLabel: 'Preview, level of anonymisation',
     websiteFolgt: 'Website coming soon',
     strategieH2: 'Where we invest',
     strategieLead: 'tenverde invests its own capital and holds for the long term. We decide ourselves and quickly, with no fund and no committee.',
@@ -480,16 +484,26 @@ const en: Inhalt = {
   ],
 
   werkstatt: [
-    { ...de.werkstatt[0], art: 'Website', titel: 'Law firm', text: 'Multilingual site for a law firm in Vienna, with practice areas, legal tips and a direct emergency line for criminal cases.' },
+    { ...de.werkstatt[0], art: 'Website', titel: 'Law firm', text: 'Multilingual site for a law firm, with practice areas, legal tips and a direct emergency line.' },
     { ...de.werkstatt[1], art: 'Website', titel: 'Biodiversity farm', text: 'Site for a nature farm with bookings for stays, sponsorships, guided tours and events.' },
-    { ...de.werkstatt[2], art: 'Software', titel: 'AI grant finder', text: 'Describe your plan in your own words and the AI finds matching grants among 279 programmes from the EU, the federal state and the regions.' },
+    { ...de.werkstatt[2], art: 'Software', titel: 'AI grant finder', text: 'Describe your plan in your own words and the AI finds matching grants among hundreds of programmes.' },
     { ...de.werkstatt[3], art: 'Website', titel: 'Food brand', text: 'Brand site for a snack ahead of its launch, with flavours, origin, a waiting list and an area for retailers.' },
-    { ...de.werkstatt[4], art: 'App', titel: 'Donations for associations', text: 'Software that records and checks donations and reports them to the tax office automatically. Plus an app for donors.' },
-    { ...de.werkstatt[5], art: 'Software', titel: 'Real estate contract platform', text: 'Leases for a large property portfolio, based on in-house templates, from legal assessment to signature.' },
-    { ...de.werkstatt[6], art: 'Website', titel: 'Real estate and investment group', text: 'Site for a Vienna group working in real estate, investment, energy and grants.' },
+    { ...de.werkstatt[4], art: 'Software', titel: 'Lease management', text: 'Overview of rental income, occupancy and open requests. New leases come from vetted templates, helped by an AI assistant.' },
+    { ...de.werkstatt[5], art: 'App', titel: 'Donations for associations', text: 'Software that records and checks donations and reports them to the tax office automatically. Plus an app for donors.' },
+    { ...de.werkstatt[6], art: 'Website', titel: 'Criminal defence', text: 'A dedicated site for a criminal law practice, with the process, common questions and an emergency number.' },
     { ...de.werkstatt[7], art: 'Software', titel: 'AI team for holiday rentals', text: 'Bots look after guests, marketing and operations. The overview shows what needs a decision today.' },
-    { ...de.werkstatt[8], art: 'Web app', titel: 'Gift card for a child’s portfolio', text: 'Design a card, pick an amount, pay by QR code. The money goes into the child’s investment account.' },
-    { ...de.werkstatt[9], art: 'Web app', titel: 'Animal map for travellers', text: 'Farms, petting zoos and wildlife parks across Europe on one map, filtered by animal and distance.' },
+    { ...de.werkstatt[8], art: 'Website', titel: 'Real estate and investment group', text: 'Site for a group working in real estate, investment, energy and grants.' },
+    { ...de.werkstatt[9], art: 'Website', titel: 'AI agent for real estate', text: 'Product site for an AI agent that keeps an eye on property, market and law, with features, pricing and a product tour.' },
+    { ...de.werkstatt[10], art: 'Web app', titel: 'Gift card for a child’s portfolio', text: 'Design a card, pick an amount, pay by QR code. The money goes into the child’s investment account.' },
+    { ...de.werkstatt[11], art: 'Software', titel: 'Grant map', text: 'Funders and programmes sorted by region and level, with amounts, deadlines and conditions.' },
+    { ...de.werkstatt[12], art: 'Software', titel: 'Real estate contract platform', text: 'Leases for a large property portfolio, based on in-house templates, from legal assessment to signature.' },
+    { ...de.werkstatt[13], art: 'Website', titel: 'Agency for AI staff', text: 'Site for an agency that puts together and runs teams of bots for businesses.' },
+    { ...de.werkstatt[14], art: 'Website', titel: 'Sponsorships for nature', text: 'A subpage where visitors support trees, planting and wildlife protection with a contribution.' },
+    { ...de.werkstatt[15], art: 'Website', titel: 'Crypto podcast', text: 'Site for a podcast with episodes, topics and hosts, kept dark with a moving background.' },
+    { ...de.werkstatt[16], art: 'Website', titel: 'Brand product page', text: 'Taste, ingredients, format and occasion at a glance, staged with large images and clear typography.' },
+    { ...de.werkstatt[17], art: 'App', titel: 'Association software demo', text: 'A demo where associations see, without signing up, how donations are recorded and reported.' },
+    { ...de.werkstatt[18], art: 'Website', titel: 'AI for legal work', text: 'Site for a legal tech company with AI products for research, drafting and document review.' },
+    { ...de.werkstatt[19], art: 'Web app', titel: 'Animal map for travellers', text: 'Farms, petting zoos and wildlife parks across Europe on one map, filtered by animal and distance.' },
   ],
 
   startups: {
