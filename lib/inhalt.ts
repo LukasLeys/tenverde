@@ -1,4 +1,5 @@
 import type { StaticImageData } from 'next/image';
+import logoBeamwerk from '@/bilder/projekte/beamwerk.png';
 import logoImmobily from '@/bilder/projekte/immobily.png';
 import logoKryptologen from '@/bilder/projekte/kryptologen.png';
 import logoNeojuris from '@/bilder/projekte/neojuris.png';
@@ -164,10 +165,12 @@ const de = {
     },
     {
       name: 'beamwerk.ai',
+      url: 'https://beamwerk.ai/',
       anzeige: 'beamwerk.ai',
       art: 'leaf-5',
       farbe: 'lilac',
       feld: 'HR-Tech',
+      logo: logoBeamwerk,
       text: 'KI-Anwendungen für Unternehmen. Automatisierung von Abläufen, die heute noch von Hand laufen.',
     },
     {
@@ -345,6 +348,7 @@ const de = {
         zeit: 'heute',
         titel: 'beamwerk.ai',
         text: 'Aufbau von KI-Anwendungen, die Abläufe in Unternehmen automatisieren.',
+        link: { href: 'https://beamwerk.ai', text: 'beamwerk.ai' },
       },
       {
         zeit: 'heute',
