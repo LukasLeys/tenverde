@@ -70,9 +70,11 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <p>
           {de
             ? 'Wenn Sie das Kontaktformular senden, schicken wir Ihre Angaben (Anliegen, Name, E-Mail-Adresse, auf Wunsch Telefonnummer und Firma, Ihre Nachricht) als E-Mail an unser Postfach. Wir verwenden sie nur, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Auf der Website selbst wird nichts gespeichert. Die E-Mail geht über '
-            : 'When you send the contact form, we send your details (topic, name, email address, optionally phone number and company, your message) as an email to our mailbox. We use them only to handle your enquiry (Art. 6(1)(b) GDPR). Nothing is stored on the website itself. The email is sent via '}
-          <Platzhalter>{de ? 'E-Mail-Anbieter ergänzen' : 'email provider to add'}</Platzhalter>
-          {de ? '.' : '.'}
+            : 'When you send the contact form, we send your details (topic, name, email address, optionally phone number and company, your message) as an email to our mailbox. We use them only to handle your enquiry (Art. 6(1)(b) GDPR). Nothing is stored on the website itself. The email is sent and stored via '}
+          Google Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, {de ? 'Irland' : 'Ireland'})
+          {de
+            ? ', auf Grundlage eines Auftragsverarbeitungsvertrags. Eine Übermittlung in die USA ist dabei nicht ausgeschlossen; sie erfolgt auf Grundlage der Standardvertragsklauseln der Europäischen Kommission.'
+            : ', based on a data processing agreement. A transfer to the USA cannot be ruled out; it is based on the European Commission’s standard contractual clauses.'}
         </p>
 
         <h3 id="ds-whatsapp">WhatsApp</h3>
