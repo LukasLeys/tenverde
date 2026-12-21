@@ -18,6 +18,7 @@ const QUELLEN: [schluessel: string, seite: Seite][] = [
   ['ueber', 'ueber'],
   ['ankauf', 'ankaufsprofil'],
   ['kontakt', 'kontakt'],
+  ['konzepte', 'start'],
 ];
 
 /** Felder ohne Inhalt für Menschen: Adressen, Bilder, Kennungen. */
@@ -48,6 +49,14 @@ export function wissen(sprache: Sprache): Abschnitt[] {
   const titelVon = (s: Seite) => nav.find((n) => n.seite === s)?.text ?? (sprache === 'de' ? 'Startseite' : 'Home');
   const liste: Abschnitt[] = QUELLEN.map(([schluessel, seite], i) => {
     const aus: string[] = [];
+    // Konzepte darf Beamy nie als Kundenarbeit ausgeben.
+    if (schluessel === 'konzepte') {
+      aus.push(
+        sprache === 'en'
+          ? 'The following are tenverde’s own concepts without a client. They are design studies, not references and not finished products:'
+          : 'Das Folgende sind eigene Konzepte von tenverde ohne Auftraggeber. Es sind Entwürfe, keine Referenzen und keine fertigen Produkte:',
+      );
+    }
     texte(t[schluessel], aus);
     return { id: `a${i + 1}`, seite, titel: titelVon(seite), url: pfad(seite, sprache), text: [...new Set(aus)].join(' · ') };
   });

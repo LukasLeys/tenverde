@@ -57,7 +57,7 @@ Ein Gründer, der selbst Software baut (Recht, Immobilien, KI) und mit eigenem K
 
 - Porträtfoto von Lukas Leys: wird geliefert (4:5).
 - Keine eigenen Immobilien- oder Tirol-Fotos, keine Produkt-Screens der Firmen.
-- Keine Kennzahlen, Portfoliogrößen, Investitionssummen, Exits oder Referenzen. Nichts davon erfinden.
+- Keine Kennzahlen, Portfoliogrößen, Investitionssummen, Exits oder Referenzen. Nichts davon erfinden. Eigene Konzepte in der Galerie (`konzepte` in `lib/inhalt.ts`) sind immer als „Eigenes Konzept“ gekennzeichnet.
 
 ## Product Principles
 

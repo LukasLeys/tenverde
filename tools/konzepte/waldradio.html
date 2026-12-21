@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Waldradio</title>
+<link rel="stylesheet" href="/npm/@fontsource/young-serif/index.css"><link rel="stylesheet" href="/npm/@fontsource-variable/onest/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { background: #06281f; color: #f0ffd9; font-family: 'Onest Variable'; }
+canvas { position: absolute; inset: 0; width: 1440px; height: 900px; }
+h1 { position: absolute; left: 64px; top: 50px; font: 400 104px/.98 'Young Serif'; letter-spacing: -.025em; width: 900px; }
+.uhr { position: absolute; right: 64px; top: 62px; text-align: right; font-size: 23px; line-height: 1.35; }
+.uhr b { font: 400 60px/1 'Young Serif'; display: block; margin-bottom: 8px; }
+.v { position: absolute; font-size: 21px; color: #d2f59a; }
+.v b { font: 400 34px/1.05 'Young Serif'; color: #fff; display: block; }
+.v.an { background: #f0ffd9; color: #0b3a2b; padding: 18px 24px 20px; border-radius: 16px; font-size: 22px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.6); }
+.v.an b { color: #06281f; font-size: 44px; margin-bottom: 6px; }
+.kopfzeile { position: absolute; left: 64px; bottom: 44px; display: flex; gap: 18px; align-items: center; font-size: 22px; }
+.sp { width: 68px; height: 68px; border-radius: 50%; background: #d2f59a; display: grid; place-items: center; }
+</style>
+<canvas id="k" width="1800" height="1125"></canvas>
+<h1>{{Wer singt da vor dem Fenster?|Who is singing out there?}}</h1>
+<div class="uhr"><b>05:12</b>{{Zimmer 14, Waldseite|Room 14, forest side}}</div>
+<div class="v" style="left:88px;top:392px"><b>{{Rotkehlchen|Robin}}</b>{{seit 04:31|since 04:31}}</div>
+<div class="v an" style="left:470px;top:352px"><b>{{Amsel|Blackbird}}</b>{{sitzt auf der Lärche, 12 m|on the larch, 12 m away}}</div>
+<div class="v" style="left:884px;top:636px"><b>{{Kuckuck|Cuckoo}}</b>{{weit weg, Osthang|far away, east slope}}</div>
+<div class="v" style="left:1150px;top:372px"><b>{{Tannenmeise|Coal tit}}</b>{{zwei Tiere|two birds}}</div>
+<div class="kopfzeile"><span class="sp"><svg width="26" height="28" viewBox="0 0 26 28"><path d="M3 2v24M13 2v24" stroke="#06281f" stroke-width="7" transform="translate(5 0)"/></svg></span>{{Live vom Balkon. Nichts wird gespeichert.|Live from the balcony. Nothing is stored.}}</div>
+<script type="module">
+import { zufall, rauschen, klemme, rampe } from '/gemeinsam.js';
+const W = 1800, H = 1125, E = new Float32Array(W * H), r = zufall(12), n = rauschen(6);
+const tupf = (px, py, s, st) => { const R = Math.ceil(s * 3); for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const X = px + i | 0, Y = py + j | 0; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const v = st * Math.exp(-(i * i + j * j) / (2 * s * s)); const k = Y * W + X; E[k] = Math.max(E[k], v) + v * .04; } };
+// Ruf: Funktion t → Tonhöhe (Bildhöhe), mit Obertönen
+const ruf = (x0, l, f, s, st, ober = 2) => { for (let i = 0; i < l; i += 1.2) { const t = i / l, h = Math.sin(Math.PI * t) ** .5, y = f(t); for (let o = 0; o < ober; o++) tupf(x0 + i, y - o * 135, s * (1 - o * .25), st * h * (o ? .32 / o : 1)); } };
+for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const tief = klemme((j - 640) / 480); E[j * W + i] = .05 + tief * .2 + n(i / 34, j / 9) * .05 * (.4 + tief) + n(i / 260, j / 60) * .07 + r() * .05; }
+// Rotkehlchen: schnelle, hohe Triller
+for (let k = 0; k < 26; k++) ruf(70 + k * 15 + r() * 6, 12 + r() * 14, (t) => 860 - k * 3 - r() * 0 - Math.sin(t * 9 + k) * 60 - (k % 4) * 34, 3.2, .7 + r() * .3, 2);
+// Amsel: breite, geschwungene Pfiffe
+const am = [[0, 120, (t) => 820 - Math.sin(t * 3.1) * 90], [150, 90, (t) => 760 + t * 80], [262, 160, (t) => 800 - Math.sin(t * 6.3) * 70], [446, 70, (t) => 700 - t * 90], [530, 120, (t) => 790 - Math.sin(t * 3.1) * 130]];
+am.forEach(([a, l, f]) => ruf(560 + a, l, f, 7.5, 1, 3)); for (let k = 0; k < 16; k++) ruf(1100 - 420 + 20 + k * 0 + 440 + k * 7, 9, (t) => 610 - (k % 3) * 30 - t * 40, 2.4, .7, 2);
+// Kuckuck: zwei tiefe Töne
+[[1130, 0], [1395, 0]].forEach(([a]) => { ruf(a, 62, () => 968, 8, .85, 1); ruf(a + 96, 78, () => 1012, 8, .8, 1); });
+// Tannenmeise: Zickzack
+for (let k = 0; k < 15; k++) ruf(1440 + k * 23, 20, (t) => 700 - (k % 2 ? t : 1 - t) * 150, 3.4, .92, 2);
+const pal = rampe([[0, '#06281f'], [.18, '#0b4634'], [.4, '#1f7f4c'], [.62, '#8fcf4c'], [.82, '#e9f77c'], [1, '#ffffff']]);
+const c = document.getElementById('k'), x = c.getContext('2d'), im = x.createImageData(W, H);
+for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const o = klemme((j - 330) / 230), v = E[j * W + i] * (.25 + .75 * o), [a, b, d] = pal(v), q = (j * W + i) * 4; im.data[q] = a; im.data[q + 1] = b; im.data[q + 2] = d; im.data[q + 3] = 255; }
+x.putImageData(im, 0, 0);
+x.fillStyle = '#f0ffd9'; x.fillRect(1786 - 14, 470, 5, 655);
+</script>

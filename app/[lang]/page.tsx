@@ -4,6 +4,7 @@ import { Icon } from '@/components/Blatt';
 import { KontaktBluete, Kriterien, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { Werkstatt } from '@/components/Werkstatt';
+import { mische } from '@/lib/werkstatt';
 import { inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
 import { pfad } from '@/lib/routen';
@@ -50,12 +51,13 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
 
       <section className="section wrap" id="werkstatt" aria-labelledby="werkstatt-title">
         <Werkstatt
-          arbeiten={t.werkstatt}
+          arbeiten={mische(t.werkstatt, t.konzepte)}
           texte={{
             zurueck: s.werkstattZurueck,
             weiter: s.werkstattWeiter,
             von: s.werkstattVon,
             anonym: s.werkstattAnonym,
+            konzept: s.werkstattKonzept,
           }}
           kopf={
             <div className="section__head" data-calm="">

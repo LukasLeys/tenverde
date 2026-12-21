@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Arbeit } from '@/lib/inhalt';
 import { Icon } from './Blatt';
 
-type Texte = { zurueck: string; weiter: string; von: string; anonym: string; };
+type Texte = { zurueck: string; weiter: string; von: string; anonym: string; konzept: string };
 
 function farbe(art: string) {
   if (art === 'Website') return 'cyan';
@@ -15,7 +15,7 @@ function farbe(art: string) {
 
 const zwei = (n: number) => String(n).padStart(2, '0');
 
-/** Galerie der anonymisierten Arbeiten: wischen, mit Pfeiltasten oder mit den Knöpfen durchgehen. */
+/** Galerie der anonymisierten Arbeiten und eigenen Konzepte: wischen, mit Pfeiltasten oder mit den Knöpfen durchgehen. */
 export function Werkstatt({
   arbeiten,
   texte,
@@ -89,19 +89,20 @@ export function Werkstatt({
                 <i />
                 <i />
                 <i />
-                <span>{texte.anonym}</span>
+                <span>{a.konzept ? texte.konzept : texte.anonym}</span>
               </div>
               <Image
                 src={`/werkstatt/${a.id}.jpg`}
                 width={1800}
                 height={1125}
-                alt={`${a.art}: ${a.titel} (${texte.anonym})`}
+                alt={`${a.art}: ${a.titel} (${a.konzept ? texte.konzept : texte.anonym})`}
                 sizes="(max-width: 860px) 86vw, 54rem"
               />
             </div>
             <div className="arbeit__text" data-calm="">
               <div className="arbeit__zeile">
                 <span className="pille">{a.art}</span>
+                {a.konzept && <span className="arbeit__konzept">{texte.konzept}</span>}
                 <span className="arbeit__nr">{zwei(i + 1)}</span>
               </div>
               <h3>{a.titel}</h3>

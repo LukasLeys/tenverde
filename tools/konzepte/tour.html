@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><title>Skitouren</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/familjen-grotesk/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { font-family: 'Familjen Grotesk Variable'; color: #14213a; background: #dfe8f1; }
+canvas { position: absolute; inset: 0; width: 1440px; height: 900px; }
+.kopf { position: absolute; left: 56px; top: 48px; width: 500px; }
+h1 { font-size: 76px; line-height: .96; letter-spacing: -.035em; font-weight: 600; }
+.kopf p { margin-top: 20px; font-size: 24px; line-height: 1.35; width: 420px; }
+.marke { position: absolute; transform: translate(18px, -50%); background: #14213a; color: #fff; padding: 9px 15px 10px; border-radius: 8px; font-size: 21px; font-weight: 600; white-space: nowrap; }
+.marke.hell { background: #fff; color: #14213a; }
+.leiste { position: absolute; left: 56px; right: 56px; bottom: 44px; height: 136px; background: #fff; border-radius: 18px; box-shadow: 0 24px 50px -18px rgba(20,33,58,.45); display: grid; grid-template-columns: 322px 1fr; }
+.jetzt { padding: 24px 30px; border-right: 1px solid #d6dee8; }
+.jetzt b { font-size: 44px; letter-spacing: -.03em; line-height: 1; display: block; font-weight: 600; }
+.jetzt span { font-size: 20px; display: block; margin-top: 12px; }
+.zeit { position: relative; margin: 0 40px; }
+.band { position: absolute; left: 0; right: 0; top: 36px; height: 34px; border-radius: 8px; overflow: hidden; display: flex; }
+.band i { display: block; }
+.std { position: absolute; top: 86px; font-size: 19px; transform: translateX(-50%); color: #44536e; }
+.griff { position: absolute; top: 22px; width: 8px; height: 62px; background: #14213a; border-radius: 4px; box-shadow: 0 0 0 4px #fff; }
+.legende { position: absolute; right: 56px; top: 52px; display: flex; gap: 22px; font-size: 20px; font-weight: 600; background: #fff; padding: 13px 20px; border-radius: 12px; }
+.legende i { display: inline-block; width: 20px; height: 20px; border-radius: 5px; vertical-align: -4px; margin-right: 9px; }
+</style>
+<canvas id="k" width="1800" height="1125"></canvas>
+<div class="kopf"><h1>{{Um elf dreht die Route nach Norden.|At eleven the route turns north.}}</h1><p>{{Die Sonne weicht den Osthang auf. Ab dann führt der Weg über den schattigen Rücken.|The sun softens the east face. From then on the way leads up the shaded ridge.}}</p></div>
+<div class="legende"><span><i style="background:#ffd23f"></i>30°</span><span><i style="background:#ff8a2a"></i>35°</span><span><i style="background:#e5344a"></i>40°</span></div>
+<div class="marke" id="m1"></div><div class="marke hell" id="m2"></div><div class="marke hell" id="m3"></div>
+<div class="leiste"><div class="jetzt"><b>11:00</b><span>{{noch 1 h 20 zum Gipfel|1 h 20 to the summit}}</span></div>
+<div class="zeit"><div class="band"><i style="width:44%;background:#2f6bff"></i><i style="width:26%;background:#9dbdff"></i><i style="width:14%;background:#ffd23f"></i><i style="width:16%;background:#e5344a"></i></div><div class="griff" style="left:62.5%"></div><div id="std"></div></div></div>
+<script type="module">
+import { zufall, rauschen, klemme, rampe } from '/gemeinsam.js';
+const c = document.getElementById('k'), x = c.getContext('2d'), W = 1800, H = 1125;
+const n = rauschen(41);
+// Grobes Gelände, danach waschen Regentropfen Rinnen und Grate heraus
+const gw = 600, gh = 375, Z = new Float32Array(gw * gh);
+for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let a = 1, h = 0, f = 1; const u = i / 190, v = j / 190; for (let o = 0; o < 6; o++) { h += (o < 2 ? 1 - Math.abs(n(u * f + 3, v * f)) * 1.6 : n(u * f, v * f)) * a; a *= .46; f *= 2; } const d = Math.hypot((i - 425) / 330, (j - 135) / 250); Z[j * gw + i] = h * 13 + Math.exp(-d * d * 1.6) * 34; }
+const zr = zufall(5), pinsel = []; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) { const w = 3 - Math.hypot(a, b); if (w > 0) pinsel.push([a, b, w]); } const pw = pinsel.reduce((q, p) => q + p[2], 0);
+const hg = (x, y) => { const X = x | 0, Y = y | 0, u = x - X, v = y - Y, k = Y * gw + X, a = Z[k], b = Z[k + 1], c = Z[k + gw], d = Z[k + gw + 1]; return [(b - a) * (1 - v) + (d - c) * v, (c - a) * (1 - u) + (d - b) * u, a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v]; };
+for (let t = 0; t < 150000; t++) { let x = 4 + zr() * (gw - 9), y = 4 + zr() * (gh - 9), dx = 0, dy = 0, ve = 1, wa = 1, se = 0; for (let l = 0; l < 44; l++) { const X = x | 0, Y = y | 0, [gx, gy, h] = hg(x, y); dx = dx * .06 - gx * .94; dy = dy * .06 - gy * .94; const le = Math.hypot(dx, dy) || 1; dx /= le; dy /= le; const u = x - X, v = y - Y; x += dx; y += dy; if (x < 4 || y < 4 || x > gw - 5 || y > gh - 5) break; const dh = hg(x, y)[2] - h, ka = Math.max(-dh, .02) * ve * wa * 5; if (se > ka || dh > 0) { const ab = dh > 0 ? Math.min(dh, se) : (se - ka) * .25; se -= ab; const k = Y * gw + X; Z[k] += ab * (1 - u) * (1 - v); Z[k + 1] += ab * u * (1 - v); Z[k + gw] += ab * (1 - u) * v; Z[k + gw + 1] += ab * u * v; } else { const er = Math.min((ka - se) * .3, -dh); for (const [a, b, w] of pinsel) Z[(Y + b) * gw + X + a] -= er * w / pw; se += er; } ve = Math.sqrt(Math.max(0, ve * ve - dh * 1.2)); wa *= .985; } }
+const kub = (a, b, c, d, t) => b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))), zz = (i, j) => Z[klemme(j, 0, gh - 1) * gw + klemme(i, 0, gw - 1)];
+const hoehe = (px, py) => { const x = px / 3, y = py / 3, X = Math.floor(x), Y = Math.floor(y), r = [-1, 0, 1, 2].map((b) => kub(zz(X - 1, Y + b), zz(X, Y + b), zz(X + 1, Y + b), zz(X + 2, Y + b), x - X)); return kub(...r, y - Y) / 26; };
+const F = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) F[j * W + i] = hoehe(i, j);
+const at = (i, j) => F[klemme(j, 0, H - 1) * W + klemme(i, 0, W - 1)];
+const probe = []; for (let j = 40; j < H - 40; j += 9) for (let i = 40; i < W - 40; i += 9) probe.push(Math.hypot(at(i + 5, j) - at(i - 5, j), at(i, j + 5) - at(i, j - 5)) / 10 * 92); probe.sort((a, b) => a - b); const [S1, S2, S3] = [.76, .88, .96].map((q) => probe[probe.length * q | 0]);
+const licht = rampe([[0, '#5f7fa8'], [.35, '#9db6d2'], [.62, '#dfe8f1'], [1, '#ffffff']]);
+const img = x.createImageData(W, H), S = 92;
+const steil = (i, j, r = 3) => { const gx = (at(i + r, j) - at(i - r, j)) / (2 * r) * S, gy = (at(i, j + r) - at(i, j - r)) / (2 * r) * S; return [gx, gy, Math.hypot(gx, gy)]; };
+for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  const [gx, gy] = steil(i, j, 1), g = steil(i, j, 5)[2], l = 1 / Math.sqrt(1 + gx * gx + gy * gy);
+  let [r, gr, b] = licht(klemme((.62 * gx + .55 * gy) * l * .62 + .66 * l + .12));
+  const k = g > S3 ? [229, 52, 74] : g > S2 ? [255, 138, 42] : g > S1 ? [255, 210, 63] : null;
+  if (k) { const m = .62, t = (r + gr + b) / 765; r = r * (1 - m) + k[0] * m * (.55 + .5 * t); gr = gr * (1 - m) + k[1] * m * (.55 + .5 * t); b = b * (1 - m) + k[2] * m * (.55 + .5 * t); }
+  const h = F[j * W + i] * 26, q = Math.abs(h - Math.round(h)), dh = Math.hypot(at(i + 1, j) - at(i - 1, j), at(i, j + 1) - at(i, j - 1)) * 13 + 1e-5;
+  const fett = Math.round(h) % 5 === 0, li = klemme(1.15 - q / dh * (fett ? .62 : 1)) * (fett ? .5 : .22); r = r * (1 - li) + 30 * li; gr = gr * (1 - li) + 52 * li; b = b * (1 - li) + 92 * li;
+  // Links ruhiger, damit die Überschrift lesbar steht
+  const ruhe = klemme(1 - Math.hypot(i / 980, (j - 170) / 560)) ** .7 * 1.75, m = klemme(ruhe); r += (232 - r) * m; gr += (239 - gr) * m; b += (246 - b) * m;
+  const o = (j * W + i) * 4; img.data[o] = r; img.data[o + 1] = gr; img.data[o + 2] = b; img.data[o + 3] = 255;
+}
+x.putImageData(img, 0, 0);
+// Wegsuche auf grobem Gitter
+const G = 6, w = W / G | 0, h = H / G | 0; let gip = 0, gi = 0, gj = 0;
+for (let j = 40; j < 110; j++) for (let i = 180; i < 262; i++) { const v = at(i * G, j * G); if (v > gip) { gip = v; gi = i; gj = j; } }
+function weg(si, sj, straf) {
+  const D = new Float64Array(w * h).fill(1e9), V = new Int32Array(w * h).fill(-1), heap = [[0, sj * w + si]]; D[sj * w + si] = 0;
+  const auf = (e) => { heap.push(e); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+  const ab = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let k = 0; for (;;) { let m = 2 * k + 1; if (m >= heap.length) break; if (m + 1 < heap.length && heap[m + 1][0] < heap[m][0]) m++; if (heap[k][0] <= heap[m][0]) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return t; };
+  while (heap.length) { const [d, k] = ab(); if (d > D[k]) continue; const i = k % w, j = k / w | 0; if (i === gi && j === gj) break;
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { if (!a && !b) continue; const I = i + a, J = j + b; if (I < 2 || J < 2 || I > w - 3 || J > h - 3) continue; const [gx, gy, g] = steil(I * G, J * G, 5); const q = d + Math.hypot(a, b) * (1 + Math.max(0, g - S1 * .6) ** 2 * 60 + (J > 138 ? 30 : 0) + straf(I, J, gx, gy)); const K = J * w + I; if (q < D[K]) { D[K] = q; V[K] = k; auf([q, K]); } } }
+  const p = []; let k = gj * w + gi; while (k >= 0) { p.push([k % w * G, (k / w | 0) * G]); k = V[k]; }
+  let q = p.reverse(); for (let r = 0; r < 5; r++) q = q.map((a, i) => i && i < q.length - 1 ? [(q[i - 1][0] + a[0] * 2 + q[i + 1][0]) / 4, (q[i - 1][1] + a[1] * 2 + q[i + 1][1]) / 4] : a); return q;
+}
+const zug = (p, f, b, d = []) => { x.setLineDash(d); x.strokeStyle = f; x.lineWidth = b; x.lineJoin = x.lineCap = 'round'; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+const si = 96, sj = 128;
+const alt = weg(si, sj, () => 0), neu = weg(si, sj, (I, J) => { const d = Math.min(...alt.filter((_, i) => i % 8 === 0 && i > alt.length * .3 && i < alt.length * .88).map(([a, b]) => Math.hypot(a / G - I, b / G - J))); return d < 26 ? (26 - d) * .22 : 0; });
+zug(alt, '#ffffff', 9); zug(alt, '#14213a', 4.5, [2, 13]);
+zug(neu, '#ffffff', 20); zug(neu, '#2f6bff', 11);
+const punkt = ([a, b], r, f) => { x.setLineDash([]); x.beginPath(); x.arc(a, b, r, 0, 7); x.fillStyle = f; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); };
+punkt(neu[0], 14, '#14213a'); punkt([gi * G, gj * G], 16, '#14213a'); const hier = neu[neu.length * .42 | 0]; punkt(hier, 18, '#2f6bff');
+const setze = (id, [a, b], t) => { const e = document.getElementById(id); e.style.left = a / 1.25 + 'px'; e.style.top = b / 1.25 + 'px'; e.textContent = t; };
+setze('m1', [gi * G, gj * G], '{{Gipfel 2.841 m|Summit 2,841 m}}'); setze('m2', hier, '11:00'); setze('m3', alt[alt.length * .55 | 0], '{{bis 11:00|until 11:00}}');
+document.getElementById('std').innerHTML = [6, 8, 10, 12, 14].map((s, i) => `<span class="std" style="left:${i * 25}%">${s}:00</span>`).join('');
+</script>

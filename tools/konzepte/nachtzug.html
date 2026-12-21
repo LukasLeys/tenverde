@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Nachtzug</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/jost/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { font-family: 'Jost Variable'; color: #fff; background: #0c1030; }
+svg { position: absolute; inset: 0; }
+h1 { position: absolute; left: 64px; top: 40px; font-size: 118px; line-height: .92; letter-spacing: -.04em; font-weight: 500; width: 900px; }
+.h { position: absolute; top: 640px; transform: translateX(-50%); font-size: 21px; white-space: nowrap; text-align: center; line-height: 1.2; }
+.h b { font-size: 34px; font-weight: 500; display: block; letter-spacing: -.02em; }
+.b { position: absolute; left: 64px; right: 64px; bottom: 44px; height: 110px; background: #fff7ea; color: #161a3f; border-radius: 55px; display: flex; align-items: center; padding: 0 18px 0 48px; font-size: 21px; }
+.b div { flex: 1; line-height: 1.2; } .b b { display: block; font-size: 31px; font-weight: 500; letter-spacing: -.02em; }
+.b strong { background: #f0522d; color: #fff; font-weight: 500; font-size: 28px; height: 76px; border-radius: 38px; padding: 0 40px; display: grid; place-items: center; }
+</style>
+<svg id="s" width="1440" height="900" viewBox="0 0 1440 900"></svg>
+<h1>{{Einschlafen.<br>Süden.|Fall asleep.<br>Wake up south.}}</h1><div id="z"></div>
+<div class="b"><div>{{Von|From}}<b>Innsbruck</b></div><div>{{Nach|To}}<b>{{Rom|Rome}}</b></div><div>{{Freitag|Friday}}<b>{{20:44 bis 09:10|20:44 to 09:10}}</b></div><div>{{Bett|Berth}}<b>{{unten, Fenster|lower, window}}</b></div><strong>{{Bett wählen|Choose a berth}}</strong></div>
+<script type="module">
+import { zufall, rauschen, klemme } from '/gemeinsam.js';
+const r = zufall(4), n = rauschen(15), s = [];
+s.push(`<defs><linearGradient id="h"><stop offset="0" stop-color="#3a2a63"/><stop offset=".18" stop-color="#1a1b4b"/><stop offset=".48" stop-color="#0c1030"/><stop offset=".7" stop-color="#33306f"/><stop offset=".86" stop-color="#d9657a"/><stop offset="1" stop-color="#ffb765"/></linearGradient>
+<linearGradient id="v" x2="0" y2="1"><stop offset=".1" stop-color="#0c1030" stop-opacity=".55"/><stop offset=".6" stop-color="#0c1030" stop-opacity="0"/></linearGradient>
+<radialGradient id="so"><stop offset="0" stop-color="#fff2c9"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient>
+${[['e1', '#5b3d78', '#2b2a63', '#8a4c80', '#e08a78'], ['e2', '#3b2a5e', '#1b1e4f', '#5e3a72', '#bb5f6c'], ['e3', '#231c47', '#10143a', '#3b2a5c', '#7d3f5a'], ['e4', '#120f2d', '#080a22', '#1e1839', '#40213f']].map(([i, a, b, c, d]) => `<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x2="1440"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".75" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient>`).join('')}</defs>
+<rect width="1440" height="900" fill="url(#h)"/><rect width="1440" height="900" fill="url(#v)"/>`);
+for (let i = 0; i < 190; i++) { const a = r() * 1080, h = 1 - Math.abs(a - 600) / 640; s.push(`<circle cx="${a}" cy="${r() * 460}" r="${.6 + r() * 1.5}" fill="#fff" opacity="${klemme(h) * (.35 + r() * .65)}"/>`); }
+s.push('<circle cx="1330" cy="392" r="250" fill="url(#so)"/><circle cx="1330" cy="392" r="42" fill="#fff6dc"/><path transform="translate(70 -8)" d="M812 100A40 40 0 1 0 846 152 34 34 0 0 1 812 100Z" fill="#fdf3d8"/>');
+// Vom Hochgebirge (links) zu sanften Hügeln (rechts)
+const ebene = (y, hoch, sanft, id, f, seed) => { let d = `M0 900`; const o = []; for (let x = 0; x <= 1440; x += 3) { const t = klemme((x - 300) / 700), sp = klemme(1 - Math.abs(n(x / (210 * f) + seed, seed + .37)) * 1.25) ** 1.4 * hoch + n(x / 46 + seed, 3.3) * hoch * .3 + n(x / 15, seed + .4) * hoch * .1, hu = (n(x / (300 * f) + seed, 9) * .5 + .5) * sanft; const h = y - (sp * (1 - t) ** 1.2 + hu * t); o.push([x, h]); d += `L${x} ${h.toFixed(1)}`; } s.push(`<path d="${d}L1440 900Z" fill="url(#${id})"/>`); return o; };
+const e1 = ebene(556, 205, 66, 'e1', 1, 2.3);
+s.push(`<path d="${e1.filter(([x]) => x < 760).map(([x, h], i) => `${i ? 'L' : 'M'}${x} ${h.toFixed(1)}`).join('')}${e1.filter(([x]) => x < 760).reverse().map(([x, h]) => { const t = klemme((440 - h) / 150); return `L${x} ${(h + t * (24 + 34 * (n(x / 13, 5) + .6))).toFixed(1)}`; }).join('')}Z" fill="#e9defa" opacity=".82"/>`);
+ebene(588, 170, 74, 'e2', .8, 6.1); const e3 = ebene(628, 78, 52, 'e3', .7, 11.7);
+const auf = (x) => e3[klemme(Math.round(x / 3), 0, 480)][1];
+// Zypressen und Pinien im Süden, Fichten im Norden
+for (let i = 0; i < 42; i++) { const x = 20 + r() * 420, h = 18 + r() * 20, y = auf(x) + 6; s.push(`<path d="M${x} ${y - h}l${h * .26} ${h}h-${h * .52}z" fill="#120f2d"/>`); }
+for (let i = 0; i < 17; i++) { const x = 1010 + r() * 410, h = 36 + r() * 34, y = auf(x) + 5; s.push(`<path d="M${x} ${y - h}q${h * .15} ${h * .55} 2 ${h}h-4q-${h * .15}-${h * .45} 2-${h}z" fill="#2a1836"/>`); }
+for (const x of [1090, 1236, 1402]) { const y = auf(x) + 6; s.push(`<path d="M${x} ${y}q3-34 0-58" stroke="#2a1836" stroke-width="5"/><path d="M${x - 42} ${y - 56}q8-30 42-30t42 30q-42 10-84 0z" fill="#2a1836"/>`); }
+s.push('<rect y="612" width="1440" height="288" fill="url(#e4)"/>');
+// Zug mit beleuchteten Fenstern
+const zx = 330, wg = 196; for (let k = 0; k < 4; k++) { const a = zx + k * (wg + 6); s.push(`<rect x="${a}" y="566" width="${wg}" height="43" rx="${k === 3 ? '6' : 5}" fill="#f0522d"/><rect x="${a}" y="596" width="${wg}" height="6" fill="#fff7ea"/>`); for (let j = 0; j < 9; j++) s.push(`<rect x="${a + 11 + j * 20}" y="574" width="13" height="15" rx="2" fill="${r() > .45 ? '#ffe3a1' : '#7d2436'}"/>`); }
+const l = zx + 4 * (wg + 6); s.push(`<path d="M${l} 566h96q34 4 46 43h-142z" fill="#f0522d"/><path d="M${l + 92} 573h8q18 4 26 18h-34z" fill="#0c1030"/><rect x="${l}" y="596" width="138" height="6" fill="#fff7ea"/><path d="M${l + 142} 602l250-16v44z" fill="#ffe3a1" opacity=".22"/>`);
+s.push('<path d="M0 612.500H1440" stroke="#fff7ea" stroke-width="3"/>');
+document.getElementById('s').innerHTML = s.join('');
+const st = [[96, '20:44', 'Innsbruck'], [330, '21:22', '{{Brenner|Brenner}}'], [600, '00:15', 'Verona'], [900, '03:50', '{{Bologna|Bologna}}'], [1130, '06:20', '{{Florenz|Florence}}'], [1340, '09:10', '{{Rom|Rome}}']];
+document.getElementById('z').innerHTML = st.map(([x, h, o]) => `<div class="h" style="left:${x}px"><b>${h}</b>${o}</div>`).join('');
+document.getElementById('s').innerHTML += st.map(([x]) => `<circle cx="${x}" cy="612.500" r="8" fill="#fff7ea" stroke="#0c1030" stroke-width="4"/>`).join('');
+</script>

@@ -48,6 +48,8 @@ export type Arbeit = {
   art: string;
   titel: string;
   text: string;
+  /** Eigene Studie ohne Auftraggeber. Bild aus tools/konzept-bilder.mjs */
+  konzept?: boolean;
 };
 
 export type Kriterium = { k: string; v: string };
@@ -115,11 +117,12 @@ const de = {
     projekteLead: 'Unternehmen, die wir selbst aufbauen: Software für Recht, Immobilien und Unternehmen, dazu ein Podcast über Krypto.',
     werkstattH2: 'Aktuelle Referenzen',
     werkstattLead:
-      'Websites, Apps und Software aus den letzten Monaten, für Kanzleien, Marken, Vereine und Betriebe. Namen, Logos und Gesichter haben wir unkenntlich gemacht.',
+      'Websites, Apps und Software aus den letzten Monaten, für Kanzleien, Marken, Vereine und Betriebe. Namen, Logos und Gesichter haben wir unkenntlich gemacht. Dazwischen zeigen wir eigene Konzepte, sie sind so gekennzeichnet.',
     werkstattZurueck: 'Vorherige Arbeit',
     werkstattWeiter: 'Nächste Arbeit',
     werkstattVon: 'von',
     werkstattAnonym: 'anonymisiert',
+    werkstattKonzept: 'Eigenes Konzept',
     websiteFolgt: 'Website folgt',
     strategieH2: 'Wo wir investieren',
     strategieLead:
@@ -214,6 +217,22 @@ const de = {
     { id: 'verein-demo', art: 'App', titel: 'Vereinsverwaltung zum Ausprobieren', text: 'Eine Demo, in der Vereine ohne Anmeldung sehen, wie Spenden erfasst und gemeldet werden.' },
     { id: 'neojuris', art: 'Website', titel: 'KI für juristische Arbeit', text: 'Auftritt eines Legal-Tech-Unternehmens mit KI-Produkten für Recherche, Entwürfe und Prüfung von Dokumenten.' },
     { id: 'karte', art: 'Web-App', titel: 'Tierkarte für Reisende', text: 'Höfe, Streichelzoos und Tierparks in ganz Europa auf einer Karte, gefiltert nach Tierart und Umkreis.' },
+  ] satisfies Arbeit[],
+
+  /** Eigene Studien ohne Auftraggeber. In der Galerie immer als Konzept gekennzeichnet, nie als Referenz. */
+  konzepte: [
+    { id: 'konzept-tour-de', konzept: true, art: 'App', titel: 'Skitouren nach Tageszeit', text: 'Die Karte rechnet mit Sonne, Hangneigung und Uhrzeit. Wird ein Hang zu warm, dreht die Route auf die schattige Seite.' },
+    { id: 'konzept-ersatzteil-de', konzept: true, art: 'App', titel: 'Ersatzteil aus dem Foto', text: 'Kaputtes Teil fotografieren, die App erkennt Maße und Zähne und schickt die Datei an einen 3D-Drucker in der Nähe.' },
+    { id: 'konzept-leerstand-de', konzept: true, art: 'Web-App', titel: 'Leere Geschäfte auf Zeit', text: 'Leerstand wird für ein paar Tage buchbar: für Pop-up-Läden, Ausstellungen oder eine Backstube im Advent.' },
+    { id: 'konzept-arztbrief-de', konzept: true, art: 'Web-App', titel: 'Arztbrief in klarer Sprache', text: 'Links der Befund, rechts, was er bedeutet. Jeder Satz bleibt mit der Stelle im Original verbunden.' },
+    { id: 'konzept-sonnenstrom-de', konzept: true, art: 'Software', titel: 'Sonnenstrom für die Nachbarschaft', text: 'Zeigt einer Energiegemeinschaft live, welches Dach gerade abgibt und in welcher Küche der Strom ankommt.' },
+    { id: 'konzept-waldradio-de', konzept: true, art: 'App', titel: 'Waldradio fürs Hotelzimmer', text: 'Ein Mikrofon am Balkon, eine Anzeige am Bett. Gäste sehen, welcher Vogel sie gerade weckt.' },
+    { id: 'konzept-baustoffe-de', konzept: true, art: 'Web-App', titel: 'Restbörse für Baustoffe', text: 'Was auf der einen Baustelle übrig bleibt, holt die nächste ab. Sortiert nach Material, Menge und Entfernung.' },
+    { id: 'konzept-erinnerungen-de', konzept: true, art: 'Website', titel: 'Familiengeschichte per Telefon', text: 'Jede Woche ein Anruf mit einer Frage. Aus den Antworten entsteht ein gedrucktes Buch für die Familie.' },
+    { id: 'konzept-weinberg-de', konzept: true, art: 'Software', titel: 'Frostwarnung für Weingärten', text: 'Sagt für jede Parzelle voraus, wann die Temperatur unter null fällt, und stellt die Beregnung rechtzeitig.' },
+    { id: 'konzept-rundgang-de', konzept: true, art: 'App', titel: 'Angebot aus dem Rundgang', text: 'Durch die Wohnung gehen und laut sagen, was zu tun ist. Am Ende steht ein fertiges Angebot mit Mengen und Preisen.' },
+    { id: 'konzept-nachtzug-de', konzept: true, art: 'Website', titel: 'Buchung für Nachtzüge', text: 'Die Strecke als eine einzige Landschaft: links Abend in den Alpen, rechts Sonnenaufgang im Süden.' },
+    { id: 'konzept-buffet-de', konzept: true, art: 'Software', titel: 'Frühstück ohne Überschuss', text: 'Rechnet aus Anreisen, Wetter und Gruppen aus, wie viel vom Buffet morgen wirklich gegessen wird.' },
   ] satisfies Arbeit[],
 
   startups: {
@@ -512,11 +531,12 @@ const en: Inhalt = {
     projekteLead: 'Companies we build ourselves: software for law, real estate and businesses, plus a podcast about crypto.',
     werkstattH2: 'Recent work',
     werkstattLead:
-      'Websites, apps and software from the past few months, for law firms, brands, associations and businesses. We have blurred names, logos and faces.',
+      'Websites, apps and software from the past few months, for law firms, brands, associations and businesses. We have blurred names, logos and faces. In between you will find concepts of our own, marked as such.',
     werkstattZurueck: 'Previous work',
     werkstattWeiter: 'Next work',
     werkstattVon: 'of',
     werkstattAnonym: 'anonymised',
+    werkstattKonzept: 'Our own concept',
     websiteFolgt: 'Website coming soon',
     strategieH2: 'Where we invest',
     strategieLead: 'tenverde invests its own capital and holds for the long term. We decide ourselves and quickly, with no fund and no committee.',
@@ -572,6 +592,22 @@ const en: Inhalt = {
     { ...de.werkstatt[17], art: 'App', titel: 'Association software demo', text: 'A demo where associations see, without signing up, how donations are recorded and reported.' },
     { ...de.werkstatt[18], art: 'Website', titel: 'AI for legal work', text: 'Site for a legal tech company with AI products for research, drafting and document review.' },
     { ...de.werkstatt[19], art: 'Web app', titel: 'Animal map for travellers', text: 'Farms, petting zoos and wildlife parks across Europe on one map, filtered by animal and distance.' },
+  ],
+
+  /** Eigene Studien ohne Auftraggeber. In der Galerie immer als Konzept gekennzeichnet, nie als Referenz. */
+  konzepte: [
+    { id: 'konzept-tour-en', konzept: true, art: 'App', titel: 'Ski tours by time of day', text: 'The map works with sun, slope angle and time. When a face gets too warm, the route turns to the shaded side.' },
+    { id: 'konzept-ersatzteil-en', konzept: true, art: 'App', titel: 'Spare part from a photo', text: 'Photograph the broken part. The app recognises dimensions and teeth and sends the file to a 3D printer nearby.' },
+    { id: 'konzept-leerstand-en', konzept: true, art: 'Web app', titel: 'Empty shops for a while', text: 'Vacant shops can be booked for a few days, for pop-up stores, exhibitions or a bakery in Advent.' },
+    { id: 'konzept-arztbrief-en', konzept: true, art: 'Web app', titel: 'Doctor’s letter in plain words', text: 'The report on the left, what it means on the right. Every sentence stays linked to its place in the original.' },
+    { id: 'konzept-sonnenstrom-en', konzept: true, art: 'Software', titel: 'Solar power for the neighbourhood', text: 'Shows an energy community live which roof is sharing and whose kitchen the power ends up in.' },
+    { id: 'konzept-waldradio-en', konzept: true, art: 'App', titel: 'Forest radio for hotel rooms', text: 'A microphone on the balcony, a display by the bed. Guests see which bird is waking them up.' },
+    { id: 'konzept-baustoffe-en', konzept: true, art: 'Web app', titel: 'Exchange for leftover materials', text: 'What one site has left over, the next one collects. Sorted by material, quantity and distance.' },
+    { id: 'konzept-erinnerungen-en', konzept: true, art: 'Website', titel: 'Family history by phone', text: 'One call a week with one question. The answers become a printed book for the family.' },
+    { id: 'konzept-weinberg-en', konzept: true, art: 'Software', titel: 'Frost warning for vineyards', text: 'Predicts for every plot when the temperature drops below zero and sets the sprinklers in time.' },
+    { id: 'konzept-rundgang-en', konzept: true, art: 'App', titel: 'A quote from a walk-through', text: 'Walk through the flat and say out loud what needs doing. At the end there is a finished quote with quantities and prices.' },
+    { id: 'konzept-nachtzug-en', konzept: true, art: 'Website', titel: 'Booking for night trains', text: 'The whole route as one landscape: evening in the Alps on the left, sunrise in the south on the right.' },
+    { id: 'konzept-buffet-en', konzept: true, art: 'Software', titel: 'Breakfast without surplus', text: 'Uses arrivals, weather and groups to work out how much of the buffet will really be eaten tomorrow.' },
   ],
 
   startups: {

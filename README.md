@@ -14,6 +14,8 @@ node tools/pruefe-seiten.mjs http://localhost:3200 --shots <ordner>   # alle Sei
 
 `tools/pruefe-seiten.mjs` braucht Chromium. Ein anderer Pfad lässt sich mit `CHROMIUM_PFAD` setzen.
 
+Bilder der Galerie: `tools/werkstatt-bilder.mjs` nimmt die echten Arbeiten auf und macht sie unkenntlich. `tools/konzept-bilder.mjs` rendert die eigenen Konzepte aus `tools/konzepte/` (Pakete dafür stehen im Kopf der Datei). Konzepte haben keinen Auftraggeber und tragen in der Galerie immer „Eigenes Konzept“.
+
 ## Aufbau
 
 - `app/[lang]/…`: alle Seiten. Deutsch liegt ohne Präfix an der Wurzel (`/strategie`), Englisch unter `/en` mit englischen Adressen (`/en/strategy`). `middleware.ts` übersetzt die öffentlichen Adressen auf die internen Ordner und leitet `/de/…` sowie deutsche Slugs unter `/en` um.

@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Rundgang</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/hanken-grotesk/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<script type="importmap">{ "imports": { "three": "/npm/three/build/three.module.js", "three/addons/": "/npm/three/examples/jsm/" } }</script><script>window.wartet = true;</script>
+<style>
+body { background: #d5cffa; color: #1d1442; font-family: 'Hanken Grotesk Variable'; }
+h1 { position: absolute; left: 60px; top: 46px; font-size: 74px; line-height: .98; letter-spacing: -.045em; font-weight: 700; width: 760px; }
+.z { position: absolute; transform: translate(-32px, -100%); background: #1d1442; color: #fff; padding: 13px 18px 14px; border-radius: 16px 16px 16px 0; font-size: 21px; font-weight: 550; line-height: 1.25; white-space: nowrap; box-shadow: 0 14px 26px -10px rgba(29,20,66,.55); }
+.z.r { transform: translate(-100%, -100%); border-radius: 16px 16px 0 16px; }
+.a { position: absolute; right: 56px; top: 56px; width: 420px; bottom: 56px; background: #fff; border-radius: 6px; padding: 38px 36px; box-shadow: 0 34px 60px -26px rgba(29,20,66,.5); display: flex; flex-direction: column; }
+.a h2 { font-size: 40px; letter-spacing: -.035em; line-height: 1; font-weight: 700; } .a > p { font-size: 20px; margin-top: 10px; color: #574d80; }
+.a li { display: grid; grid-template-columns: 1fr auto; gap: 14px; font-size: 24px; font-weight: 600; padding: 21px 0; border-bottom: 1px solid #d9d4ee; line-height: 1.2; } .a ul { margin-top: 22px; } .a li small { display: block; font-size: 19px; font-weight: 450; color: #574d80; margin-top: 5px; }
+.s { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; font-weight: 600; } .s b { font-size: 54px; letter-spacing: -.045em; }
+.k { background: #5a34f2; color: #fff; text-align: center; font-size: 24px; font-weight: 650; border-radius: 12px; padding: 18px; margin-top: 20px; }
+</style>
+<h1>{{Durchgehen, reden, Angebot fertig.|Walk through, talk, quote done.}}</h1><div id="z"></div>
+<div class="a"><h2>{{Angebot|Quote}}</h2><p>{{Aus 4 Minuten Rundgang|From a 4 minute walk-through}}</p><ul><li><span>{{Wohnzimmer ausmalen|Paint living room}}<small>{{34 m², zwei Anstriche|34 m², two coats}}</small></span>{{476 €|€476}}</li><li><span>{{Bad neu verfliesen|Retile bathroom}}<small>{{6 m² Boden|6 m² floor}}</small></span>{{540 €|€540}}</li><li><span>{{Tür tauschen|Replace door}}<small>{{Schlafzimmer|Bedroom}}</small></span>{{390 €|€390}}</li></ul><div class="s"><span>{{Summe|Total}}</span><b>{{1.406 €|€1,406}}</b></div><div class="k">{{Angebot senden|Send quote}}</div></div>
+<script type="module">
+import { buehne, T } from '/szene.js';
+const b = buehne({ hoehe: 20.6, von: [16, 20, 20], ziel: [0, 0, 0], versatz: [-5.3, -3.6], sonne: [-8, 17, 9], staerke: 2.7, erde: '#b8aef0', umgebung: 1.7 }), q = b.quader;
+const wand = b.m('#ffffff'), kante = b.m('#1d1442'), eiche = ['#d9a066', '#cf9258', '#e2ad74'].map((f) => b.m(f)), lila = b.m('#5a34f2'), orange = b.m('#ff7a3d'), gelb = b.m('#ffc93d'), stoff = b.m('#f4efff'), gruen = b.m('#1f9d6b'), blau = b.m('#7cc4ff'), grau = b.m('#c9c3e0'), rosa = b.m('#ff9fb8'), sockel = b.m('#a99ef0');
+q(15.4, .5, 11.4, sockel, 0, -.27, 0, undefined, .12);
+// Böden: Dielen, Schlafzimmer, Fliesen
+for (let i = 0; i < 18; i++) for (let j = 0; j < 4; j++) q(2.1, .06, .6, eiche[(i * 7 + j * 3) % 3], -6.4 + j * 2.13 + (i % 2 ? .0 : .0), .02, -5.1 + i * .61);
+q(6.1, .07, 5.4, rosa, 4.2, .02, 2.6); for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) q(.62, .07, .62, (i + j) % 2 ? blau : wand, 1.55 + i * .67, .02, -4.8 + j * .67);
+// Wände: hinten und links hoch, vorne niedrig
+const W = (B, H, L, x, z) => { q(B, H, L, wand, x, H / 2, z); q(B + .01, .07, L + .01, kante, x, H + .03, z); };
+W(15, 3, .25, 0, -5.55); W(.25, 3, 11.3, -7.4, 0); W(.25, 3, 1.9, 1.05, -4.55); W(.25, 3, 1.5, 1.05, -1.2); W(6.4, 3, .25, 4.25, -.15); W(.25, 1, 2.2, 1.05, 1.1); W(.25, 1, 1.6, 1.05, 4.7); W(.25, .8, 11.3, 7.4, 0); W(15, .8, .25, 0, 5.55);
+// Musterfläche: zwei Anstriche an der Wohnzimmerwand
+q(5.2, 2.9, .06, lila, -3.6, 1.46, -5.4); q(.06, 2.9, 3.6, lila, -7.25, 1.46, -3.5);
+q(1.7, 1.5, .1, blau, -3.2, 1.75, -5.35); q(1.84, .1, .14, wand, -3.2, 2.52, -5.33); q(1.84, .1, .14, wand, -3.2, .98, -5.33); q(.08, 1.5, .14, wand, -3.2, 1.75, -5.32);
+// Sofa, Teppich, Tisch, Regal, Pflanze
+const te = b.setz(new T.CylinderGeometry(2.1, 2.1, .06, 80), gelb, -3.5, .08, .3); te.scale.z = .85;
+q(3.4, .55, 1.3, orange, -3.6, .42, -2.3, undefined, .16); q(3.4, 1, .42, orange, -3.6, .78, -2.85, undefined, .16); q(.42, .85, 1.35, orange, -5.3, .55, -2.3, undefined, .16); q(.42, .85, 1.35, orange, -1.9, .55, -2.3, undefined, .16); q(.8, .62, .22, stoff, -4.4, 1, -2.5, undefined, .1).rotation.x = -.25;
+b.setz(new T.CylinderGeometry(.85, .85, .1, 64), wand, -3.4, .62, .3); b.setz(new T.CylinderGeometry(.09, .3, .55, 24), kante, -3.4, .32, .3); b.setz(new T.CylinderGeometry(.13, .1, .22, 24), lila, -3.2, .78, .15);
+q(.5, 2, 2.1, eiche[0], -7, 1, 3.3); for (let i = 0; i < 3; i++) for (let j = 0; j < 7; j++) q(.36, .4 + (j * 3 % 4) * .04, .15, [lila, orange, gelb, gruen, rosa][(i + j) % 5], -6.68, .42 + i * .62, 2.5 + j * .24);
+const topf = b.setz(new T.CylinderGeometry(.36, .26, .6, 32), wand, -6.4, .35, .9); for (let i = 0; i < 9; i++) { const e = b.setz(new T.SphereGeometry(.42, 20, 14), gruen, -6.4 + Math.cos(i * .7) * .32, 1.25 + (i % 3) * .3, .9 + Math.sin(i * .7) * .32); e.scale.set(.42, 1.25, .8); e.rotation.set(Math.sin(i) * .5, i * .7, Math.cos(i * .7) * .45); }
+q(2.4, .12, 1.3, eiche[1], -2.6, 1.02, 3.6); for (const [x, z] of [[-3.65, 3.1], [-1.55, 3.1], [-3.65, 4.1], [-1.55, 4.1]]) q(.1, 1, .1, kante, x, .5, z); for (const [x, z] of [[-3.1, 2.5], [-2, 4.7]]) { q(.72, .1, .72, lila, x, .62, z, undefined, .04); q(.72, .8, .1, lila, x, 1.05, z + (z < 3 ? -.32 : .32), undefined, .04); q(.1, .6, .1, kante, x, .3, z); }
+// Schlafzimmer
+q(2.7, .4, 3.4, eiche[2], 5, .3, 2.5, undefined, .08); q(2.5, .4, 3.2, wand, 5, .62, 2.5, undefined, .16); q(2.62, .3, 2.1, lila, 5, .78, 3.1, undefined, .14); q(1, .26, .62, stoff, 4.4, .93, 1.3, undefined, .12); q(1, .26, .62, stoff, 5.6, .93, 1.3, undefined, .12); q(2.7, 1.2, .16, eiche[2], 5, .7, .7);
+// Tür, die getauscht wird: steht offen
+const tg = new T.Group(); tg.position.set(1.05, 0, 3.9); tg.rotation.y = .75; b.s.add(tg); q(.1, 2.1, 1.5, orange, 0, 1.08, -.75, tg); b.setz(new T.SphereGeometry(.09, 16, 12), gelb, .12, 1.05, -1.3, tg);
+// Bad
+q(2.6, .8, 1.25, wand, 5.7, .42, -4.6, undefined, .3); q(2.2, .1, .88, blau, 5.7, .8, -4.6, undefined, .05); q(1.1, .16, .8, wand, 2.3, .95, -5, undefined, .07); b.setz(new T.CylinderGeometry(.09, .16, .9, 24), grau, 2.3, .45, -5); const sp = b.setz(new T.CylinderGeometry(.52, .52, .06, 64), blau, 2.3, 2.05, -5.38); sp.rotation.x = Math.PI / 2;
+for (let i = 0; i < 6; i++) { const e = q(.6, .07, .6, wand, 6.7 - (i % 2) * .08, .12 + i * .08, -1.05); e.rotation.y = i * .12; }
+b.zeichne();
+document.getElementById('z').innerHTML = [[-6.6, 3.1, -5.4, '{{„Hier alles neu ausmalen.“|“Repaint all of this.”}}'], [6.2, 3.1, -5.4, '{{„Die Fliesen gehören raus.“|“These tiles have to go.”}}', 1], [1.5, 2.2, 3.3, '{{„Die Tür klemmt, bitte tauschen.“|“The door sticks, replace it.”}}']].map(([x, y, z, t, r]) => { const [a, c] = b.punkt(x, y, z); return `<div class="z${r ? ' r' : ''}" style="left:${a}px;top:${c - 10}px">${t}</div>`; }).join('');
+</script>

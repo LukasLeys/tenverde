@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Buffet</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/gabarito/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { background: #7cc6f5; color: #0d2240; font-family: 'Gabarito Variable'; }
+svg { position: absolute; inset: 0; }
+h1 { position: absolute; left: 60px; top: 46px; width: 540px; font-size: 104px; line-height: .9; letter-spacing: -.045em; font-weight: 700; }
+.p { position: absolute; left: 62px; top: 352px; width: 400px; font-size: 25px; line-height: 1.35; }
+.t { position: absolute; transform: translate(-50%, -50%); background: #0d2240; color: #fff; border-radius: 40px; padding: 11px 22px 12px; font-size: 24px; font-weight: 500; white-space: nowrap; }
+.t s { color: #9fc3e6; margin-left: 9px; text-decoration-thickness: 2px; } .t.an { background: #ff4f38; font-size: 34px; padding: 15px 28px 17px; } .t.an s { color: #ffd6cd; }
+.b { position: absolute; left: 60px; bottom: 56px; background: #fff; border-radius: 26px; padding: 26px 30px 28px; width: 350px; } .b b { font-size: 68px; letter-spacing: -.04em; line-height: .95; display: block; } .b span { font-size: 23px; line-height: 1.3; display: block; margin-top: 10px; }
+</style>
+<svg id="s" width="1440" height="900" viewBox="0 0 1440 900"></svg>
+<h1>{{Morgen reichen 64&nbsp;Eier.|64&nbsp;eggs are enough tomorrow.}}</h1><p class="p">{{Regen, viele Abreisen, eine Radgruppe. Daraus wird der Plan für das Frühstück.|Rain, many departures, a cycling group. That becomes the breakfast plan.}}</p>
+<div class="b"><b>{{9 kg|9 kg}}</b><span>{{weniger im Abfall als letzten Dienstag|less in the bin than last Tuesday}}</span></div><div id="z"></div>
+<script type="module">
+import { zufall } from '/gemeinsam.js';
+const r = zufall(17), s = [];
+s.push(`<defs><pattern id="k" width="88" height="88" patternUnits="userSpaceOnUse"><rect width="44" height="88" fill="#fff" opacity=".13"/><rect width="88" height="44" fill="#fff" opacity=".13"/></pattern><filter id="sch" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0d3a66" flood-opacity=".4"/></filter><filter id="kl" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#3a1c0a" flood-opacity=".32"/></filter>
+<radialGradient id="ei"><stop offset="0" stop-color="#ffb01f"/><stop offset="1" stop-color="#ff8a00"/></radialGradient><radialGradient id="to" cx=".36" cy=".3"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".6" stop-color="#ea2f22"/><stop offset="1" stop-color="#b91a1a"/></radialGradient><radialGradient id="he" cx=".36" cy=".3"><stop offset="0" stop-color="#8ea2ff"/><stop offset=".7" stop-color="#3c4bb5"/><stop offset="1" stop-color="#26307e"/></radialGradient></defs><rect width="1440" height="900" fill="url(#k)"/>`);
+const teller = (x, y, R, f = '#fff', i = '#eef3f8') => s.push(`<g filter="url(#sch)"><circle cx="${x}" cy="${y}" r="${R}" fill="${f}"/></g><circle cx="${x}" cy="${y}" r="${R * .84}" fill="${i}"/><circle cx="${x}" cy="${y}" r="${R * .84}" fill="none" stroke="#0d2240" stroke-opacity=".08" stroke-width="3"/>`);
+// Dichte Anordnung ohne große Überlappung
+const streu = (x, y, R, d, max = 400) => { const p = []; for (let i = 0; i < 9000 && p.length < max; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * R, X = x + Math.cos(a) * q, Y = y + Math.sin(a) * q; if (p.every(([u, v]) => Math.hypot(u - X, v - Y) > d)) p.push([X, Y, r() * 360]); } return p; };
+// Eier
+teller(800, 452, 246); for (const [x, y, w] of streu(800, 452, 172, 74)) s.push(`<g transform="translate(${x} ${y}) rotate(${w})" filter="url(#kl)"><path d="M-45 0C-45-25-22-33 4-32S46-18 46 0 30 32 4 32-45 25-45 0Z" fill="#fffdf8"/><circle cx="6" r="18.500" fill="url(#ei)"/><ellipse cx="0" cy="-6" rx="6" ry="4" fill="#fff" opacity=".55"/></g>`);
+for (let i = 0; i < 70; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 176; s.push(`<path transform="translate(${800 + Math.cos(a) * q} ${452 + Math.sin(a) * q}) rotate(${r() * 360})" d="M0 0h9" stroke="#2f9e4f" stroke-width="3.600" stroke-linecap="round"/>`); }
+// Tomaten
+teller(1172, 196, 158, '#ffd23f', '#ffe388'); for (const [x, y, w] of streu(1172, 196, 100, 47)) s.push(`<g transform="translate(${x} ${y}) rotate(${w * .2})" filter="url(#kl)"><circle r="26" fill="url(#to)"/><path d="M0 0l3-12 3 9 10-5-6 9 9 5-11 1 2 11-9-7-8 8 1-11-11 0 9-6-7-8 11 3z" fill="#2c8a3e"/></g>`);
+// Beeren
+teller(1276, 540, 138, '#ff8fa8', '#ffc2cf'); for (const [x, y] of streu(1276, 540, 98, 23)) s.push(`<g filter="url(#kl)"><circle cx="${x}" cy="${y}" r="14.500" fill="url(#he)"/><path d="M${x - 4} ${y - 4}l4 2 4-2-2 4 2 4-4-2-4 2 2-4z" fill="#1b235f"/></g>`);
+// Brot auf dem Brett
+s.push(`<g transform="rotate(-9 1130 800)"><g filter="url(#sch)"><rect x="930" y="716" width="430" height="190" rx="26" fill="#b9773f"/></g>${[742, 776, 812, 846, 880].map((y) => `<path d="M944 ${y}q150 10 400-3" stroke="#8a5227" stroke-opacity=".35" stroke-width="3" fill="none"/>`).join('')}${[0, 1, 2, 3, 4].map((i) => `<g filter="url(#kl)" transform="translate(${968 + i * 70} 744) rotate(${4 + i * 1.500})"><path d="M0 34C-6 6 22-4 44 0s50 8 46 36l-6 84c-2 14-14 14-24 14H24c-14 0-20-4-20-16z" fill="#9a5525"/><path d="M8 36C4 14 24 6 44 9s41 8 38 28l-6 80c-1 9-9 9-17 9H26c-10 0-14-2-14-11z" fill="#f3d5a0"/>${Array.from({ length: 15 }, () => `<ellipse cx="${20 + r() * 50}" cy="${26 + r() * 86}" rx="${1.500 + r() * 3}" ry="${1 + r() * 2}" fill="#d9ad6d"/>`).join('')}</g>`).join('')}</g>`);
+// Gurken
+teller(592, 796, 142, '#2aa876', '#bfeedd'); for (const [x, y] of streu(592, 796, 92, 45)) s.push(`<g filter="url(#kl)" transform="translate(${x} ${y})"><circle r="33" fill="#2d8f45"/><circle r="28.500" fill="#dff5b4"/><circle r="19" fill="#c8eb93"/>${[0, 60, 120, 180, 240, 300].map((w) => `<ellipse transform="rotate(${w}) translate(12 0)" rx="5.500" ry="2.600" fill="#f7fde2"/>`).join('')}</g>`);
+// Kaffee und Orange
+s.push(`<g filter="url(#sch)"><circle cx="628" cy="110" r="74" fill="#fff"/></g><circle cx="628" cy="110" r="50" fill="#fff" stroke="#d6e2ee" stroke-width="5"/><circle cx="628" cy="110" r="42" fill="#5b2e17"/><path d="M600 112q10-24 28-10 18-14 28 10-10 20-28 28-18-8-28-28z" fill="#e8c39a"/><rect x="672" y="98" width="44" height="22" rx="11" fill="#fff"/>`);
+for (const [x, y, R] of [[868, 128, 70], [954, 74, 60]]) s.push(`<g filter="url(#kl)"><circle cx="${x}" cy="${y}" r="${R}" fill="#ff8b1f"/><circle cx="${x}" cy="${y}" r="${R * .9}" fill="#fff0d2"/>${Array.from({ length: 10 }, (_, i) => { const a = i * .6283, b = a + .53, q = R * .82; return `<path d="M${x + Math.cos(a + .26) * 7} ${y + Math.sin(a + .26) * 7}L${x + Math.cos(a) * q} ${y + Math.sin(a) * q}A${q} ${q} 0 0 1 ${x + Math.cos(b) * q} ${y + Math.sin(b) * q}Z" fill="#ffa63d"/>`; }).join('')}</g>`);
+document.getElementById('s').innerHTML = s.join('');
+document.getElementById('z').innerHTML = [[800, 678, '{{64 Eier|64 eggs}}', 90, 1], [1172, 336, '{{3 kg Tomaten|3 kg tomatoes}}', '{{4,5|4.5}}', 0], [1276, 664, '{{2 kg Beeren|2 kg berries}}', 3, 0], [1010, 742, '{{11 Brote|11 loaves}}', 16, 0]].map(([x, y, t, a, an]) => `<div class="t${an ? ' an' : ''}" style="left:${x}px;top:${y}px">${t}<s>${a}</s></div>`).join('');
+</script>

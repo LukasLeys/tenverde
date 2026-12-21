@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>Leerstand</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/bricolage-grotesque/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { font-family: 'Bricolage Grotesque Variable'; background: #241a4d; color: #fff; }
+svg { position: absolute; inset: 0; }
+h1 { position: absolute; left: 64px; top: 52px; width: 900px; font-size: 92px; line-height: .94; letter-spacing: -.04em; font-weight: 700; }
+.such { position: absolute; right: 64px; top: 64px; background: #ffcf4a; color: #241a4d; border-radius: 16px; padding: 22px 26px; width: 330px; }
+.such b { font-size: 44px; line-height: 1; letter-spacing: -.03em; display: block; }
+.such span { font-size: 21px; display: block; margin-top: 8px; line-height: 1.25; }
+.zettel { position: absolute; background: #fff; color: #241a4d; border-radius: 12px; padding: 14px 18px 15px; font-size: 20px; line-height: 1.25; box-shadow: 0 18px 34px -10px rgba(10,4,40,.6); white-space: nowrap; }
+.zettel b { font-size: 27px; display: block; letter-spacing: -.02em; }
+.zettel::after { content: ''; position: absolute; left: 34px; bottom: -11px; width: 24px; height: 24px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.zettel.an { background: #ff5d73; color: #fff; }
+</style>
+<svg id="s" width="1440" height="900" viewBox="0 0 1440 900"></svg>
+<h1>{{Leeres Geschäft sucht gute Idee.|Empty shop seeks good idea.}}</h1>
+<div class="such"><b>{{9 Räume|9 spaces}}</b><span>{{in deinem Viertel frei, ab drei Tagen|free in your area, from three days}}</span></div>
+<div id="z"></div>
+<script type="module">
+import { zufall } from '/gemeinsam.js';
+const r = zufall(23), s = [], boden = 822;
+s.push(`<defs><linearGradient id="h" x2="0" y2="1"><stop offset="0" stop-color="#241a4d"/><stop offset=".55" stop-color="#6b3b86"/><stop offset="1" stop-color="#f08a6b"/></linearGradient>
+<linearGradient id="l" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset="1" stop-color="#ffc43a"/></linearGradient>
+<radialGradient id="g"><stop offset="0" stop-color="#ffcf4a" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="900" fill="url(#h)"/>`);
+for (let i = 0; i < 60; i++) s.push(`<circle cx="${r() * 1440}" cy="${r() * 330}" r="${.7 + r() * 1.3}" fill="#fff" opacity="${.3 + r() * .6}"/>`);
+// Nordkette
+const kette = (y, a, f, seed) => { const q = zufall(seed); let d = `M0 900L0 ${y}`; for (let x = 0; x <= 1440; x += 48) d += `L${x + q() * 24} ${y - (Math.sin(x / 210 + seed) * .5 + .5) * a - q() * a * .45}`; return `<path d="${d}L1440 900Z" fill="${f}"/>`; };
+s.push(kette(470, 150, '#57337a', 3), kette(540, 110, '#45296a', 8));
+const farben = ['#f2a65a', '#e8627c', '#5fb7a8', '#f4d58d', '#6f8fe0', '#e98a5b', '#c9628f', '#8cc3dd'], haus = [];
+let x = -30, i = 0; const breiten = [190, 230, 172, 246, 184, 218, 196, 240];
+for (const b of breiten) { const h = 300 + [40, 96, 10, 66, 120, 34, 84, 20][i]; haus.push({ x, b, h, f: farben[i], leer: [1, 3, 4, 6].includes(i) }); x += b; i++; }
+for (const [k, u] of haus.entries()) {
+  const o = boden - u.h, dach = 46 + (k % 3) * 14, dunkel = 'rgba(36,20,70,';
+  if (k % 3 === 1) s.push(`<path d="M${u.x} ${o}h${u.b}v-18q-${u.b * .16} 0-${u.b * .22}-34q-${u.b * .1}-${dach}-${u.b * .28}-${dach}t-${u.b * .28} ${dach}q-${u.b * .06} 34-${u.b * .22} 34z" fill="${u.f}"/><path d="M${u.x} ${o}h${u.b}v-18q-${u.b * .16} 0-${u.b * .22}-34q-${u.b * .1}-${dach}-${u.b * .28}-${dach}t-${u.b * .28} ${dach}q-${u.b * .06} 34-${u.b * .22} 34z" fill="${dunkel}.16)"/>`);
+  else s.push(`<path d="M${u.x - 6} ${o + 2}L${u.x + 22} ${o - dach}H${u.x + u.b - 22}L${u.x + u.b + 6} ${o + 2}Z" fill="#7c3b52"/><g fill="#a65263">${Array.from({ length: 2 }, (_, j) => { const gx = u.x + u.b * (.32 + j * .36); return `<path d="M${gx - 15} ${o - 8}v-24l15-13 15 13v24z"/><rect x="${gx - 8}" y="${o - 30}" width="16" height="18" fill="#ffdf8a"/>`; }).join('')}</g>`);
+  s.push(`<rect x="${u.x}" y="${o}" width="${u.b + 1}" height="${u.h}" fill="${u.f}"/><rect x="${u.x}" y="${o}" width="${u.b}" height="11" fill="#fff" opacity=".42"/><rect x="${u.x + u.b - 9}" y="${o}" width="10" height="${u.h}" fill="${dunkel}.2)"/>`);
+  const sp = u.b > 200 ? 4 : 3, ladenH = 158, rs = Math.floor((u.h - ladenH - 34) / 82);
+  for (let z = 0; z < rs; z++) for (let c = 0; c < sp; c++) {
+    const w = 27, wx = u.x + (u.b / sp) * (c + .5) - w / 2, wy = o + 34 + z * 82, an = r() > .62;
+    s.push(`<rect x="${wx - 5}" y="${wy - 5}" width="${w + 10}" height="56" rx="${k % 2 ? 2 : 16}" fill="#fff" opacity=".78"/><rect x="${wx}" y="${wy}" width="${w}" height="46" rx="${k % 2 ? 0 : 12}" fill="${an ? '#ffd873' : '#3b2b66'}"/><path d="M${wx + w / 2} ${wy}v46M${wx} ${wy + 19}h${w}" stroke="#fff" stroke-width="2.4" opacity=".8"/>`);
+    if (k % 2) s.push(`<rect x="${wx - 17}" y="${wy - 3}" width="11" height="52" fill="${['#2f7d6e', '#345aa8', '#7d2f55', '#2f7d6e'][k >> 1]}"/><rect x="${wx + w + 6}" y="${wy - 3}" width="11" height="52" fill="${['#2f7d6e', '#345aa8', '#7d2f55', '#2f7d6e'][k >> 1]}"/>`);
+  }
+  // Erdgeschoss
+  const ly = boden - ladenH + 34, lh = ladenH - 34, lx = u.x + 16, lb = u.b - 32;
+  if (u.leer) {
+    s.push(`<ellipse cx="${u.x + u.b / 2}" cy="${boden + 6}" rx="${u.b * .86}" ry="66" fill="url(#g)"/><rect x="${lx - 5}" y="${ly - 5}" width="${lb + 10}" height="${lh + 5}" fill="#241a4d"/><rect x="${lx}" y="${ly}" width="${lb}" height="${lh}" fill="url(#l)"/><path d="M${lx} ${ly + lh}l26-30h${lb - 52}l26 30z" fill="#e59a2c"/><path d="M${lx} ${ly}l26 22v${lh - 52}M${lx + lb} ${ly}l-26 22v${lh - 52}M${lx + 26} ${ly + 22}h${lb - 52}" fill="none" stroke="#e8a52e" stroke-width="2"/><path d="M${lx + lb / 2} ${ly}v34" stroke="#241a4d" stroke-width="2.5"/><path d="M${lx + lb / 2 - 14} ${ly + 46}q0-14 14-14t14 14z" fill="#241a4d"/><path d="M${lx + lb * .66} ${ly}v${lh}" stroke="#241a4d" stroke-width="5"/>`);
+  } else {
+    const m = ['#b9344c', '#1f6f63', '#2b4a9b', '#a23a63'][k >> 1]; s.push(`<rect x="${lx - 5}" y="${ly - 5}" width="${lb + 10}" height="${lh + 5}" fill="#fff" opacity=".85"/><rect x="${lx}" y="${ly}" width="${lb}" height="${lh}" fill="#35265f"/><path d="M${lx + lb * .66} ${ly}v${lh}" stroke="#fff" stroke-width="5" opacity=".85"/><g fill="#f7b267" opacity=".5">${Array.from({ length: 5 }, (_, j) => `<rect x="${lx + 12 + j * lb * .12}" y="${ly + lh - 22 - r() * 34}" width="13" height="60"/>`).join('')}</g><rect x="${lx}" y="${ly + lh - 9}" width="${lb}" height="9" fill="#fff" opacity=".85"/>`);
+    const n = 7, w = (lb + 24) / n; for (let j = 0; j < n; j++) s.push(`<path d="M${lx - 12 + j * w} ${ly - 14}h${w}v30a${w / 2} ${w / 2} 0 0 1-${w} 0z" fill="${j % 2 ? '#fff' : m}"/>`);
+  }
+}
+s.push(`<rect y="${boden}" width="1440" height="80" fill="#2d2059"/><rect y="${boden}" width="1440" height="7" fill="#8a6bb5"/>`);
+for (const u of haus.filter((h) => h.leer)) s.push(`<path d="M${u.x + 16} ${boden + 7}h${u.b - 32}l34 73h-${u.b + 36}z" fill="#ffcf4a" opacity=".32"/>`);
+// Passanten
+const mensch = (x, f, h, k = 1) => `<g transform="translate(${x} ${boden + 40}) scale(${k} 1)"><circle cy="-${h - 9}" r="9" fill="#f6c9a4"/><path d="M-11-${h * .32}q-2-${h * .48} 11-${h * .5}t12 ${h * .5}z" fill="${f}"/><path d="M-5-${h * .34}l-7 ${h * .34}M5-${h * .34}l9 ${h * .34}" stroke="#160f33" stroke-width="6.5" stroke-linecap="round"/></g>`;
+s.push(mensch(612, '#ff5d73', 82), mensch(642, '#5fd3c0', 76, -1), mensch(1010, '#fff', 84), mensch(122, '#ffcf4a', 80, -1));
+document.getElementById('s').innerHTML = s.join('');
+const T = [['42 m²', '{{ab Freitag, 3 Tage|from Friday, 3 days}}', 0], ['65 m²', '{{Backofen vorhanden|oven included}}', 1], ['28 m²', '{{ganzer März|all of March}}', 0], ['51 m²', '{{ab sofort|available now}}', 0]];
+document.getElementById('z').innerHTML = haus.filter((h) => h.leer).map((u, j) => `<div class="zettel${T[j][2] ? ' an' : ''}" style="left:${u.x + 26}px;top:${boden - 254 - (T[j][2] ? 10 : 0)}px"><b>${T[j][0]}</b>${T[j][1]}</div>`).join('');
+</script>

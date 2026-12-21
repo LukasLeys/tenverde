@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Ersatzteil</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/instrument-sans/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<script type="importmap">{ "imports": { "three": "/npm/three/build/three.module.js", "three/addons/": "/npm/three/examples/jsm/" } }</script><script>window.wartet = true;</script>
+<style>
+body { background: #ffd11a; color: #17150e; font-family: 'Instrument Sans Variable'; }
+h1 { position: absolute; left: 64px; top: 50px; width: 700px; font-size: 84px; line-height: .96; letter-spacing: -.045em; font-weight: 650; }
+.karte { position: absolute; right: 64px; bottom: 52px; width: 430px; background: #17150e; color: #fff; border-radius: 22px; padding: 30px 32px 32px; }
+.karte h2 { font-size: 40px; letter-spacing: -.03em; line-height: 1.05; font-weight: 600; }
+.karte p { font-size: 22px; line-height: 1.35; margin-top: 10px; color: #e6dfc8; }
+.karte div { display: flex; gap: 12px; margin-top: 24px; font-size: 22px; font-weight: 600; }
+.karte span { padding: 15px 20px; border-radius: 12px; background: #f03a24; flex: 1; text-align: center; white-space: nowrap; } .karte span + span { background: #3a362a; }
+svg { position: absolute; inset: 0; }
+.t { position: absolute; font-size: 20px; font-weight: 550; transform: translate(-50%, 0); white-space: nowrap; }
+</style>
+<svg id="v" width="1440" height="900" fill="none" stroke="#17150e" stroke-width="3"></svg>
+<h1>{{Foto vom kaputten Teil. Morgen ist das neue da.|Photograph the broken part. Get a new one tomorrow.}}</h1>
+<div class="karte"><h2>{{Zahnrad, 24 Zähne|Gear, 24 teeth}}</h2><p>{{Aus deinem Foto erkannt. Passt genau in deine Mühle.|Recognised from your photo. An exact fit for your grinder.}}</p><div><span>{{Drucken, 6,40 €|Print it, €6.40}}</span><span>{{Datei laden|Get the file}}</span></div></div>
+<script type="module">
+import { buehne, T } from '/szene.js';
+const b = buehne({ hoehe: 13.4, von: [7, 6.2, 20], versatz: [-.35, -.75], sonne: [-6, 16, 12], staerke: 2.9, erde: '#ffd11a', umgebung: 1.7 });
+const A = new T.Group(); A.rotation.z = -Math.PI / 2 + .2; b.s.add(A);
+const weiss = b.m('#fbf8ef', { roughness: .45 }), dunkel = b.m('#26241d', { roughness: .5 }), stahl = b.m('#cfd5d8', { roughness: .38, metalness: .25 }), kupfer = b.m('#c96a3a', { roughness: .4, metalness: .45 }), rot = b.m('#f03a24', { roughness: .42 }), glas = b.m('#ffffff', { transparent: true, opacity: .13, roughness: .1, side: T.DoubleSide, depthWrite: false });
+const dreh = (p, mat, y) => b.setz(new T.LatheGeometry(p.map(([r, h]) => new T.Vector2(r, h)), 96), Object.assign(mat.clone(), { side: T.DoubleSide }), 0, y, 0, A);
+const zahn = (n, r1, r2, loch, d, mat, y, fase = .05) => { const s = new T.Shape(), q = Math.PI * 2 / n; for (let i = 0; i < n; i++) for (const [t, r] of [[0, r1], [.22, r1], [.36, r2], [.64, r2], [.78, r1]]) { const w = (i + t) * q; s[i || t ? 'lineTo' : 'moveTo'](Math.cos(w) * r, Math.sin(w) * r); } s.closePath(); const h = new T.Path(); h.absarc(0, 0, loch, 0, 7, true); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: fase, bevelThickness: fase, bevelSegments: 3, curveSegments: 40 }); g.rotateX(-Math.PI / 2); return b.setz(g, mat, 0, y, 0, A); };
+// Von links nach rechts entlang der Achse
+const Y = { sockel: -9.1, motor: -5.6, rad: -2.35, unten: .2, oben: 1.75, ring: 3.4, trichter: 4.9, deckel: 8.2 };
+dreh([[0, 0], [1.72, 0], [1.86, .14], [1.86, 2.35], [1.74, 2.5], [1.56, 2.5], [1.56, .4], [0, .4]], weiss, Y.sockel); const kn = b.setz(new T.CylinderGeometry(.42, .42, .34, 48), dunkel, 0, Y.sockel + 1.2, 1.95, A); kn.rotation.x = Math.PI / 2;
+b.setz(new T.CylinderGeometry(1.18, 1.18, 1.9, 72), dunkel, 0, Y.motor + .95, 0, A); for (let i = 0; i < 9; i++) { const t = b.setz(new T.TorusGeometry(1.2, .085, 14, 90), kupfer, 0, Y.motor + .32 + i * .16, 0, A); t.rotation.x = Math.PI / 2; } b.setz(new T.CylinderGeometry(.19, .19, 1.25, 32), stahl, 0, Y.motor + 2.4, 0, A);
+zahn(24, 1.36, 1.66, .34, .5, rot, Y.rad, .05); b.setz(new T.CylinderGeometry(.72, .72, .78, 48), rot, 0, Y.rad + .28, 0, A); b.setz(new T.CylinderGeometry(.3, .3, .84, 32), dunkel, 0, Y.rad + .28, 0, A);
+zahn(36, 1.3, 1.46, .55, .34, stahl, Y.unten, .03); dreh([[.4, 0], [1.05, 0], [.62, .85], [.4, .85]], stahl, Y.unten + .3);
+zahn(36, 1.42, 1.58, .98, .42, stahl, Y.oben, .03);
+dreh([[1.62, 0], [1.82, 0], [1.82, .62], [1.62, .62], [1.62, 0]], weiss, Y.ring); for (let i = 0; i < 40; i++) { const w = i / 40 * 6.283, q = b.quader(.07, .5, .07, dunkel, Math.cos(w) * 1.83, Y.ring + .31, Math.sin(w) * 1.83, A); q.rotation.y = -w; }
+dreh([[.95, 0], [1.05, 0], [1.2, .5], [2, 2.1], [2.04, 2.5], [1.97, 2.5], [1.93, 2.12], [1.12, .55], [.95, .1]], glas, Y.trichter).castShadow = false;
+const bohne = b.m('#4d2a17', { roughness: .45 }); let z = 7; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 190; i++) { const h = .35 + r() * 1.35, R = (.95 + h * .42) * Math.sqrt(r()) * .9, w = r() * 6.283; const e = b.setz(new T.SphereGeometry(.17, 18, 12), bohne, Math.cos(w) * R, Y.trichter + h, Math.sin(w) * R, A); e.scale.set(1, .62, 1.45); e.rotation.set(r() * 6, r() * 6, r() * 6); }
+dreh([[0, .3], [.42, .3], [.42, .52], [0, .56]], dunkel, Y.deckel); dreh([[0, .3], [1.9, .22], [2.06, .1], [2.06, 0], [0, 0]], weiss, Y.deckel);
+A.position.set(-.6, 0, 0); A.updateMatrixWorld(true); b.zeichne();
+const auf = (x, y, z) => { const v = new T.Vector3(x, y, z).applyMatrix4(A.matrixWorld); return b.punkt(v.x, v.y, v.z); };
+const [zx, zy] = auf(0, Y.rad + .25, 0); document.getElementById('v').innerHTML = `<circle cx="${zx}" cy="${zy}" r="126" stroke="#f03a24" stroke-width="6"/><path d="M${zx + 90} ${zy + 89}L${zx + 176} 752H942" stroke="#f03a24" stroke-width="6" stroke-linejoin="round"/>`; document.getElementById('v').style.zIndex = 1;
+</script>

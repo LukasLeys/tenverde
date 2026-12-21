@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Erinnerungen</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/literata/index.css"><link rel="stylesheet" href="/npm/@fontsource-variable/familjen-grotesk/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { background: #5b0f2e; color: #ffd9df; font-family: 'Familjen Grotesk Variable'; }
+svg { position: absolute; inset: 0; }
+h1 { position: absolute; left: 64px; top: 50px; width: 480px; font: 480 76px/1 'Literata Variable'; letter-spacing: -.045em; color: #fff; }
+.p { position: absolute; left: 66px; top: 386px; width: 400px; font-size: 25px; line-height: 1.38; }
+.seite { position: absolute; left: 1046px; top: 190px; width: 300px; transform: rotate(3.2deg); color: #35101f; font: 400 23.5px/1.56 'Literata Variable'; }
+.seite b { font: 480 37px/1.08 'Literata Variable'; letter-spacing: -.03em; display: block; margin-bottom: 20px; }
+.kn { position: absolute; left: 64px; bottom: 58px; background: #ff9d5c; color: #3a0a1d; font-size: 25px; font-weight: 650; border-radius: 40px; padding: 19px 34px 21px; }
+</style>
+<svg id="s" width="1440" height="900" viewBox="0 0 1440 900"></svg>
+<h1>{{Oma erzählt. Das Buch schreibt sich mit.|Grandma talks. The book writes itself.}}</h1><p class="p">{{Jeden Sonntag ein Anruf mit einer Frage. Nach einem Jahr liegt die Familiengeschichte auf dem Tisch.|One call every Sunday with one question. After a year the family story is on the table.}}</p><div class="kn">{{Ersten Anruf planen|Plan the first call}}</div>
+<div class="seite"><b>{{Der Winter mit dem roten Schlitten|The winter of the red sled}}</b>{{„Der Schnee lag bis zur Fensterbank. Dein Urgroßvater hat uns durch die Stubentür hinausgeschoben, und dann ging es bergab bis zur Kirche. Bremsen konnte keiner von uns.“|“The snow came up to the window sill. Your great-grandfather pushed us out through the parlour door and then it was downhill all the way to the church. None of us knew how to brake.”}}</div>
+<script type="module">
+import { zufall, rauschen } from '/gemeinsam.js';
+const r = zufall(6), n = rauschen(3), s = [];
+s.push(`<defs><linearGradient id="l"><stop offset="0" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#d9c3c8"/></linearGradient><linearGradient id="q"><stop offset="0" stop-color="#cdb4ba"/><stop offset=".12" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="f" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="34" stdDeviation="30" flood-color="#21030f" flood-opacity=".65"/></filter><clipPath id="c"><path d="M612 150Q800 112 1000 150V776Q800 738 612 776Z"/></clipPath></defs>`);
+// Buch
+s.push(`<g transform="rotate(3.2 1000 460)"><g filter="url(#f)"><path d="M592 142H1408V806H592Z" fill="#ff9d5c"/></g><path d="M604 158Q800 120 1000 158 1200 120 1396 158V792Q1200 752 1000 792 800 752 604 792Z" fill="#e3ced3"/><path d="M612 150Q800 112 1000 150V776Q800 738 612 776Z" fill="url(#l)"/><path d="M1000 150Q1200 112 1388 150V776Q1200 738 1000 776Z" fill="url(#q)"/>`);
+// Linolschnitt links
+const b = [`<rect x="600" y="100" width="410" height="700" fill="#f7b8c2"/>`], R = '#5b0f2e';
+for (let i = 0; i < 46; i++) { const y = 122 + i * 9; b.push(`<path d="M600 ${y}${Array.from({ length: 21 }, (_, k) => `L${600 + k * 20} ${(y + n(k / 3, i / 4) * 9).toFixed(1)}`).join('')}" stroke="${R}" stroke-width="${(1 + i * .02 + Math.abs(n(i / 3, 2)) * 3).toFixed(1)}" fill="none" opacity=".85" stroke-dasharray="${40 + r() * 120} ${8 + r() * 16}"/>`); }
+b.push(`<circle cx="884" cy="246" r="46" fill="#fff"/><path d="M590 470L664 372 706 414 776 306 842 398 884 356 1010 486V560H590Z" fill="${R}"/><path d="M776 306L748 348 768 342 782 364 798 344 812 356Z M664 372L644 398 660 396 672 408 686 394Z M884 356l-20 20 14-2 10 12 14-12z" fill="#fff"/>`);
+for (let i = 0; i < 40; i++) { const x = 612 + r() * 390, y = 430 + r() * 60; b.push(`<path d="M${x} ${y}l${8 + r() * 16} ${14 + r() * 18}" stroke="#f7b8c2" stroke-width="2.200"/>`); }
+b.push(`<path d="M590 520Q700 470 800 520T1010 540V800H590Z" fill="#fff"/><path d="M590 620Q760 560 1010 690V800H590Z" fill="#ffe2e6"/>`);
+for (let i = 0; i < 26; i++) { const x = 600 + r() * 400, y = 560 + r() * 190, l = 24 + r() * 60; b.push(`<path d="M${x} ${y}q${l / 2}-8 ${l} 5" stroke="#e58fa0" stroke-width="2.600" fill="none"/>`); }
+// Haus, Kirche, Tannen
+b.push(`<path d="M640 516h118v72H640z" fill="${R}"/><path d="M624 522l75-56 75 56z" fill="#fff" stroke="${R}" stroke-width="5"/><path d="M656 536h20v20h-20zM690 536h20v20h-20zM724 536h20v52h-20z" fill="#ff9d5c"/><path d="M722 480v-30h16v42" fill="${R}"/><path d="M730 444q-12-16 4-28t2-30" stroke="${R}" stroke-width="5" fill="none"/>`);
+b.push(`<path d="M930 610v-72l16-52 16 52v72z M962 566h40v52h-40z" fill="${R}"/><path d="M946 472v-24M938 457h16" stroke="${R}" stroke-width="4"/><path d="M941 548h10v18h-10z" fill="#ff9d5c"/>`);
+for (const [x, y, h] of [[806, 566, 66], [838, 580, 84], [880, 590, 58], [626, 690, 100], [976, 760, 120]]) b.push(`<path d="M${x} ${y - h}l${h * .17} ${h * .36}h-${h * .09}l${h * .17} ${h * .32}h-${h * .1}l${h * .17} ${h * .32}h-${h * .64}l${h * .17}-${h * .32}h-${h * .1}l${h * .17}-${h * .32}h-${h * .09}z" fill="${R}"/>`);
+// Schlitten mit zwei Kindern
+b.push(`<g transform="translate(798 672) rotate(17)"><path d="M-74 26H52q26 0 26-24" stroke="#e8432e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-64 4H50M-46 4v22M28 4v22" stroke="#e8432e" stroke-width="9" stroke-linecap="round"/><path d="M-52 2q-6-46 16-48t24 48zM-4 2q-4-40 16-42t24 42z" fill="${R}"/><circle cx="-32" cy="-58" r="15" fill="#fff" stroke="${R}" stroke-width="4"/><circle cx="16" cy="-52" r="14" fill="#fff" stroke="${R}" stroke-width="4"/><path d="M-48-62q16-26 32 0zM1-56q15-24 30 0z" fill="#ff9d5c"/><path d="M-22-28l32 4M24-22l34 6" stroke="${R}" stroke-width="8" stroke-linecap="round"/><path d="M-44-44q-22 0-34-14" stroke="#ff9d5c" stroke-width="8" fill="none" stroke-linecap="round"/></g>`);
+s.push(`<g clip-path="url(#c)">${b.join('')}</g><path d="M1000 150V776" stroke="#b9969f" stroke-width="2"/></g>`);
+// Hörer und Spiralkabel, das ins Buch läuft
+const k = []; for (let i = 0; i <= 640; i++) { const t = i / 640, X = 330 + t * 330, Y = 706 + Math.sin(t * 3.1) * 58 - t * 30, w = t * 26 * 6.283; k.push(`${i ? 'L' : 'M'}${(X + Math.cos(w) * 9).toFixed(1)} ${(Y + Math.sin(w) * 17).toFixed(1)}`); }
+s.push(`<path d="${k.join('')}" fill="none" stroke="#2c0516" stroke-width="11" opacity=".5" transform="translate(0 9)"/><path d="${k.join('')}" fill="none" stroke="#ff9d5c" stroke-width="7.500" stroke-linejoin="round"/>`);
+s.push(`<g transform="translate(214 646) rotate(-16)"><path d="M-138 34q-14-68 40-80 98-26 196 0 54 12 40 80-4 16-22 16H70q-16 0-18-18l-3-20q-49-12-98 0l-3 20q-2 18-18 18h-46q-18 0-22-16z" fill="#2c0516" opacity=".5" transform="translate(4 16)"/><path d="M-138 34q-14-68 40-80 98-26 196 0 54 12 40 80-4 16-22 16H70q-16 0-18-18l-3-20q-49-12-98 0l-3 20q-2 18-18 18h-46q-18 0-22-16z" fill="#ff9d5c"/><path d="M-110-24q110-40 220 0" stroke="#ffd0a8" stroke-width="7" stroke-linecap="round" fill="none"/></g>`);
+document.getElementById('s').innerHTML = s.join('');
+</script>

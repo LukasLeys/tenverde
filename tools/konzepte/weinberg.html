@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Weinberg</title>
+<link rel="stylesheet" href="/npm/@fontsource-variable/petrona/index.css"><link rel="stylesheet" href="/npm/@fontsource-variable/instrument-sans/index.css"><link rel="stylesheet" href="/gemeinsam.css">
+<style>
+body { background: #1b1030; color: #fff; font-family: 'Instrument Sans Variable'; }
+canvas { position: absolute; inset: 0; width: 1440px; height: 900px; }
+.p { position: absolute; left: 0; top: 0; bottom: 0; width: 520px; padding: 54px 50px; background: #fdf0e3; color: #2a1030; display: flex; flex-direction: column; }
+h1 { font: 560 84px/.96 'Petrona Variable'; letter-spacing: -.035em; }
+.p p { font-size: 24px; line-height: 1.4; margin-top: 24px; }
+.g { margin-top: auto; }
+.g svg { overflow: visible; }
+.kn { background: #b01e4b; color: #fff; font-size: 25px; font-weight: 600; border-radius: 10px; padding: 20px; text-align: center; margin-top: 34px; }
+.m { position: absolute; transform: translate(-50%, -50%); font: 560 46px/1 'Petrona Variable'; text-align: center; white-space: nowrap; }
+.m.an { background: #fff; color: #16356e; padding: 16px 22px 17px; border-radius: 12px; font-size: 62px; box-shadow: 0 22px 40px -14px rgba(10,5,30,.7); } .m.an small { font: 550 20px/1.2 'Instrument Sans Variable'; display: block; margin-top: 8px; }
+</style>
+<canvas id="k" width="1800" height="1125"></canvas>
+<div class="p"><h1>{{Um 04:20 friert es in Parzelle 7.|Plot 7 will freeze at 04:20.}}</h1><p>{{Kalte Luft sammelt sich in der Senke. Oben am Hang reicht es, die Nacht abzuwarten.|Cold air pools in the hollow. Up on the slope you can simply wait out the night.}}</p>
+<div class="g"><svg width="420" height="190" viewBox="0 0 420 190" fill="none"><path d="M0 128H420" stroke="#2a1030" stroke-opacity=".3" stroke-width="2"/><path id="kurve" stroke="#b01e4b" stroke-width="7" stroke-linecap="round" d="M0 18C90 30 130 60 190 92S276 122 292 128"/><path stroke="#2b6fd6" stroke-width="7" stroke-linecap="round" d="M292 128C322 146 340 164 362 160S400 120 420 84"/><circle cx="292" cy="128" r="11" fill="#fdf0e3" stroke="#2a1030" stroke-width="6"/><g fill="#2a1030" font-size="19" font-weight="550"><text x="0" y="184">22:00</text><text x="266" y="184" dy="-76">04:20</text><text x="420" y="184" text-anchor="end">07:00</text><text x="0" y="118">0 °C</text></g></svg><div class="kn">{{Beregnung für 03:50 stellen|Set sprinklers for 03:50}}</div></div></div>
+<div id="z"></div>
+<script type="module">
+import { zufall, rauschen, klemme, rampe } from '/gemeinsam.js';
+const c = document.getElementById('k'), x = c.getContext('2d'); x.scale(1.25, 1.25); const r = zufall(19), n = rauschen(22);
+const pal = rampe([[0, '#bfe6ff'], [.2, '#5b9bf0'], [.4, '#5a4fb8'], [.6, '#b0336f'], [.8, '#ee6a3f'], [1, '#ffc35a']]);
+// Temperaturfeld: kalte Senke in der Mitte rechts
+const temp = (a, b) => { const u = a - 1010, v = b - 560, d = Math.hypot(u * .8 + v * .25, v * 1.15 - u * .2); return klemme(.04 + d / 560 + n(a / 210, b / 210) * .16); };
+x.fillStyle = '#2b1838'; x.fillRect(0, 0, 1440, 900);
+const L = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], P = [];
+const teil = (q, t) => { const [a, b, d, e] = q, w = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(d[0] - e[0], d[1] - e[1]), h = Math.hypot(e[0] - a[0], e[1] - a[1]) + Math.hypot(d[0] - b[0], d[1] - b[1]); if (t === 0 || (w * h / 4 < 26000 && t < 3)) return P.push(q); const s = .38 + r() * .24, u = .38 + r() * .24; if (w > h) { const m = L(a, b, s), o = L(e, d, u); teil([a, m, o, e], t - 1); teil([m, b, d, o], t - 1); } else { const m = L(a, e, s), o = L(b, d, u); teil([a, b, o, m], t - 1); teil([m, o, d, e], t - 1); } };
+teil([[430, -140], [1560, -60], [1520, 1010], [470, 960]], 5);
+const mitte = (q) => [0, 1].map((k) => q.reduce((s, p) => s + p[k], 0) / 4), eng = (q, d) => { const m = mitte(q); return q.map((p) => { const l = Math.hypot(p[0] - m[0], p[1] - m[1]); return L(p, m, d / l); }); };
+const pfad = (q, R) => { x.beginPath(); for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4], d = L(a, b, .5); i ? 0 : x.moveTo(...L(q[3], q[0], .5)); x.arcTo(...a, ...d, R); x.lineTo(...d); } x.closePath(); };
+for (const q0 of P) { const q = eng(q0, 13), m = mitte(q), w = Math.atan2(q[1][1] - q[0][1], q[1][0] - q[0][0]) + (r() > .5 ? Math.PI / 2 : 0) + (r() - .5) * .3;
+  x.save(); pfad(q, 14); x.clip(); for (let a = -260; a < 260; a += 8) for (let b = -260; b < 260; b += 8) { const [R, G, B] = pal(temp(m[0] + a, m[1] + b)); x.fillStyle = `rgb(${R * .55 | 0},${G * .52 | 0},${B * .62 | 0})`; x.fillRect(m[0] + a, m[1] + b, 9, 9); }
+  x.lineCap = 'round'; const co = Math.cos(w), si = Math.sin(w); for (let k = -26; k <= 26; k++) for (let t = -34; t <= 34; t++) { const u = t * 9 + r() * 1.6, v = k * 12 + n(u / 90, k) * 2, a = m[0] + co * u - si * v, b = m[1] + si * u + co * v, [R, G, B] = pal(temp(a, b)); x.fillStyle = 'rgba(20,8,34,.35)'; x.beginPath(); x.arc(a + 2.4, b + 3, 3.9, 0, 7); x.fill(); const h = .86 + r() * .28; x.fillStyle = `rgb(${Math.min(255, R * h) | 0},${Math.min(255, G * h) | 0},${Math.min(255, B * h) | 0})`; x.beginPath(); x.ellipse(a, b, 5.6, 3.5 + r() * .8, w, 0, 7); x.fill(); } x.restore(); }
+// Auswahl der kältesten Parzelle
+const S = [...P].sort((a, b) => temp(...mitte(a)) - temp(...mitte(b))).filter((q) => mitte(q)[0] > 700), kalt = S[0]; pfad(eng(kalt, 6), 16); x.strokeStyle = '#fff'; x.lineWidth = 7; x.stroke();
+const warm = S.filter((q) => { const [a, b] = mitte(q); return a > 610 && a < 1370 && b > 70 && b < 830; }), wahl = [warm.at(-1), warm[warm.length * .5 | 0], warm[warm.length * .74 | 0]];
+document.getElementById('z').innerHTML = `<div class="m an" style="left:${mitte(kalt)[0]}px;top:${mitte(kalt)[1]}px">−1,8°<small>{{Parzelle 7|Plot 7}}</small></div>` + wahl.map((q) => { const m = mitte(q), t = temp(...m); return `<div class="m" style="left:${m[0]}px;top:${m[1]}px;text-shadow:0 2px 14px rgba(27,16,48,.9),0 0 4px rgba(27,16,48,.8)">${(t * 7 - 1.9).toFixed(1).replace('.', ',')}°</div>`; }).join('');
+if (document.documentElement.innerText.includes('sprinklers')) document.querySelectorAll('.m').forEach((e) => { e.firstChild.data = e.firstChild.data.replace(',', '.'); });
+</script>
