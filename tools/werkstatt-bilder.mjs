@@ -1,5 +1,6 @@
 // Nimmt die Bilder der Werkstatt-Galerie auf, anonymisiert:
-// Namen, Logos, Domains, Kontakte und Personen sind unkenntlich, Gestaltung und Text bleiben.
+// Namen, Logos, Domains, Kontakte und Personen ganz unkenntlich, jeder übrige Text weichgezeichnet.
+// Gestaltung, Farben und Bilder bleiben scharf.
 // Aufruf: node tools/werkstatt-bilder.mjs [id ...]   (ohne id: alle). Ziel: public/werkstatt/<id>.jpg
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
@@ -73,6 +74,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           await aufraeumen(page);
         }
         await page.evaluate(anonymisieren, { verbergen: [...a.verbergen, DOMAIN, TELEFON, MAIL], logo: [...LOGOS, ...a.logo], stark: a.stark ?? [], weich: a.weich ?? [], personen: a.personen ?? [] });
+        await page.evaluate(texteWeich);
         await page.waitForTimeout(700);
         await page.screenshot({ path: `${ZIEL}/${a.id}.jpg`, type: 'jpeg', quality: 78 });
         ok = true;
@@ -150,4 +152,13 @@ function anonymisieren({ verbergen, logo, stark, weich, personen }) {
     return s;
   }
   document.querySelectorAll('input,textarea').forEach((el) => el.setAttribute('placeholder', el.getAttribute('placeholder') ? '·' : ''));
+}
+
+// Jeder Text weich: Schrift und Satz bleiben als Form erkennbar, lesen kann man nichts.
+function texteWeich() {
+  document.getElementById('tv-stil').textContent += `
+    .tv-t{filter:blur(max(2.6px,.11em))}
+    .tv-anon{filter:blur(max(7px,.32em))!important}
+    svg text{filter:blur(4px)}
+    input,textarea{color:transparent!important}`;
 }
