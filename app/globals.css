@@ -1071,7 +1071,7 @@ p { margin: 0; }
 /* Rechtliches */
 .legal { max-width: 46rem; padding-bottom: clamp(4rem, 8vw, 7rem); }
 .legal h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-top: 3.5rem; scroll-margin-top: 6rem; }
-.legal h3 { font-size: 1.35rem; font-weight: 400; margin-top: 2rem; color: var(--bloom); }
+.legal h3 { font-size: 1.35rem; font-weight: 400; margin-top: 2rem; color: var(--bloom); scroll-margin-top: 6rem; }
 .legal p { margin-top: 0.9rem; color: var(--text); max-width: 65ch; }
 .legal a { color: var(--cyan); }
 .legal a:hover { color: var(--bloom); }
@@ -1241,6 +1241,59 @@ p { margin: 0; }
 .routes-list__cta { margin-top: 1.1rem; }
 .kontakt-post { padding-top: 0.5rem; }
 .kontakt-post address { margin-top: 1.25rem; font-style: normal; color: var(--text); font-size: 1.125rem; line-height: 1.7; }
+
+/* Schnelle Wege unter Mail und Telefon: WhatsApp und Beamy */
+.kontakt-schnell { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; }
+.kontakt-schnell .hint { flex-basis: 100%; margin: 0; }
+.kontakt-schnell button.btn { border: 0; color: var(--bloom); }
+.lead--klein { margin-top: 1.25rem; font-size: 1.0625rem; color: var(--text-2); }
+
+/* Kontaktformular */
+.kontakt-formular { scroll-margin-top: 5rem; }
+.kf { display: grid; gap: 1.25rem; }
+.kf-beamy { margin: 0; padding: 0.8rem 1rem; border-radius: 14px; background: rgba(187, 168, 244, 0.1); box-shadow: 0 0 0 1px rgba(187, 168, 244, 0.4) inset; color: var(--text); font-size: 0.9375rem; }
+.kf-anliegen { margin: 0; padding: 0; border: 0; min-width: 0; }
+.kf-anliegen legend, .kf-feld label { display: block; margin-bottom: 0.5rem; color: var(--head); font-weight: 500; font-size: 0.9375rem; }
+.kf-pillen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.kf-pille { position: relative; display: inline-flex; }
+.kf-pille input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.kf-pille span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--line) inset; color: var(--text-2); font-weight: 500; transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+.kf-pille input:hover + span { color: var(--bloom); box-shadow: 0 0 0 1px rgba(134, 232, 223, 0.5) inset; }
+.kf-pille input:checked + span { background: rgba(134, 232, 223, 0.12); color: var(--bloom); box-shadow: 0 0 0 1px rgba(134, 232, 223, 0.8) inset, 0 0 18px rgba(134, 232, 223, 0.15); }
+.kf-pille input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.kf-zeile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.kf-opt { color: var(--text-3); font-weight: 400; }
+.kf-feld input, .kf-feld textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.95rem;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(9, 15, 11, 0.7);
+  box-shadow: 0 0 0 1px rgba(159, 211, 174, 0.28) inset;
+  color: var(--bloom);
+  font: inherit;
+  font-size: 1rem;
+  transition: box-shadow 0.25s var(--ease);
+}
+.kf-feld textarea { min-height: 9.5rem; resize: vertical; line-height: 1.55; }
+.kf-feld input::placeholder, .kf-feld textarea::placeholder { color: var(--text-3); }
+.kf-feld input:focus-visible, .kf-feld textarea:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--cyan) inset, 0 0 0 4px rgba(134, 232, 223, 0.18); }
+.kf [aria-invalid='true'] { box-shadow: 0 0 0 1px #ff8092 inset; }
+.kf-check { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--text-2); font-size: 0.9375rem; }
+.kf-check input { flex: none; width: 20px; height: 20px; margin: 0.2rem 0 0; }
+.kf-check a { color: var(--cyan); }
+.kf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.kf-fehler { margin: 0; color: #ffc9d1; font-weight: 500; }
+.kf-fehler:empty { display: none; }
+.kf .btn { justify-self: start; border: 0; }
+.kf .btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.kf-danke { padding: 1.75rem; border-radius: 20px; box-shadow: 0 0 0 1px rgba(134, 232, 223, 0.45) inset; background: rgba(134, 232, 223, 0.06); }
+.kf-danke:focus { outline: none; }
+.kf-danke h3 { color: var(--bloom); font-size: 1.5rem; }
+.kf-danke p { margin: 0.75rem 0 1.5rem; color: var(--text-2); }
+.kf-danke .btn { border: 0; }
+@media (max-width: 560px) { .kf-zeile { grid-template-columns: minmax(0, 1fr); } }
 
 /* Werkstatt: anonymisierte Arbeiten als Galerie, die nach rechts aus dem Raster wächst */
 .werkstatt__kopf {

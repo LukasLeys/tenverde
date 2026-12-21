@@ -35,8 +35,8 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <h2>{de ? 'Besuch der Website' : 'Visiting this website'}</h2>
         <p>
           {de
-            ? 'Diese Website setzt keine Cookies, speichert nichts in Ihrem Browser und verwendet keine Analyse- oder Trackingdienste. Beim Aufruf speichert der Hosting-Anbieter '
-            : 'This website sets no cookies, stores nothing in your browser and uses no analytics or tracking services. When you visit, the hosting provider '}
+            ? 'Diese Website setzt keine Cookies und verwendet keine Analyse- oder Trackingdienste. In Ihrem Browser speichert sie nur etwas, wenn Sie mit Beamy schreiben (siehe unten). Beim Aufruf speichert der Hosting-Anbieter '
+            : 'This website sets no cookies and uses no analytics or tracking services. It only stores something in your browser if you chat with Beamy (see below). When you visit, the hosting provider '}
           Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA,
           {de
             ? ' technisch notwendige Server-Logdaten wie IP-Adresse, Datum, Uhrzeit und aufgerufene Seite. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nach '
@@ -55,8 +55,8 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <h3>{de ? 'Schriftarten' : 'Fonts'}</h3>
         <p>
           {de
-            ? 'Die Schrift Geist wird von dieser Website selbst ausgeliefert. Es werden dabei keine Daten an Google oder andere Schriftanbieter übertragen.'
-            : 'The font Geist is served by this website itself. No data is sent to Google or any other font provider.'}
+            ? 'Die Schriften Red Hat Display und Figtree werden von dieser Website selbst ausgeliefert. Es werden dabei keine Daten an Google oder andere Schriftanbieter übertragen.'
+            : 'The fonts Red Hat Display and Figtree are served by this website itself. No data is sent to Google or any other font provider.'}
         </p>
 
         <h3>{de ? 'Kontakt per E-Mail oder Telefon' : 'Contact by email or phone'}</h3>
@@ -64,6 +64,35 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
           {de
             ? 'Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben und mitgesendete Unterlagen wie Pitch Decks, Exposés oder Projektbeschreibungen, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b und f DSGVO). Wir geben diese Daten nicht ohne Ihre Zustimmung weiter und löschen sie, sobald sie für die Bearbeitung nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten bestehen.'
             : 'When you write to us or call us, we process your details and any documents you send, such as pitch decks, exposés or project descriptions, to handle your enquiry (Art. 6(1)(b) and (f) GDPR). We do not pass this data on without your consent and delete it once it is no longer needed and no statutory retention period applies.'}
+        </p>
+
+        <h3 id="ds-formular">{de ? 'Kontaktformular' : 'Contact form'}</h3>
+        <p>
+          {de
+            ? 'Wenn Sie das Kontaktformular senden, schicken wir Ihre Angaben (Anliegen, Name, E-Mail-Adresse, auf Wunsch Telefonnummer und Firma, Ihre Nachricht) als E-Mail an unser Postfach. Wir verwenden sie nur, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Auf der Website selbst wird nichts gespeichert. Die E-Mail geht über '
+            : 'When you send the contact form, we send your details (topic, name, email address, optionally phone number and company, your message) as an email to our mailbox. We use them only to handle your enquiry (Art. 6(1)(b) GDPR). Nothing is stored on the website itself. The email is sent via '}
+          <Platzhalter>{de ? 'E-Mail-Anbieter ergänzen' : 'email provider to add'}</Platzhalter>
+          {de ? '.' : '.'}
+        </p>
+
+        <h3 id="ds-whatsapp">WhatsApp</h3>
+        <p>
+          {de
+            ? 'Der Knopf „WhatsApp“ öffnet WhatsApp mit unserer Nummer. Erst wenn Sie dort eine Nachricht schreiben, gelten die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Meta). Dabei können Daten in die USA übertragen werden. Wenn Sie das nicht möchten, schreiben Sie uns lieber per E-Mail oder über das Formular.'
+            : 'The “WhatsApp” button opens WhatsApp with our number. Only once you write a message there do the privacy terms of WhatsApp (WhatsApp Ireland Limited, Meta) apply. Data may be transferred to the USA. If you do not want this, please use email or the form instead.'}
+        </p>
+
+        <h3 id="ds-beamy">{de ? 'Beamy, der KI-Assistent' : 'Beamy, the AI assistant'}</h3>
+        <p>
+          {de
+            ? 'Beamy beantwortet Fragen zu tenverde, nur aus den Inhalten dieser Website. Ihre Frage und die letzten Nachrichten des Gesprächs gehen dazu an Mistral AI SAS, 15 rue des Halles, 75001 Paris, Frankreich, die die Antwort erzeugt. Mistral verarbeitet die Daten in der EU als Auftragsverarbeiter und verwendet sie nicht, um Modelle zu trainieren. Wir speichern die Gespräche nicht. Ihr Browser merkt sich das Gespräch, bis Sie den Tab schließen (Session Storage). Rechtsgrundlage ist unser berechtigtes Interesse, Fragen schnell zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Bitte geben Sie im Chat keine persönlichen Daten ein. Beamy ist eine KI und kann sich irren.'
+            : 'Beamy answers questions about tenverde, using only the content of this website. Your question and the latest messages of the conversation are sent to Mistral AI SAS, 15 rue des Halles, 75001 Paris, France, which generates the answer. Mistral processes the data in the EU as a processor and does not use it to train models. We do not store the conversations. Your browser keeps the conversation until you close the tab (session storage). The legal basis is our legitimate interest in answering questions quickly (Art. 6(1)(f) GDPR). Please do not enter personal data in the chat. Beamy is an AI and can make mistakes.'}{' '}
+          <Platzhalter>{de ? 'Auftragsverarbeitung mit Mistral prüfen' : 'check processing agreement with Mistral'}</Platzhalter>
+        </p>
+        <p>
+          {de
+            ? 'Wenn Sie möchten, fasst Beamy das Gespräch zusammen. Sie sehen die Zusammenfassung, ergänzen Name und Kontakt und senden selbst. Dann geht sie wie das Kontaktformular als E-Mail an uns.'
+            : 'If you wish, Beamy summarises the conversation. You see the summary, add your name and contact details and send it yourself. It then reaches us by email, like the contact form.'}
         </p>
 
         <h3>{de ? 'Links zu anderen Websites' : 'Links to other websites'}</h3>

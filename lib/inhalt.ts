@@ -12,12 +12,19 @@ export type Kontaktweg = { titel: string; text: string; cta: string; key: 'start
 
 export const EMAIL = 'office@tenverde.at';
 export const TELEFON = { anzeige: '+43 676 331 4708', href: 'tel:+436763314708' };
+/** WhatsApp auf derselben Nummer. text füllt die erste Nachricht vor. */
+export const WHATSAPP = {
+  href: 'https://wa.me/436763314708',
+  mitText: (text: string) => `https://wa.me/436763314708?text=${encodeURIComponent(text)}`,
+};
 export const LINKEDIN = 'https://www.linkedin.com/in/lukasleys/';
 export const ADRESSE = {
   firma: 'tenverde GmbH',
   strasse: 'Kirschentalgasse 14/D21',
   ort: '6020 Innsbruck',
 };
+
+export type FormAnliegen = { key: 'bauen' | 'startups' | 'immobilien' | 'anderes'; text: string };
 
 export type Projekt = {
   name: string;
@@ -384,7 +391,7 @@ const de = {
   kontakt: {
     titel: 'Kontakt',
     h1: 'Schreiben Sie uns.',
-    lead: 'Am schnellsten erreichen Sie uns per E-Mail oder Telefon. Sagen Sie kurz, worum es geht, und schicken Sie mit, was Sie haben.',
+    lead: 'Schreiben Sie uns über das Formular, per E-Mail oder WhatsApp, oder fragen Sie Beamy, unseren KI-Assistenten. Sagen Sie kurz, worum es geht.',
     wege: [
       { titel: 'Startup', text: 'Pitch Deck, ein paar Sätze zu Team und Produkt, Stand der Runde.', cta: 'Pitch Deck senden', key: 'startups' },
       { titel: 'Immobilie', text: 'Lage, Zimmer, Fläche, Preisvorstellung, Exposé und Fotos.', cta: 'Exposé senden', key: 'immobilien' },
@@ -394,6 +401,52 @@ const de = {
     adresseH2: 'Post',
     mailHinweis: 'Falls sich kein E-Mail-Programm öffnet, kopieren Sie die Adresse.',
     telefon: 'Telefon',
+    schnell: {
+      whatsapp: 'WhatsApp schreiben',
+      whatsappText: 'Hallo tenverde, ',
+      beamy: 'Beamy fragen',
+      beamyHinweis: 'Unser KI-Assistent beantwortet Fragen zu tenverde sofort.',
+      formular: 'Formular',
+    },
+    formular: {
+      h2: 'Nachricht senden',
+      lead: 'Wir melden uns so bald wie möglich. Pitch Decks, Exposés und andere Unterlagen schicken Sie am besten per E-Mail.',
+      anliegen: 'Worum geht es?',
+      anliegenListe: [
+        { key: 'bauen', text: 'Projekt bauen' },
+        { key: 'startups', text: 'Startup' },
+        { key: 'immobilien', text: 'Immobilie' },
+        { key: 'anderes', text: 'Etwas anderes' },
+      ] as FormAnliegen[],
+      platzhalter: {
+        bauen: 'Website, App oder Software: was Sie brauchen, wo Sie stehen und bis wann.',
+        startups: 'Ein paar Sätze zu Team, Produkt und Stand der Runde.',
+        immobilien: 'Lage, Zimmer, Fläche und Preisvorstellung.',
+        anderes: 'Worum geht es?',
+      },
+      name: 'Name',
+      firma: 'Firma',
+      email: 'E-Mail',
+      telefon: 'Telefon',
+      optional: 'optional',
+      nachricht: 'Ihre Nachricht',
+      datenschutz: 'Ich bin einverstanden, dass tenverde meine Angaben verwendet, um meine Anfrage zu bearbeiten.',
+      datenschutzLink: 'Datenschutz',
+      senden: 'Nachricht senden',
+      sendet: 'Wird gesendet …',
+      dankeH: 'Danke, Ihre Nachricht ist angekommen.',
+      danke: 'Wir melden uns so bald wie möglich. Wenn Sie etwas ergänzen möchten, schreiben Sie einfach an office@tenverde.at.',
+      noch: 'Noch eine Nachricht senden',
+      vorbelegt: 'Beamy hat das Formular aus Ihrem Gespräch vorausgefüllt. Bitte prüfen Sie alles, bevor Sie senden.',
+      fehler: {
+        name: 'Bitte geben Sie Ihren Namen an.',
+        email: 'Bitte geben Sie eine gültige E-Mail-Adresse an.',
+        telefon: 'Bitte prüfen Sie die Telefonnummer.',
+        nachricht: 'Bitte schreiben Sie ein paar Worte, worum es geht.',
+        datenschutz: 'Bitte stimmen Sie zu, damit wir Ihre Anfrage bearbeiten können.',
+        allgemein: 'Das hat nicht geklappt. Bitte schreiben Sie direkt an office@tenverde.at.',
+      } as Record<string, string>,
+    },
   },
 
   rechtliches: {
@@ -646,7 +699,7 @@ const en: Inhalt = {
   kontakt: {
     titel: 'Contact',
     h1: 'Write to us.',
-    lead: 'Email or phone is the fastest way to reach us. Tell us briefly what it is about and send along what you have.',
+    lead: 'Write to us using the form, by email or on WhatsApp, or ask Beamy, our AI assistant. Tell us briefly what it is about.',
     wege: [
       { titel: 'Startup', text: 'Pitch deck, a few sentences on team and product, status of the round.', cta: 'Send pitch deck', key: 'startups' },
       { titel: 'Property', text: 'Location, rooms, floor area, asking price, exposé and photos.', cta: 'Send exposé', key: 'immobilien' },
@@ -656,6 +709,52 @@ const en: Inhalt = {
     adresseH2: 'Post',
     mailHinweis: 'If no email app opens, copy the address.',
     telefon: 'Phone',
+    schnell: {
+      whatsapp: 'Write on WhatsApp',
+      whatsappText: 'Hello tenverde, ',
+      beamy: 'Ask Beamy',
+      beamyHinweis: 'Our AI assistant answers questions about tenverde right away.',
+      formular: 'Form',
+    },
+    formular: {
+      h2: 'Send a message',
+      lead: 'We will get back to you as soon as possible. Pitch decks, exposés and other documents are best sent by email.',
+      anliegen: 'What is it about?',
+      anliegenListe: [
+        { key: 'bauen', text: 'Build a project' },
+        { key: 'startups', text: 'Startup' },
+        { key: 'immobilien', text: 'Property' },
+        { key: 'anderes', text: 'Something else' },
+      ],
+      platzhalter: {
+        bauen: 'Website, app or software: what you need, where you are and by when.',
+        startups: 'A few sentences on team, product and status of the round.',
+        immobilien: 'Location, rooms, floor area and asking price.',
+        anderes: 'What is it about?',
+      },
+      name: 'Name',
+      firma: 'Company',
+      email: 'Email',
+      telefon: 'Phone',
+      optional: 'optional',
+      nachricht: 'Your message',
+      datenschutz: 'I agree that tenverde uses my details to handle my request.',
+      datenschutzLink: 'Privacy',
+      senden: 'Send message',
+      sendet: 'Sending …',
+      dankeH: 'Thank you, your message has arrived.',
+      danke: 'We will get back to you as soon as possible. If you want to add something, simply write to office@tenverde.at.',
+      noch: 'Send another message',
+      vorbelegt: 'Beamy has pre-filled the form from your conversation. Please check everything before you send.',
+      fehler: {
+        name: 'Please enter your name.',
+        email: 'Please enter a valid email address.',
+        telefon: 'Please check the phone number.',
+        nachricht: 'Please write a few words about what it is about.',
+        datenschutz: 'Please agree so that we can handle your request.',
+        allgemein: 'That did not work. Please write directly to office@tenverde.at.',
+      },
+    },
   },
 
   rechtliches: {

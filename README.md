@@ -35,6 +35,9 @@ Stationen mit `pruefen: true` in `lib/inhalt.ts` stammen aus öffentlichen Profi
 - Domain: `tenverde.at` (Hauptadresse) und `www.tenverde.at` (308 auf `tenverde.at`) sind im Vercel-Projekt eingetragen. DNS beim Registrar: `A @ 216.150.1.1`, `A @ 216.150.16.1`, `CNAME www bf25a217546a877c.vercel-dns-016.com.`. Das HTTPS-Zertifikat stellt Vercel aus, sobald die Einträge greifen.
 - Serverfunktionen laufen in Frankfurt (`vercel.json`). Sicherheits-Header (CSP, HSTS, X-Frame-Options und weitere) setzt `next.config.ts` im Production-Build.
 - Suchmaschinen sind gesperrt (`noindex`, robots.txt `Disallow: /`), bis in Vercel für Production `TENVERDE_INDEXIEREN=1` gesetzt ist. Erst freischalten, wenn die Seite unter tenverde.at läuft und Impressum und Datenschutz vollständig sind.
+- Kontaktwege: Formular (`app/api/kontakt`), WhatsApp-Knopf und Beamy, der KI-Assistent (`components/Beamy.tsx`, `app/api/beamy`, `lib/beamy/`). Beamy antwortet über Mistral (Paris) nur aus den Texten in `lib/inhalt.ts` und speichert keine Gespräche. Umgebungsvariablen in Vercel:
+  - `MISTRAL_API_KEY`: für Beamy. Ohne ihn zeigt Beamy E-Mail, WhatsApp und Telefon statt einer Antwort.
+  - Mailversand für Formular und „Gespräch an tenverde senden“ (`lib/versand.ts`): `SMTP_BENUTZER` und `SMTP_PASSWORT` (bei Google Workspace ein App-Passwort), optional `SMTP_HOST` (Standard smtp.gmail.com), `SMTP_PORT` (465), `KONTAKT_AN` (office@tenverde.at), `KONTAKT_ABSENDER`. Ohne Postfach geht auch `RESEND_API_KEY`. Ohne Versand bittet das Formular, direkt an office@tenverde.at zu schreiben.
 - CI (`.github/workflows/ci.yml`): Typprüfung, Lint, Build und das Prüfskript über alle Seiten.
 - Die Szene schaltet auf langsamen Geräten in eine Sparstufe (nur jedes zweite Bild) und steht bei „Bewegung reduzieren“ still.
 

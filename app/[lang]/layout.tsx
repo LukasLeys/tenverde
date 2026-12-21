@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import '../globals.css';
+import '../beamy.css';
+import { Beamy } from '@/components/Beamy';
 import { Sprite } from '@/components/Blatt';
 import { Fuss } from '@/components/Fuss';
 import { Kopf } from '@/components/Kopf';
@@ -92,7 +94,7 @@ export default async function Layout({ children, params }: { children: ReactNode
           <main id="inhalt">{children}</main>
           <Fuss sprache={lang} />
         </div>
-        {/* Schriftprobe nur in Vorschauen, nie auf der Live-Seite. */}
+        <Beamy sprache={lang} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
