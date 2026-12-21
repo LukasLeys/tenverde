@@ -39,7 +39,20 @@ export function ExternerLink({
   );
 }
 
-export function Projekte({ projekte, neuerTab, websiteFolgt }: { projekte: Projekt[]; neuerTab: string; websiteFolgt: string }) {
+type Vertraulich = { name: string; feld: string; text: string; hinweis: string };
+
+export function Projekte({
+  projekte,
+  neuerTab,
+  websiteFolgt,
+  vertraulich,
+}: {
+  projekte: Projekt[];
+  neuerTab: string;
+  websiteFolgt: string;
+  /** Zusätzliche Karte am Ende, ohne Link: Projekte, die noch nicht genannt werden dürfen. */
+  vertraulich?: Vertraulich;
+}) {
   return (
     <ul className="growths">
       {projekte.map((p) => (
@@ -68,6 +81,26 @@ export function Projekte({ projekte, neuerTab, websiteFolgt }: { projekte: Proje
           </div>
         </li>
       ))}
+      {vertraulich ? (
+        <li className="growth growth--moss growth--nda" data-bloom="">
+          <svg className="species" viewBox="0 0 64 64" aria-hidden="true" data-anchor="">
+            <use href="#knospe" />
+          </svg>
+          <div className="growth__body" data-calm="">
+            <div className="growth__kopf">
+              <h3>{vertraulich.name}</h3>
+              <span className="pille">{vertraulich.feld}</span>
+            </div>
+            <p>{vertraulich.text}</p>
+            <p className="ext ext--nda">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#ico-lock" />
+              </svg>
+              {vertraulich.hinweis}
+            </p>
+          </div>
+        </li>
+      ) : null}
     </ul>
   );
 }

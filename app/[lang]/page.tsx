@@ -45,7 +45,7 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
           </Leuchtwort>
           <p className="lead">{s.projekteLead}</p>
         </div>
-        <Projekte projekte={t.projekte} neuerTab={t.ui.neuerTab} websiteFolgt={s.websiteFolgt} />
+        <Projekte projekte={t.projekte} neuerTab={t.ui.neuerTab} websiteFolgt={s.websiteFolgt} vertraulich={t.projekteVertraulich} />
       </section>
 
       <section className="section wrap" id="werkstatt" aria-labelledby="werkstatt-title">

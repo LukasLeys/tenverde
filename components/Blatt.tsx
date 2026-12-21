@@ -30,6 +30,14 @@ export function Sprite() {
             <path d="M32 45C15 41 13 18 32 6C51 18 49 41 32 45" />
           </g>
         </symbol>
+        <symbol id="knospe" viewBox="0 0 64 64">
+          <g fill="none" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M32 56V34" />
+            <path d="M32 34c-9-3-13-11-12-22 10 1 15 8 12 22z" strokeDasharray="3 4" />
+            <path d="M32 40c7-2 11-8 11-16-8 1-12 6-11 16z" strokeDasharray="3 4" />
+          </g>
+        </symbol>
+        <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
         <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
         <symbol id="ico-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
         <symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>

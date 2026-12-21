@@ -175,6 +175,14 @@ const de = {
     },
   ] satisfies Projekt[],
 
+  /** Fünfte Karte unter den Projekten: was noch nicht gezeigt werden darf. */
+  projekteVertraulich: {
+    name: 'Weitere Projekte',
+    feld: 'In Arbeit',
+    text: 'Wir arbeiten an weiteren Unternehmen und Produkten. Manche stehen unter NDA, darum zeigen wir sie erst, wenn wir dürfen.',
+    hinweis: 'Vertraulich, unter NDA',
+  },
+
   werkstatt: [
     { id: 'kanzlei', art: 'Website', titel: 'Rechtsanwaltskanzlei', text: 'Mehrsprachiger Auftritt einer Kanzlei, mit Rechtsgebieten, Rechtstipps und einer direkten Nummer für Notfälle.' },
     { id: 'hof', art: 'Website', titel: 'Hof für Artenvielfalt', text: 'Website für einen Naturhof mit Buchung von Aufenthalten, Patenschaften, Führungen und Feiern.' },
@@ -478,6 +486,13 @@ const en: Inhalt = {
     { ...de.projekte[2], feld: 'HR tech', text: 'AI applications for businesses. Automating workflows that still run by hand today.' },
     { ...de.projekte[3], feld: 'Podcast', text: 'The crypto podcast from Vienna. Bitcoin, blockchain and the crypto economy explained clearly.' },
   ],
+
+  projekteVertraulich: {
+    name: 'More projects',
+    feld: 'In progress',
+    text: 'We are working on further companies and products. Some are under NDA, so we will show them once we are allowed to.',
+    hinweis: 'Confidential, under NDA',
+  },
 
   werkstatt: [
     { ...de.werkstatt[0], art: 'Website', titel: 'Law firm', text: 'Multilingual site for a law firm, with practice areas, legal tips and a direct emergency line.' },
