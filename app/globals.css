@@ -213,6 +213,12 @@ body::after {
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 .lang a:hover { color: var(--bloom); }
+.lang__voll { display: none; }
+@media (min-width: 1280px) {
+  .lang a { padding: 0 0.95rem; letter-spacing: 0.01em; }
+  .lang__kurz { display: none; }
+  .lang__voll { display: inline; }
+}
 .lang a[aria-current="true"] {
   background: var(--bloom);
   color: var(--loam);

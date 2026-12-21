@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { pfad, seiteVonPfad, type Seite, type Sprache } from '@/lib/routen';
 import { Blatt } from './Blatt';
 
@@ -20,6 +20,10 @@ export function Kopf({ sprache, nav, ui }: Props) {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => setOffen(false), [pfadname]);
+
+  // Beim Sprachwechsel setzt React die Klassen am <html> neu und verliert dabei "js" aus dem Layout-Skript.
+  // Ohne die Klasse fehlt am Handy das Menü und der Umschalter rutscht aus dem Bild.
+  useLayoutEffect(() => document.documentElement.classList.add('js'), [sprache]);
 
   useEffect(() => {
     if (!offen) return;
@@ -54,10 +58,12 @@ export function Kopf({ sprache, nav, ui }: Props) {
         </nav>
         <div className="lang" role="group" aria-label={ui.sprache}>
           <Link href={pfad(seite ?? 'start', 'de')} hrefLang="de" lang="de" aria-current={sprache === 'de' ? 'true' : undefined}>
-            DE
+            <span className="lang__kurz">DE</span>
+            <span className="lang__voll">Deutsch</span>
           </Link>
           <Link href={pfad(seite ?? 'start', 'en')} hrefLang="en" lang="en" aria-current={sprache === 'en' ? 'true' : undefined}>
-            EN
+            <span className="lang__kurz">EN</span>
+            <span className="lang__voll">English</span>
           </Link>
         </div>
         <button
