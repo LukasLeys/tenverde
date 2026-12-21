@@ -1,11 +1,19 @@
 import localFont from 'next/font/local';
 
-// Selbst gehostet (DSGVO): die Datei kommt aus @fontsource-variable und wird mit der Seite ausgeliefert.
-// Geist trägt Titel und Text; globals.css leitet --f-display und --f-text davon ab.
-export const geist = localFont({
-  src: '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
-  weight: '100 900',
-  variable: '--f-geist',
+// Selbst gehostet (DSGVO): die Dateien kommen aus @fontsource-variable und werden mit der Seite ausgeliefert.
+// Red Hat Display trägt die Überschriften, Figtree den Text; globals.css setzt --f-display und --f-text.
+export const titelSchrift = localFont({
+  src: '../node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2',
+  weight: '300 900',
+  variable: '--f-titel',
+  display: 'swap',
+  fallback: ['Segoe UI', 'system-ui', 'sans-serif'],
+});
+
+export const textSchrift = localFont({
+  src: '../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2',
+  weight: '300 900',
+  variable: '--f-fliess',
   display: 'swap',
   fallback: ['Segoe UI', 'system-ui', 'sans-serif'],
 });

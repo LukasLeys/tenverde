@@ -8,8 +8,7 @@ import { Kopf } from '@/components/Kopf';
 import { Unterholz } from '@/components/Unterholz';
 import { ADRESSE, EMAIL, LINKEDIN, TELEFON, inhalt } from '@/lib/inhalt';
 import { DOMAIN, INDEXIEREN, SPRACHEN, istSprache } from '@/lib/routen';
-import { geist } from '@/lib/schriften';
-import { SchriftProbe } from '@/components/SchriftProbe';
+import { titelSchrift, textSchrift } from '@/lib/schriften';
 
 export const dynamicParams = false;
 
@@ -78,7 +77,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   };
 
   return (
-    <html lang={lang} className={geist.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${titelSchrift.variable} ${textSchrift.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
@@ -94,7 +93,6 @@ export default async function Layout({ children, params }: { children: ReactNode
           <Fuss sprache={lang} />
         </div>
         {/* Schriftprobe nur in Vorschauen, nie auf der Live-Seite. */}
-        {process.env.VERCEL_ENV !== 'production' ? <SchriftProbe /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
