@@ -13,8 +13,8 @@ type Anliegen = Texte['anliegenListe'][number]['key'];
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TEL = /^\+?[\d\s/()-]{5,}$/;
 
-export function KontaktFormular({ t, sprache, datenschutz }: { t: Texte; sprache: Sprache; datenschutz: string }) {
-  const leer = { anliegen: 'bauen' as Anliegen, name: '', firma: '', email: '', telefon: '', nachricht: '', datenschutz: false, website: '' };
+export function KontaktFormular({ t, sprache, datenschutz, start = 'bauen' }: { t: Texte; sprache: Sprache; datenschutz: string; start?: Anliegen }) {
+  const leer = { anliegen: start as Anliegen, name: '', firma: '', email: '', telefon: '', nachricht: '', datenschutz: false, website: '' };
   const [w, setW] = useState(leer);
   const [vonBeamy, setVonBeamy] = useState(false);
   const [fehler, setFehler] = useState<{ feld?: string; text: string } | null>(null);

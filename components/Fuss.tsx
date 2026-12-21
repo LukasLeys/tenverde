@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ADRESSE, EMAIL, TELEFON, inhalt } from '@/lib/inhalt';
+import { ADRESSE, EMAIL, TELEFON, TELEGRAM, WHATSAPP, inhalt } from '@/lib/inhalt';
 import { pfad, type Sprache } from '@/lib/routen';
 import { Blatt } from './Blatt';
 
@@ -34,6 +34,15 @@ export function Fuss({ sprache }: { sprache: Sprache }) {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <br />
           <a href={TELEFON.href}>{TELEFON.anzeige}</a>
+          <br />
+          <span className="foot__chat">
+            <a href={WHATSAPP.href} target="_blank" rel="noopener">
+              WhatsApp<span className="sr-only"> {t.ui.neuerTab}</span>
+            </a>
+            <a href={TELEGRAM.href} target="_blank" rel="noopener">
+              Telegram<span className="sr-only"> {t.ui.neuerTab}</span>
+            </a>
+          </span>
         </address>
       </div>
       <div className="wrap foot__base">

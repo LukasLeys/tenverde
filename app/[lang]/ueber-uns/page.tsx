@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ExternerLink, KontaktBluete, Portraet, spracheAus } from '@/components/Bausteine';
+import { ExternerLink, KontaktBereich, Portraet, spracheAus } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { inhalt, LINKEDIN, ZEIGE_UNBESTAETIGT } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
@@ -86,7 +86,7 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <KontaktBluete sprache={sprache} titel={t.start.kontaktH2} />
+      <KontaktBereich sprache={sprache} titel={t.start.kontaktH2} anliegen="anderes" />
     </>
   );
 }

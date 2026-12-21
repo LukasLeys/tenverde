@@ -84,6 +84,13 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
             : 'The “WhatsApp” button opens WhatsApp with our number. Only once you write a message there do the privacy terms of WhatsApp (WhatsApp Ireland Limited, Meta) apply. Data may be transferred to the USA. If you do not want this, please use email or the form instead.'}
         </p>
 
+        <h3 id="ds-telegram">Telegram</h3>
+        <p>
+          {de
+            ? 'Der Knopf „Telegram“ öffnet Telegram mit unserer Nummer. Erst wenn Sie dort eine Nachricht schreiben, gelten die Datenschutzbestimmungen von Telegram. Der Betreiber sitzt außerhalb der EU, Ihre Daten können daher in Länder ohne vergleichbaren Datenschutz übertragen werden. Wenn Sie das nicht möchten, schreiben Sie uns lieber per E-Mail oder über das Formular.'
+            : 'The “Telegram” button opens Telegram with our number. Only once you write a message there do the privacy terms of Telegram apply. The operator is based outside the EU, so your data may be transferred to countries without comparable data protection. If you do not want this, please use email or the form instead.'}
+        </p>
+
         <h3 id="ds-beamy">{de ? 'Beamy, der KI-Assistent' : 'Beamy, the AI assistant'}</h3>
         <p>
           {de

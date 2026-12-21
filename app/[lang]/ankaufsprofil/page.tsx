@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Icon } from '@/components/Blatt';
-import { KontaktBluete, Kriterien, Lichtung, MailKnopf, spracheAus } from '@/components/Bausteine';
+import { KontaktBereich, Kriterien, Lichtung, MailKnopf, spracheAus } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
@@ -77,7 +77,7 @@ export default async function Ankaufsprofil({ params }: { params: Promise<{ lang
         </div>
       </section>
 
-      <KontaktBluete sprache={sprache} titel={t.start.kontaktH2} />
+      <KontaktBereich sprache={sprache} titel={t.start.kontaktH2} anliegen="immobilien" />
     </>
   );
 }

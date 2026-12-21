@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Icon } from '@/components/Blatt';
-import { KontaktBluete, Kriterien, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
+import { FormularKnopf, KontaktBereich, Kriterien, Lichtung, MailKnopf, Portraet, Projekte, spracheAus, WeiterLink } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { Werkstatt } from '@/components/Werkstatt';
 import { mische } from '@/lib/werkstatt';
@@ -78,7 +78,7 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
             </Leuchtwort>
             <p className="lead">{s.bauenText}</p>
             <div className="subhero__actions">
-              <MailKnopf href={t.bauen.mail} text={s.bauenCta} />
+              <FormularKnopf text={s.bauenCta} />
               <WeiterLink href={pfad('bauen', sprache)}>{t.bauen.titel}</WeiterLink>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
         </div>
       </section>
 
-      <KontaktBluete sprache={sprache} titel={s.kontaktH2} />
+      <KontaktBereich sprache={sprache} titel={s.kontaktH2} anliegen="bauen" />
     </>
   );
 }

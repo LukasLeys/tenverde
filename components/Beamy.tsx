@@ -15,9 +15,9 @@ type Zustand = 'ruhe' | 'hallo' | 'denkt' | 'spricht';
 type Karte = null | 'laedt' | { zusammenfassung: string; anliegen: string };
 
 const SPEICHER = 'tv-beamy', GRUSS = 'tv-beamy-gruss', ENDPUNKT = '/api/beamy';
-const KNOEPFE = new Set(['formular', 'projekt', 'whatsapp', 'seite_oeffnen', 'kontakt_vorbereiten']);
+const KNOEPFE = new Set(['formular', 'projekt', 'whatsapp', 'telegram', 'seite_oeffnen', 'kontakt_vorbereiten']);
 const intern = (url: string) => /^\/(?!\/)/.test(url);
-const extern = (url: string) => url.startsWith('https://wa.me/');
+const extern = (url: string) => /^https:\/\/(wa|t)\.me\//.test(url);
 
 /* ---------- Figur: Punkt-Tafel mit Antenne, Augen (je 3×3) und Mund (2×5) aus Leuchtpunkten ---------- */
 const AUGE = { offen: [1, 1, 1, 1, 1, 1, 1, 1, 1], zu: [0, 0, 0, 1, 1, 1, 0, 0, 0], froh: [0, 1, 0, 1, 0, 1, 0, 0, 0], oben: [1, 1, 1, 1, 1, 1, 0, 0, 0] };

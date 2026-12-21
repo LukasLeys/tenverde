@@ -1,6 +1,6 @@
 // Beamys Wissen: die Texte dieser Website, je Sprache, in Abschnitte nach Seite geteilt.
 // Kommt direkt aus lib/inhalt.ts, damit Beamy nie etwas anderes weiß als die Seite zeigt.
-import { ADRESSE, EMAIL, TELEFON, WHATSAPP, inhalt } from '../inhalt';
+import { ADRESSE, EMAIL, TELEFON, TELEGRAM, WHATSAPP, inhalt } from '../inhalt';
 import { pfad, type Seite, type Sprache } from '../routen';
 
 export type Abschnitt = { id: string; seite: Seite; titel: string; url: string; text: string };
@@ -67,8 +67,8 @@ export function wissen(sprache: Sprache): Abschnitt[] {
     titel: titelVon('kontakt'),
     url: pfad('kontakt', sprache),
     text: en
-      ? `Company: ${ADRESSE.firma}, ${ADRESSE.strasse}, ${ADRESSE.ort}, Austria. Email ${EMAIL}. Phone ${TELEFON.anzeige}. WhatsApp ${TELEFON.anzeige} (${WHATSAPP.href}). Contact form on the contact page. Pitch decks, exposés and documents are best sent by email.`
-      : `Firma: ${ADRESSE.firma}, ${ADRESSE.strasse}, ${ADRESSE.ort}, Österreich. E-Mail ${EMAIL}. Telefon ${TELEFON.anzeige}. WhatsApp ${TELEFON.anzeige} (${WHATSAPP.href}). Kontaktformular auf der Kontaktseite. Pitch Decks, Exposés und Unterlagen am besten per E-Mail.`,
+      ? `Company: ${ADRESSE.firma}, ${ADRESSE.strasse}, ${ADRESSE.ort}, Austria. Email ${EMAIL}. Phone ${TELEFON.anzeige}. WhatsApp ${TELEFON.anzeige} (${WHATSAPP.href}). Telegram ${TELEGRAM.href}. Contact form at the end of every page and on the contact page. Pitch decks, exposés and documents are best sent by email.`
+      : `Firma: ${ADRESSE.firma}, ${ADRESSE.strasse}, ${ADRESSE.ort}, Österreich. E-Mail ${EMAIL}. Telefon ${TELEFON.anzeige}. WhatsApp ${TELEFON.anzeige} (${WHATSAPP.href}). Telegram ${TELEGRAM.href}. Kontaktformular am Ende jeder Seite und auf der Kontaktseite. Pitch Decks, Exposés und Unterlagen am besten per E-Mail.`,
   });
   cache.set(sprache, liste);
   return liste;

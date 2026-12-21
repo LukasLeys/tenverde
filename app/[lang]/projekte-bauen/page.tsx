@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { KontaktBluete, MailKnopf, spracheAus } from '@/components/Bausteine';
+import { FormularKnopf, KontaktBereich, spracheAus } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
@@ -33,9 +33,7 @@ export default async function ProjekteBauen({ params }: { params: Promise<{ lang
           </Leuchtwort>
           <p className="lead">{b.lead}</p>
           <div className="subhero__actions">
-            <a className="btn btn--bloom" href={b.mail}>
-              <span>{b.cta}</span>
-            </a>
+            <FormularKnopf text={b.cta} art="bloom" />
           </div>
         </div>
       </section>
@@ -74,11 +72,11 @@ export default async function ProjekteBauen({ params }: { params: Promise<{ lang
           ))}
         </ol>
         <div className="subhero__actions">
-          <MailKnopf href={b.mail} text={b.cta} lila />
+          <FormularKnopf text={b.cta} art="glow btn--lilac" />
         </div>
       </section>
 
-      <KontaktBluete sprache={sprache} titel={t.start.kontaktH2} />
+      <KontaktBereich sprache={sprache} titel={t.start.kontaktH2} anliegen="bauen" />
     </>
   );
 }

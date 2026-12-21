@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import lukasLeys from '@/bilder/lukas-leys.jpg';
-import { ADRESSE, EMAIL, TELEFON, inhalt, type Kriterium, type Projekt } from '@/lib/inhalt';
-import { istSprache, type Sprache } from '@/lib/routen';
+import { ADRESSE, EMAIL, TELEFON, TELEGRAM, WHATSAPP, inhalt, type FormAnliegen, type Kriterium, type Projekt } from '@/lib/inhalt';
+import { istSprache, pfad, type Sprache } from '@/lib/routen';
 import { notFound } from 'next/navigation';
 import { Icon } from './Blatt';
-import { KopierAdresse } from './KopierAdresse';
+import { KontaktFormular } from './KontaktFormular';
 import { Leuchtwort } from './Leuchtwort';
 
 /** Liest die Sprache aus den Routenparametern; alles andere ist eine 404. */
@@ -148,6 +148,16 @@ export function MailKnopf({ href, text, lila }: { href: string; text: string; li
   );
 }
 
+/** Führt zum Kontaktformular am Ende derselben Seite. */
+export function FormularKnopf({ text, art = 'glow' }: { text: string; art?: 'glow' | 'bloom' | 'glow btn--lilac' }) {
+  return (
+    <a className={`btn btn--${art}`} href="#formular">
+      <span>{text}</span>
+      <Icon name="down" />
+    </a>
+  );
+}
+
 export function WeiterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link className="textlink" href={href}>
@@ -157,30 +167,62 @@ export function WeiterLink({ href, children }: { href: string; children: React.R
   );
 }
 
-export function KontaktBluete({ sprache, titel, mitHinweis }: { sprache: Sprache; titel: string; mitHinweis?: boolean }) {
+/** WhatsApp, Telegram und Telefon als Knöpfe. */
+export function Direktwege({ sprache }: { sprache: Sprache }) {
   const t = inhalt(sprache);
+  const k = t.kontakt.schnell;
+  return (
+    <ul className="direkt">
+      <li>
+        <a className="btn btn--glow" href={WHATSAPP.mitText(k.whatsappText)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          <span>{k.whatsapp}</span>
+          <span className="sr-only">{t.ui.neuerTab}</span>
+        </a>
+      </li>
+      <li>
+        <a className="btn btn--glow" href={TELEGRAM.href} target="_blank" rel="noopener">
+          <Icon name="telegram" />
+          <span>{k.telegram}</span>
+          <span className="sr-only">{t.ui.neuerTab}</span>
+        </a>
+      </li>
+      <li>
+        <a className="btn btn--glow" href={TELEFON.href}>
+          <Icon name="phone" />
+          <span>{k.anrufen}</span>
+        </a>
+      </li>
+    </ul>
+  );
+}
+
+/** Kontaktbereich am Ende jeder Inhaltsseite: links die direkten Wege, rechts das Formular. */
+export function KontaktBereich({ sprache, titel, anliegen }: { sprache: Sprache; titel: string; anliegen?: FormAnliegen['key'] }) {
+  const t = inhalt(sprache);
+  const k = t.kontakt;
   return (
     <section className="section contact wrap" id="kontakt" aria-labelledby="kontakt-title">
-      <div className="contact__bloom" data-calm="" data-anchor="" data-ring="" data-strong="">
-        <Leuchtwort as="h2" id="kontakt-title">
-          {titel}
-        </Leuchtwort>
-        <div className="mail-row">
-          <a className="mail" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-          <KopierAdresse adresse={EMAIL} texte={t.ui} />
-          {mitHinweis ? <p className="hint">{t.kontakt.mailHinweis}</p> : null}
+      <div className="contact__grid">
+        <div className="contact__wege" data-calm="" data-anchor="" data-ring="">
+          <Leuchtwort as="h2" id="kontakt-title">
+            {titel}
+          </Leuchtwort>
+          <p className="lead">{k.schnell.lead}</p>
+          <Direktwege sprache={sprache} />
+          <address>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <br />
+            <a href={TELEFON.href}>{TELEFON.anzeige}</a>
+            <br />
+            {ADRESSE.firma}, {ADRESSE.strasse}
+            <br />
+            {ADRESSE.ort}, {t.ui.land}
+          </address>
         </div>
-        <address>
-          {ADRESSE.firma}
-          <br />
-          {ADRESSE.strasse}
-          <br />
-          {ADRESSE.ort}, {t.ui.land}
-          <br />
-          <a href={TELEFON.href}>{TELEFON.anzeige}</a>
-        </address>
+        <div className="contact__formular" id="formular" data-calm="">
+          <KontaktFormular t={k.formular} sprache={sprache} start={anliegen} datenschutz={`${pfad('datenschutz', sprache)}#ds-formular`} />
+        </div>
       </div>
     </section>
   );

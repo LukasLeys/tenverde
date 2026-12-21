@@ -42,6 +42,9 @@ export function Sprite() {
         <symbol id="ico-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
         <symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
         <symbol id="ico-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></symbol>
+        <symbol id="ico-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.3 18.900z" /><path d="M9.200 8.300c-.7 3 3.300 7 6.300 6.400l.6-1.800-2-1-.9 1c-1-.4-1.900-1.300-2.300-2.300l1-.9-1-2z" /></symbol>
+        <symbol id="ico-telegram" viewBox="0 0 24 24"><path d="M20.500 4.500L3.500 11.200l5.300 2 2 6 3-3.700 4.200 3.100z" /><path d="M8.800 13.200l7.700-5-5.700 7.300" /></symbol>
+        <symbol id="ico-phone" viewBox="0 0 24 24"><path d="M6 4h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z" /></symbol>
         <symbol id="ico-copy" viewBox="0 0 24 24"><path d="M9 9h10v10H9zM5 15V5h10" /></symbol>
         <symbol id="ico-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
         <symbol id="ico-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" /></symbol>
@@ -58,7 +61,7 @@ export function Blatt({ art = 'leaf-1', className }: { art?: BlattArt; className
   );
 }
 
-export function Icon({ name, className }: { name: 'arrow' | 'right' | 'down' | 'mail' | 'copy' | 'check' | 'star'; className?: string }) {
+export function Icon({ name, className }: { name: 'arrow' | 'right' | 'down' | 'mail' | 'whatsapp' | 'telegram' | 'phone' | 'copy' | 'check' | 'star'; className?: string }) {
   return (
     <svg className={className ?? 'ico'} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <use href={`#ico-${name}`} />

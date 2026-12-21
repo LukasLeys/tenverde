@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { KontaktBluete, Kriterien, Lichtung, MailKnopf, spracheAus, WeiterLink } from '@/components/Bausteine';
+import { KontaktBereich, Kriterien, Lichtung, MailKnopf, spracheAus, WeiterLink } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
 import { inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
@@ -99,7 +99,7 @@ export default async function Strategie({ params }: { params: Promise<{ lang: st
         </ul>
       </section>
 
-      <KontaktBluete sprache={sprache} titel={t.start.kontaktH2} />
+      <KontaktBereich sprache={sprache} titel={t.start.kontaktH2} anliegen="startups" />
     </>
   );
 }

@@ -1,7 +1,7 @@
 // Beamy auf tenverde.at: baut den Prompt aus festen Schichten und dem Wissen der Website, ruft Mistral (Paris) einmal je Frage
 // und prüft, was zurückkommt. Quellen nur aus dem Wissen, Knöpfe nur aus der festen Liste unten, Felder gekürzt und geprüft.
 // Die KI kann nichts selbst ausführen: Sie schlägt Knöpfe vor, die Person klickt. Nur auf dem Server.
-import { EMAIL, TELEFON, WHATSAPP } from '../inhalt';
+import { EMAIL, TELEFON, TELEGRAM, WHATSAPP } from '../inhalt';
 import { pfad, type Sprache } from '../routen';
 import { schwaerze } from '../anfrage';
 import { seiten, wissen, type Abschnitt } from './wissen';
@@ -26,6 +26,7 @@ function festeKnoepfe(sprache: Sprache): Record<string, Knopf> {
       text: en ? 'Write on WhatsApp' : 'Per WhatsApp schreiben',
       url: WHATSAPP.mitText(en ? 'Hello tenverde, ' : 'Hallo tenverde, '),
     },
+    telegram: { id: 'telegram', text: en ? 'Write on Telegram' : 'Per Telegram schreiben', url: TELEGRAM.href },
   };
 }
 const MAX_KNOEPFE = 2, MAX_QUELLEN = 2;
@@ -33,6 +34,7 @@ const MAX_KNOEPFE = 2, MAX_QUELLEN = 2;
 /* Nennt die KI keinen Knopf, obwohl die Frage eindeutig ist, wählt der Server nach Stichwörtern. */
 const ANLASS: [RegExp, string[]][] = [
   [/whatsapp/i, ['whatsapp']],
+  [/telegram/i, ['telegram']],
   [/website|webseite|app\b|apps\b|software|programm|bauen|entwickeln|umsetzen|build|develop|angebot|quote|kost|preis|price|cost/i, ['projekt']],
   [/kontakt|erreich|schreiben|anruf|termin|contact|reach|call|meeting|appointment/i, ['formular', 'whatsapp']],
 ];
@@ -57,8 +59,8 @@ REGELN:
 - Vergleiche tenverde nicht mit anderen Anbietern.
 
 FESTE FAKTEN:
-- Firma: tenverde GmbH, Innsbruck. E-Mail ${EMAIL}, Telefon und WhatsApp ${TELEFON.anzeige}.
-- Wege zu uns: Kontaktformular auf der Kontaktseite, E-Mail, Telefon, WhatsApp, oder du fasst das Gespräch zusammen und die Person schickt es selbst ab.
+- Firma: tenverde GmbH, Innsbruck. E-Mail ${EMAIL}, Telefon, WhatsApp und Telegram ${TELEFON.anzeige}.
+- Wege zu uns: Kontaktformular am Ende jeder Seite und auf der Kontaktseite, E-Mail, Telefon, WhatsApp, Telegram, oder du fasst das Gespräch zusammen und die Person schickt es selbst ab.
 - Du bist Beamy, eine KI. Beamy kommt von Beamwerk, einer Marke von tenverde.
 
 FESTE ANTWORTEN (wird sinngemäß so gefragt, antworte sinngemäß so):
@@ -71,6 +73,7 @@ function knoepfeText(en: boolean) {
 - "projekt": jemand möchte eine Website, App oder Software bauen lassen oder ein Angebot.
 - "formular": jemand möchte uns schreiben.
 - "whatsapp": jemand möchte lieber per WhatsApp schreiben oder schnell Kontakt.
+- "telegram": jemand möchte lieber per Telegram schreiben.
 - {"id": "seite_oeffnen", "ziel": "/strategie"}: eine Seite, deren Adresse in Klammern im WISSEN steht${en ? ' (nur Adressen, die mit /en beginnen)' : ' (nur Adressen ohne /en)'}.
 - {"id": "kontakt_vorbereiten", "anliegen": "bauen|startups|immobilien|anderes", "nachricht": "…"}: wenn die Person über das Kontaktformular anfragen möchte. "nachricht" fasst in 1 bis 3 Sätzen zusammen, worum es ihr geht, nur aus dem Gespräch und aus ihrer Sicht. Keine Namen, E-Mail-Adressen oder Telefonnummern.
 SENDEN: Setze "senden_anbieten": true, wenn die Person ein Angebot, einen Termin, einen Rückruf oder Kontakt möchte oder ernsthaft überlegt, ein Projekt zu starten. Dann schreibe am Ende der Antwort einen kurzen Satz, dass du das Gespräch zusammenfassen kannst, damit sie es an tenverde schickt. Sonst false.`;

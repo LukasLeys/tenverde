@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { MailKnopf, spracheAus } from '@/components/Bausteine';
+import { Direktwege, MailKnopf, spracheAus } from '@/components/Bausteine';
 import { BeamyFragen } from '@/components/BeamyFragen';
 import { KontaktFormular } from '@/components/KontaktFormular';
 import { KopierAdresse } from '@/components/KopierAdresse';
 import { Leuchtwort } from '@/components/Leuchtwort';
-import { ADRESSE, EMAIL, TELEFON, WHATSAPP, inhalt } from '@/lib/inhalt';
+import { ADRESSE, EMAIL, TELEFON, inhalt } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
 import { SPRACHEN, pfad } from '@/lib/routen';
 
@@ -46,13 +46,7 @@ export default async function Kontakt({ params }: { params: Promise<{ lang: stri
             </p>
           </div>
           <div className="kontakt-schnell" data-calm="">
-            <a className="btn btn--glow" href={WHATSAPP.mitText(k.schnell.whatsappText)} target="_blank" rel="noopener">
-              <span>{k.schnell.whatsapp}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z" />
-              </svg>
-              <span className="sr-only">{t.ui.neuerTab}</span>
-            </a>
+            <Direktwege sprache={sprache} />
             <BeamyFragen className="btn btn--glow btn--lilac" text={k.schnell.beamy} />
             <p className="hint">{k.schnell.beamyHinweis}</p>
           </div>
