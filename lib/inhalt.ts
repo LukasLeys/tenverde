@@ -105,7 +105,7 @@ const de = {
     cta2: 'Was wir suchen',
     projekteH2: 'Unsere Projekte',
     projekteLead: 'Unternehmen, die wir selbst aufbauen: Software für Recht, Immobilien und Unternehmen, dazu ein Podcast über Krypto.',
-    werkstattH2: 'Was wir zuletzt gebaut haben',
+    werkstattH2: 'Aktuelle Referenzen',
     werkstattLead:
       'Websites, Apps und Software aus den letzten Monaten, für Kanzleien, Marken, Vereine und Betriebe. Namen, Logos und Gesichter haben wir unkenntlich gemacht.',
     werkstattZurueck: 'Vorherige Arbeit',
@@ -445,7 +445,7 @@ const en: Inhalt = {
     cta2: 'What we look for',
     projekteH2: 'Our projects',
     projekteLead: 'Companies we build ourselves: software for law, real estate and businesses, plus a podcast about crypto.',
-    werkstattH2: 'What we built recently',
+    werkstattH2: 'Recent work',
     werkstattLead:
       'Websites, apps and software from the past few months, for law firms, brands, associations and businesses. We have blurred names, logos and faces.',
     werkstattZurueck: 'Previous work',
