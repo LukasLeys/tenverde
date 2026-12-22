@@ -117,13 +117,17 @@ export function spracheVon(frage: string, seitenSprache: Sprache): Sprache {
 }
 
 /* ---------- Modell ---------- */
+const VERSUCHE = 4;
+/** Aussetzer bei Mistral, bei denen ein zweiter Versuch hilft: überlastet, kurz nicht erreichbar oder „no Route matched“ (404). */
+const voruebergehend = (status: number, text: string) => status === 429 || status >= 500 || (status === 404 && /no Route matched/i.test(text));
+
 async function mistral(systemText: string, messages: Verlauf, maxTokens: number): Promise<string> {
-  const ctrl = new AbortController();
-  const uhr = setTimeout(() => ctrl.abort(), 25000);
-  try {
+  // Eine Uhr für alle Versuche zusammen, damit niemand länger als 25 Sekunden wartet.
+  const signal = AbortSignal.timeout(25000);
+  for (let versuch = 1; ; versuch++) {
     const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
       method: 'POST',
-      signal: ctrl.signal,
+      signal,
       headers: { Authorization: `Bearer ${process.env.MISTRAL_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: MODELL,
@@ -133,11 +137,13 @@ async function mistral(systemText: string, messages: Verlauf, maxTokens: number)
         messages: [{ role: 'system', content: systemText }, ...messages],
       }),
     });
-    if (!r.ok) throw new Error(`Mistral ${r.status} ${(await r.text()).slice(0, 200)}`);
-    const j = await r.json();
-    return String(j?.choices?.[0]?.message?.content ?? '');
-  } finally {
-    clearTimeout(uhr);
+    if (r.ok) {
+      const j = await r.json();
+      return String(j?.choices?.[0]?.message?.content ?? '');
+    }
+    const text = (await r.text()).slice(0, 200);
+    if (versuch >= VERSUCHE || !voruebergehend(r.status, text)) throw new Error(`Mistral ${r.status} nach ${versuch} Versuch(en): ${text}`);
+    await new Promise((weiter) => setTimeout(weiter, 300 * versuch));
   }
 }
 function jsonAus(text: string): Record<string, unknown> {
