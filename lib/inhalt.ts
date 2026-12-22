@@ -112,7 +112,7 @@ const de = {
 
   start: {
     // Geschütztes Leerzeichen hält „die wachsen.“ zusammen: Umbruch wie im Entwurf.
-    h1: 'Wir bauen und investieren. In Dinge, die\u00A0wachsen.',
+    h1: 'Wir bauen und investieren. Dinge, die\u00A0wachsen.',
     lead:
       'tenverde ist eine Software- und Beteiligungsgesellschaft aus Innsbruck. Wir bauen Websites, Apps und Software, für unsere eigenen Unternehmen und für Kunden. Und wir investieren in Startups und Immobilien in Innsbruck und Wien.',
     cta1: 'Projekt anfragen',
@@ -522,7 +522,7 @@ const en: Inhalt = {
   },
 
   start: {
-    h1: 'We build and we invest. In things that\u00A0grow.',
+    h1: 'We build and we invest. Things that\u00A0grow.',
     lead:
       'tenverde is a software and investment company from Innsbruck. We build websites, apps and software, for our own companies and for clients. And we invest in startups and real estate in Innsbruck and Vienna.',
     cta1: 'Start a project',
