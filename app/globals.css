@@ -372,7 +372,13 @@ p { margin: 0; }
   min-width: 0;
   position: relative;
 }
-.hero h1 { max-width: 11.5ch; }
+/* Kurzer Satz in zwei festen Zeilen, dafür größer als die übrigen Hauptüberschriften */
+.hero h1 { font-size: clamp(2.4rem, 14vw, 4rem); line-height: 1.04; }
+.zeile { display: block; white-space: nowrap; }
+@media (min-width: 861px) {
+  .hero h1 { font-size: clamp(3.8rem, 8vw, 7.8rem); }
+  .hero__text { z-index: 2; }
+}
 .hero .lead { margin-top: 2rem; }
 .hero__actions {
   display: flex;
