@@ -12,7 +12,7 @@ const zeile = (b, inhalt, oben = '') => `<div${oben}><span style="color:${GRUEN}
 const person = `<div style="font-size:15px;font-weight:bold;line-height:1.3">Mag. Lukas Leys, MSc, BSc</div><div style="color:${GRAU};line-height:1.4">Geschäftsführer, tenverde</div>`
   + zeile('T', a('tel:' + TEL[1], TEL[0]), ' style="padding-top:6px"') + zeile('E', a('mailto:' + MAIL, MAIL)) + zeile('W', a(SEITE, 'tenverde.at', GRUEN));
 const fuss = (n) => `<tr><td colspan="${n}" style="padding:12px 0 0"><div style="border-top:2px solid ${STRICH};width:48px;font-size:0;line-height:0">&nbsp;</div></td></tr>`
-  + `<tr><td colspan="${n}" style="padding:8px 0 0;font-weight:bold;color:${GRUEN}">Wir bauen, was wächst.</td></tr>`
+  + `<tr><td colspan="${n}" style="padding:8px 0 0;font-weight:bold;color:${GRUEN}">Wir bauen Dinge, die wachsen.</td></tr>`
   + `<tr><td colspan="${n}" style="padding:6px 0 0;font-size:11px;line-height:1.5;color:${GRAU}">tenverde GmbH · Kirschentalgasse 14/D21, 6020 Innsbruck<br>FN 485841 y, Landesgericht Innsbruck · UID ATU73321005</td></tr></table>`;
 
 const signaturen = {

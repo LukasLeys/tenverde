@@ -373,10 +373,12 @@ p { margin: 0; }
   position: relative;
 }
 /* Kurzer Satz in zwei festen Zeilen, dafür größer als die übrigen Hauptüberschriften */
-.hero h1 { font-size: clamp(2.4rem, 14vw, 4rem); line-height: 1.04; }
+.hero h1 { font-size: clamp(2.1rem, 11.6vw, 3.6rem); line-height: 1.06; }
+/* Kleinerer Trieb: er steht unter dem „g“ der ersten Zeile und darf es nicht berühren */
+.hero h1 .trieb { width: 0.42em; height: 0.56em; bottom: 0.26em; }
 .zeile { display: block; white-space: nowrap; }
 @media (min-width: 861px) {
-  .hero h1 { font-size: clamp(3.8rem, 8vw, 7.8rem); }
+  .hero h1 { font-size: clamp(3.5rem, 7.2vw, 7rem); }
   .hero__text { z-index: 2; }
 }
 .hero .lead { margin-top: 2rem; }
