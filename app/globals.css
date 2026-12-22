@@ -907,6 +907,15 @@ p { margin: 0; }
 .vein-list h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); color: var(--bloom); }
 .vein-list p { margin-top: 0.4rem; color: var(--text-2); max-width: 34rem; }
 .vein-list--lilac { --c: var(--lilac); }
+
+/* Aussage unter dem Hero: Satz links, drei Felder rechts */
+.ki { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
+.ki h2 { font-size: clamp(2rem, 4.5vw, 4.1rem); line-height: 1.1; }
+.ki .vein-list { margin-top: 0.75rem; }
+.ki .vein-list h3 { font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
+@media (max-width: 860px) {
+  .ki { grid-template-columns: minmax(0, 1fr); }
+}
 .vein-list--plain li { color: var(--text); }
 .vein-list--plain { gap: 0.9rem; }
 .vein-list--plain li::before { top: 0.6rem; width: 7px; height: 7px; left: calc(0.5rem - 3px); }

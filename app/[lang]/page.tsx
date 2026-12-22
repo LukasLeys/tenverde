@@ -39,6 +39,22 @@ export default async function Startseite({ params }: { params: Promise<{ lang: s
         </div>
       </section>
 
+      <section className="section section--tight wrap ki" id="ki" aria-labelledby="ki-title">
+        <div data-calm="">
+          <Leuchtwort as="h2" id="ki-title">
+            {s.kiH2}
+          </Leuchtwort>
+        </div>
+        <ul className="vein-list" data-calm="" data-anchor="">
+          {s.kiFelder.map((f) => (
+            <li key={f.titel}>
+              <h3>{f.titel}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="section wrap" id="projekte" aria-labelledby="projekte-title">
         <div className="section__head" data-calm="">
           <Leuchtwort as="h2" id="projekte-title">
