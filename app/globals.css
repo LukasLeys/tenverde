@@ -1537,7 +1537,8 @@ p { margin: 0; }
 @keyframes feldGlimmt { from, 40% { box-shadow: 0 0 0 1px var(--cyan) inset, 0 0 26px rgba(134, 232, 223, 0.22) inset; } }
 @keyframes sendenZuendet {
   from { opacity: 0; color: var(--text-2); background: var(--loam-3); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent; }
-  30% { opacity: 1; color: var(--text-2); background: var(--loam-3); }
+  34% { opacity: 1; color: var(--text-2); background: var(--loam-3); }
+  42% { color: #08110c; background: #5fb8ab; }
   60% { color: #08110c; background: #fff; box-shadow: 0 0 0 1px #fff inset, 0 8px 40px rgba(210, 255, 238, 0.85), 0 18px 90px rgba(134, 232, 223, 0.7), 0 26px 150px rgba(187, 168, 244, 0.5); }
 }
 @keyframes belegGehtAn { from { filter: brightness(0.15) saturate(0.3); } }
