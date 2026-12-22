@@ -302,17 +302,62 @@ const de = {
     h1: 'Lassen Sie uns etwas bauen.',
     lead:
       'Wir bauen Websites, Apps und Software, für unsere eigenen Unternehmen und für Sie. Schreiben Sie uns, was Sie brauchen. Und wenn Sie ein Unternehmen aufbauen, steigen wir auch als Partner oder Investor ein.',
-    womitH2: 'Was wir bauen',
     womit: [
       { titel: 'Websites', text: 'Auftritte für Kanzleien, Marken, Betriebe und Vereine. Schnell, mehrsprachig und gut zu finden.' },
       { titel: 'Apps und Software', text: 'Plattformen, Kundenportale und Werkzeuge, die Ihrem Team Arbeit abnehmen.' },
       { titel: 'KI-Anwendungen', text: 'Assistenten und Agenten, die recherchieren, prüfen und Abläufe übernehmen, wie in unseren eigenen Produkten.' },
     ],
-    wieH2: 'Wie wir anfangen',
-    wie: [
-      { titel: 'Sie schreiben uns', text: 'Ein paar Sätze reichen: was Sie bauen wollen, wo Sie stehen und was Sie suchen.' },
-      { titel: 'Wir schauen es uns an', text: 'In einem Gespräch gehen wir Ihr Projekt gemeinsam durch.' },
-      { titel: 'Sie bekommen einen Vorschlag', text: 'Passt es, machen wir Ihnen ein Angebot. Oder wir steigen als Mitgründer, Investor oder Partner ein.' },
+    /** Ausführliche Blöcke auf „Projekte bauen“. Die Beispielbilder dazu stehen in der Seite selbst. */
+    leistungen: [
+      {
+        titel: 'Websites',
+        text: 'Ein Auftritt, der zu Ihnen passt und den man findet. Von der Kanzlei bis zur Lebensmittelmarke.',
+        punkte: [
+          { k: 'Für wen', v: 'Kanzleien, Marken, Betriebe, Vereine und Unternehmensgruppen' },
+          { k: 'Dabei', v: 'Gestaltung, Programmierung, mehrere Sprachen, gute Auffindbarkeit' },
+          { k: 'Auf Wunsch', v: 'Buchung, Vormerkliste, Händlerbereich, KI‑Assistent für Fragen' },
+        ],
+      },
+      {
+        titel: 'Apps und Software',
+        text: 'Werkzeuge für Abläufe, die heute in Listen, E‑Mails und Papier stecken.',
+        punkte: [
+          { k: 'Für wen', v: 'Verwaltungen, Vereine, Teams mit wiederkehrender Arbeit' },
+          { k: 'Dabei', v: 'Kundenportale, Dashboards, Formulare, Karten, Zahlungen' },
+          { k: 'Auf Wunsch', v: 'App fürs Handy, Anbindung an bestehende Systeme' },
+        ],
+      },
+      {
+        titel: 'KI‑Anwendungen',
+        text: 'Assistenten und Agenten, die recherchieren, prüfen und vorbereiten. Entschieden wird weiter von Menschen.',
+        punkte: [
+          { k: 'Für wen', v: 'Betriebe, die Anfragen, Dokumente oder Recherche abgeben wollen' },
+          { k: 'Dabei', v: 'Suche in eigenen Worten, Entwürfe, Prüfung, Bots für Gäste und Kunden' },
+          { k: 'Woher', v: 'KI steckt auch in unseren eigenen Produkten' },
+        ],
+      },
+    ],
+    ablaufH2: 'Von der Idee bis zum Betrieb',
+    ablaufLead: 'So läuft ein Projekt mit uns ab, und das haben Sie nach jedem Schritt in der Hand.',
+    ablauf: [
+      { titel: 'Erstes Gespräch', text: 'Sie erzählen, was Sie brauchen, wo Sie stehen und was bisher im Weg war.', danach: 'Sie wissen, ob und wie wir helfen können.' },
+      { titel: 'Vorschlag', text: 'Wir beschreiben, was wir bauen würden, in welcher Reihenfolge und zu welchem Preis.', danach: 'Sie haben ein Angebot, das Sie vergleichen können.' },
+      { titel: 'Entwurf', text: 'Wir zeichnen mehrere Richtungen. Sie sagen, was passt und was nicht.', danach: 'Sie sehen Ihr Projekt, bevor es gebaut wird.' },
+      { titel: 'Bauen', text: 'Wir bauen in kleinen Schritten und zeigen jeden Stand unter einer Vorschauadresse.', danach: 'Sie klicken selbst durch und reden mit.' },
+      { titel: 'Start und Betrieb', text: 'Wir stellen online, kümmern uns um Domain und Technik und entwickeln weiter.', danach: 'Sie haben auch danach einen Ansprechpartner.' },
+    ],
+    wegeH2: 'Drei Wege, mit uns zu bauen',
+    wege: [
+      { titel: 'Als Auftrag', text: 'Sie brauchen etwas Bestimmtes und wir bauen es. Das Ergebnis gehört Ihnen.', fuer: 'Für Websites, Apps und klar umrissene Software' },
+      { titel: 'Als laufende Betreuung', text: 'Wir halten Website oder Software am Laufen und bauen weiter, wenn Neues dazukommt.', fuer: 'Für alles, was nach dem Start weiterwächst' },
+      { titel: 'Als Partner', text: 'Sie bauen ein Unternehmen auf und wir glauben daran. Dann steigen wir als Mitgründer oder Investor ein.', fuer: 'Für Startups, am liebsten ganz am Anfang' },
+    ],
+    fragenH2: 'Häufige Fragen',
+    fragen: [
+      { frage: 'Was kostet ein Projekt?', antwort: 'Das hängt vom Umfang ab. Nach dem ersten Gespräch bekommen Sie ein Angebot, in dem steht, was enthalten ist.' },
+      { frage: 'Ich habe nur eine Idee. Reicht das?', antwort: 'Ja. Ein paar Sätze reichen für den Anfang, den Rest klären wir im Gespräch.' },
+      { frage: 'Kann eine bestehende Website übernommen werden?', antwort: 'Ja. Wir schauen sie uns an und sagen, was bleiben kann und was wir neu bauen würden.' },
+      { frage: 'Bleibt mein Projekt vertraulich?', antwort: 'Ja. Unsere Referenzen zeigen wir deshalb ohne Namen, und auf Wunsch unterschreiben wir vorab eine Vertraulichkeitserklärung.' },
     ],
     cta: 'Projekt anfragen',
     mail: mailto('Projekt', 'Guten Tag,\n\nwir haben ein Projekt für Sie.\n\nWas wir brauchen (Website, App, Software):\nWo wir stehen:\nBis wann:\n\nViele Grüße'),
@@ -610,17 +655,61 @@ const en: Inhalt = {
     h1: 'Let us build something.',
     lead:
       'We build websites, apps and software, for our own companies and for you. Tell us what you need. And if you are building a company, we also come in as a partner or investor.',
-    womitH2: 'What we build',
     womit: [
       { titel: 'Websites', text: 'Sites for law firms, brands, businesses and associations. Fast, multilingual and easy to find.' },
       { titel: 'Apps and software', text: 'Platforms, customer portals and tools that take work off your team.' },
       { titel: 'AI applications', text: 'Assistants and agents that research, check and take over workflows, as in our own products.' },
     ],
-    wieH2: 'How we start',
-    wie: [
-      { titel: 'You write to us', text: 'A few sentences are enough: what you want to build, where you are and what you are looking for.' },
-      { titel: 'We take a look', text: 'We go through your project together in a conversation.' },
-      { titel: 'You get a proposal', text: 'If it fits, we send you a quote. Or we come in as co-founder, investor or partner.' },
+    leistungen: [
+      {
+        titel: 'Websites',
+        text: 'A site that suits you and that people find. From law firms to food brands.',
+        punkte: [
+          { k: 'For whom', v: 'Law firms, brands, businesses, associations and company groups' },
+          { k: 'Included', v: 'Design, development, several languages, easy to find in search' },
+          { k: 'On request', v: 'Booking, waiting list, retailer area, AI assistant for questions' },
+        ],
+      },
+      {
+        titel: 'Apps and software',
+        text: 'Tools for work that is stuck in lists, emails and paper today.',
+        punkte: [
+          { k: 'For whom', v: 'Property managers, associations, teams with recurring work' },
+          { k: 'Included', v: 'Customer portals, dashboards, forms, maps, payments' },
+          { k: 'On request', v: 'Mobile app, connection to your existing systems' },
+        ],
+      },
+      {
+        titel: 'AI applications',
+        text: 'Assistants and agents that research, check and prepare. People still make the decisions.',
+        punkte: [
+          { k: 'For whom', v: 'Businesses that want to hand over enquiries, documents or research' },
+          { k: 'Included', v: 'Search in your own words, drafts, checks, bots for guests and customers' },
+          { k: 'Background', v: 'AI is part of our own products too' },
+        ],
+      },
+    ],
+    ablaufH2: 'From idea to running product',
+    ablaufLead: 'This is how a project with us works, and what you have in hand after each step.',
+    ablauf: [
+      { titel: 'First conversation', text: 'You tell us what you need, where you are and what has been in the way so far.', danach: 'You know whether and how we can help.' },
+      { titel: 'Proposal', text: 'We describe what we would build, in which order and at what price.', danach: 'You have a quote you can compare.' },
+      { titel: 'Design', text: 'We draw several directions. You say what fits and what does not.', danach: 'You see your project before it is built.' },
+      { titel: 'Build', text: 'We build in small steps and show every stage at a preview address.', danach: 'You click through it yourself and have a say.' },
+      { titel: 'Launch and operation', text: 'We put it online, take care of domain and technology and keep developing it.', danach: 'You still have someone to talk to afterwards.' },
+    ],
+    wegeH2: 'Three ways to build with us',
+    wege: [
+      { titel: 'As a commission', text: 'You need something specific and we build it. The result belongs to you.', fuer: 'For websites, apps and clearly defined software' },
+      { titel: 'As ongoing support', text: 'We keep your website or software running and keep building when something new comes up.', fuer: 'For everything that keeps growing after launch' },
+      { titel: 'As a partner', text: 'You are building a company and we believe in it. Then we come in as co‑founder or investor.', fuer: 'For startups, ideally right at the beginning' },
+    ],
+    fragenH2: 'Common questions',
+    fragen: [
+      { frage: 'What does a project cost?', antwort: 'That depends on the scope. After the first conversation you get a quote that states what is included.' },
+      { frage: 'I only have an idea. Is that enough?', antwort: 'Yes. A few sentences are enough to start, we work out the rest together.' },
+      { frage: 'Can you take over an existing website?', antwort: 'Yes. We look at it and tell you what can stay and what we would rebuild.' },
+      { frage: 'Does my project stay confidential?', antwort: 'Yes. That is why we show our references without names, and on request we sign a confidentiality agreement beforehand.' },
     ],
     cta: 'Start a project',
     mail: mailto('Project', 'Hello,\n\nwe have a project for you.\n\nWhat we need (website, app, software):\nWhere we are:\nBy when:\n\nBest regards'),

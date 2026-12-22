@@ -15,8 +15,8 @@ const GLIEDER_UNTERSEITEN = [
   '.section .list-title',
   '.section form',
   '.section address',
-  '.fields > li',
-  '.steps > li',
+  '.beleg',
+  '.fragen details',
   '.growths > li',
   '.chips > li',
 ].join(', ');
@@ -97,7 +97,7 @@ export function Einstiege() {
           const el = glieder.get(e.target);
           if (!e.isIntersecting || !el) continue;
           gliedIo.unobserve(e.target);
-          const block = el.closest('.clearing, .split > *, .section') ?? main;
+          const block = el.closest('.clearing, .split > *, .leistung__text, .leistung__bilder, .section') ?? main;
           // Die rechte von zwei Lichtungen folgt der linken mit kleinem Abstand.
           const versatz = block.matches('.clearing') && block.getBoundingClientRect().left > innerWidth / 3 ? 180 : 0;
           const ab = Math.max(frei.get(block) ?? 0, jetzt + versatz);

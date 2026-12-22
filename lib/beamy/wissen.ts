@@ -26,7 +26,7 @@ const WEG = new Set(['mail', 'href', 'url', 'logo', 'farbe', 'id', 'key', 'seite
 
 function texte(wert: unknown, aus: string[]): void {
   if (typeof wert === 'string') {
-    const t = wert.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    const t = wert.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim();
     if (t.length > 1 && !/^(https?:|mailto:|tel:|\/|leaf-\d)/.test(t)) aus.push(t);
     return;
   }

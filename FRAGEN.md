@@ -55,3 +55,4 @@ Stand: 20.10.2026. Zu jeder Frage steht, was die Website heute zeigt, und meine 
 34. **Vorschaubild:** Passt das Bild für LinkedIn und Messenger (Rosette mit „tenverde, Innsbruck · Wien“)?
 35. **Überschriften:** Gefallen „Wir investieren in Dinge, die wachsen.“, „Früh dabei. Lange dabei.“ und „Lassen Sie uns etwas bauen.“, oder willst du andere Formulierungen?
 36. **Sie oder du:** Die Seite siezt. Soll sie für Gründer duzen?
+37. **Projekte bauen, drei Zusagen:** Stimmen sie so? „Das Ergebnis gehört Ihnen“ (Auftrag), auf Wunsch vorab eine Vertraulichkeitserklärung, laufende Betreuung nach dem Start. *Heute:* stehen so auf der Seite (`bauen` in `lib/inhalt.ts`, Deutsch und Englisch).
