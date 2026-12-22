@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
   }
 }
 
-const ANLIEGEN_TEXT: Record<string, string> = { bauen: 'Projekt bauen', startups: 'Startup', immobilien: 'Immobilie', anderes: 'Etwas anderes' };
+const ANLIEGEN_TEXT: Record<string, string> = { bauen: 'Projekt bauen', startups: 'Investment', immobilien: 'Immobilie', anderes: 'Etwas anderes' };
 
 async function sende(d: Record<string, unknown>, ip: string, sprache: Sprache) {
   const T = M[sprache];

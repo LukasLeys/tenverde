@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
 const zuViele = grenze();
-const ANLIEGEN: Record<string, string> = { bauen: 'Projekt bauen', startups: 'Startup', immobilien: 'Immobilie', anderes: 'Etwas anderes' };
+const ANLIEGEN: Record<string, string> = { bauen: 'Projekt bauen', startups: 'Investment', immobilien: 'Immobilie', anderes: 'Etwas anderes' };
 
 export async function POST(req: NextRequest) {
   if (!eigeneHerkunft(req)) return antwort(403, { ok: false });

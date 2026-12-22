@@ -437,7 +437,7 @@ const de = {
       anliegen: 'Worum geht es?',
       anliegenListe: [
         { key: 'bauen', text: 'Projekt bauen' },
-        { key: 'startups', text: 'Startup' },
+        { key: 'startups', text: 'Investment' },
         { key: 'immobilien', text: 'Immobilie' },
         { key: 'anderes', text: 'Etwas anderes' },
       ] as FormAnliegen[],
@@ -758,7 +758,7 @@ const en: Inhalt = {
       anliegen: 'What is it about?',
       anliegenListe: [
         { key: 'bauen', text: 'Build a project' },
-        { key: 'startups', text: 'Startup' },
+        { key: 'startups', text: 'Investment' },
         { key: 'immobilien', text: 'Property' },
         { key: 'anderes', text: 'Something else' },
       ],
