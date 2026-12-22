@@ -7,6 +7,7 @@ import { senden, versandBereit } from '@/lib/versand';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 
 const zuViele = grenze();
 const ANLIEGEN: Record<string, string> = { bauen: 'Projekt bauen', startups: 'Startup', immobilien: 'Immobilie', anderes: 'Etwas anderes' };

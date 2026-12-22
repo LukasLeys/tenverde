@@ -12,7 +12,7 @@ Stand: 20.10.2026. Zu jeder Frage steht, was die Website heute zeigt, und meine 
 6. **Server-Logs:** Wie lange sollen sie gespeichert werden? Vercel gibt die Dauer je nach Tarif vor. *Heute:* Platzhalter „Frist ergänzen“.
 7. **Vercel und Datenschutz:** Ist der Auftragsverarbeitungsvertrag mit Vercel für das Team NeoJuris akzeptiert? Darf der Text zur Datenübermittlung in die USA so stehen? *Heute:* Vercel als Hoster eingetragen, Serverfunktionen in Frankfurt, Absatz als „rechtlich prüfen“ markiert.
 8. **Rechtliche Prüfung:** Soll eine Kanzlei Impressum und Datenschutz vor dem Livegang lesen? *Empfehlung:* ja, kurz, da die Seite Pitch Decks und Exposés einwirbt.
-9. **E-Mail-Adresse:** Existiert office@tenverde.at, und wer liest sie? *Heute:* überall als einzige Kontaktadresse.
+9. **E-Mail-Adresse:** Erledigt am 22.12.2026: lukas.leys@tenverde.at ist überall die einzige Kontaktadresse (`lib/email.ts`). office@ gibt es nicht.
 
 ## B. Inhalte und Fakten
 
@@ -49,7 +49,7 @@ Stand: 20.10.2026. Zu jeder Frage steht, was die Website heute zeigt, und meine 
 
 ## C. Technik und Betrieb
 
-25. **Domain:** ~~Läuft tenverde.at bei dir?~~ Gekauft bei World4You/easyname. In Vercel verbunden: `tenverde.at` als Hauptadresse, `www.tenverde.at` leitet mit 308 dorthin weiter. *Offen:* beim Anbieter die DNS-Einträge setzen: `A @ 216.150.1.1` und `A @ 216.150.16.1` sowie `CNAME www bf25a217546a877c.vercel-dns-016.com.`. Die MX-Einträge für office@tenverde.at bleiben dabei unverändert.
+25. **Domain:** ~~Läuft tenverde.at bei dir?~~ Gekauft bei World4You/easyname. In Vercel verbunden: `tenverde.at` als Hauptadresse, `www.tenverde.at` leitet mit 308 dorthin weiter. *Offen:* beim Anbieter die DNS-Einträge setzen: `A @ 216.150.1.1` und `A @ 216.150.16.1` sowie `CNAME www bf25a217546a877c.vercel-dns-016.com.`. Die MX-Einträge bleiben dabei unverändert.
 26. **Suchmaschinen freischalten:** Wann? *Empfehlung:* sobald Domain und Punkte 1 bis 9 erledigt sind. *Heute:* `noindex`, robots.txt sperrt alles. Freischalten mit `TENVERDE_INDEXIEREN=1` in Vercel (Production).
 27. **Repository:** Bleibt es bei `LukasLeys/tenverde`, oder soll es später zu NeoJuris wandern? Für NeoJuris bräuchte die Claude-App dort das Recht, Repositories anzulegen.
 28. **Vorschau-Deployments:** Sollen Vorschauen geschützt sein (nur für Team NeoJuris sichtbar)? *Heute:* Standardeinstellung des Teams.

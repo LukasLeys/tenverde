@@ -11,7 +11,9 @@ export type Kontaktweg = { titel: string; text: string; cta: string; key: 'start
 // Alle sichtbaren Texte der Website. Fakten stammen aus PRODUCT.md und den Angaben von Lukas Leys.
 // Keine Gedankenstriche, keine Emojis, keine erfundenen Zahlen oder Referenzen.
 
-export const EMAIL = 'office@tenverde.at';
+import { EMAIL } from './email';
+
+export { EMAIL };
 export const TELEFON = { anzeige: '+43 676 331 4708', href: 'tel:+436763314708' };
 /** WhatsApp auf derselben Nummer. text füllt die erste Nachricht vor. */
 export const WHATSAPP = {
@@ -456,7 +458,7 @@ const de = {
       senden: 'Nachricht senden',
       sendet: 'Wird gesendet …',
       dankeH: 'Danke, Ihre Nachricht ist angekommen.',
-      danke: 'Wir melden uns so bald wie möglich. Wenn Sie etwas ergänzen möchten, schreiben Sie einfach an office@tenverde.at.',
+      danke: `Wir melden uns so bald wie möglich. Wenn Sie etwas ergänzen möchten, schreiben Sie einfach an ${EMAIL}.`,
       noch: 'Noch eine Nachricht senden',
       vorbelegt: 'Beamy hat das Formular aus Ihrem Gespräch vorausgefüllt. Bitte prüfen Sie alles, bevor Sie senden.',
       fehler: {
@@ -465,7 +467,7 @@ const de = {
         telefon: 'Bitte prüfen Sie die Telefonnummer.',
         nachricht: 'Bitte schreiben Sie ein paar Worte, worum es geht.',
         datenschutz: 'Bitte stimmen Sie zu, damit wir Ihre Anfrage bearbeiten können.',
-        allgemein: 'Das hat nicht geklappt. Bitte schreiben Sie direkt an office@tenverde.at.',
+        allgemein: `Das hat nicht geklappt. Bitte schreiben Sie direkt an ${EMAIL}.`,
       } as Record<string, string>,
     },
   },
@@ -777,7 +779,7 @@ const en: Inhalt = {
       senden: 'Send message',
       sendet: 'Sending …',
       dankeH: 'Thank you, your message has arrived.',
-      danke: 'We will get back to you as soon as possible. If you want to add something, simply write to office@tenverde.at.',
+      danke: `We will get back to you as soon as possible. If you want to add something, simply write to ${EMAIL}.`,
       noch: 'Send another message',
       vorbelegt: 'Beamy has pre-filled the form from your conversation. Please check everything before you send.',
       fehler: {
@@ -786,7 +788,7 @@ const en: Inhalt = {
         telefon: 'Please check the phone number.',
         nachricht: 'Please write a few words about what it is about.',
         datenschutz: 'Please agree so that we can handle your request.',
-        allgemein: 'That did not work. Please write directly to office@tenverde.at.',
+        allgemein: `That did not work. Please write directly to ${EMAIL}.`,
       },
     },
   },

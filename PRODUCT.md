@@ -21,7 +21,7 @@ Drei Gruppen, gleichwertig, keine hat Vorrang:
 
 ## Product Purpose
 
-Website der tenverde GmbH, der Beteiligungsgesellschaft von Lukas Leys in Innsbruck. Sie stellt Tätigkeiten und Person vor und wirbt Startup- und Immobilienangebote ein. Erfolg heißt: passende Pitch Decks und Exposés kommen per E-Mail an office@tenverde.at, und Besucher verstehen in Sekunden, wer hinter tenverde steht.
+Website der tenverde GmbH, der Beteiligungsgesellschaft von Lukas Leys in Innsbruck. Sie stellt Tätigkeiten und Person vor und wirbt Startup- und Immobilienangebote ein. Erfolg heißt: passende Pitch Decks und Exposés kommen per E-Mail an lukas.leys@tenverde.at, und Besucher verstehen in Sekunden, wer hinter tenverde steht.
 
 ## Positioning
 
