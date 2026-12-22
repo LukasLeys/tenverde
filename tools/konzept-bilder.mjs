@@ -2,7 +2,8 @@
 // Das sind Studien von tenverde, keine Kundenarbeiten. In der Galerie sind sie als Konzept gekennzeichnet.
 // Quellen: tools/konzepte/<id>.html, Texte darin als {{Deutsch|English}}.
 // Texte sind weichgezeichnet, passend zu den übrigen Bildern der Galerie. Mit KONZEPT_SCHARF=1 bleiben sie lesbar.
-// Nicht gezeigte Entwürfe liegen in tools/konzepte/reserve/.
+// Nicht gezeigte Entwürfe liegen in tools/konzepte/reserve/ und tools/konzepte/vorschlaege/.
+// Die 3D-Bilder in tools/konzepte/bild/ kommen aus Blender, siehe tools/konzepte/3d/.
 // Aufruf: node tools/konzept-bilder.mjs [id ...]   Ziel: public/werkstatt/konzept-<id>-<sprache>.jpg
 //
 // Schriften und three.js gehören nicht zur Website. Einmalig in einen beliebigen Ordner installieren
@@ -16,7 +17,7 @@ import { extname, join } from 'node:path';
 const QUELLE = 'tools/konzepte';
 const ZIEL = process.env.KONZEPT_ZIEL || 'public/werkstatt';
 const PAKETE = join(process.env.KONZEPT_PAKETE || '.', 'node_modules');
-const TYPEN = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.html': 'text/html' };
+const TYPEN = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.html': 'text/html', '.jpg': 'image/jpeg' };
 
 const alle = readdirSync(QUELLE).filter((f) => f.endsWith('.html')).map((f) => f.replace('.html', ''));
 const auswahl = process.argv.slice(2);

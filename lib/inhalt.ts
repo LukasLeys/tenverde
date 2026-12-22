@@ -224,11 +224,11 @@ const de = {
   /** Eigene Studien ohne Auftraggeber. In der Galerie immer als Konzept gekennzeichnet, nie als Referenz. */
   konzepte: [
     { id: 'konzept-tour-de', konzept: true, art: 'App', titel: 'Skitouren nach Tageszeit', text: 'Die Karte rechnet mit Sonne, Hangneigung und Uhrzeit. Wird ein Hang zu warm, dreht die Route auf die schattige Seite.' },
-    { id: 'konzept-ersatzteil-de', konzept: true, art: 'App', titel: 'Ersatzteil aus dem Foto', text: 'Kaputtes Teil fotografieren, die App erkennt Maße und Zähne und schickt die Datei an einen 3D-Drucker in der Nähe.' },
-    { id: 'konzept-sonnenstrom-de', konzept: true, art: 'Software', titel: 'Sonnenstrom für die Nachbarschaft', text: 'Zeigt einer Energiegemeinschaft live, welches Dach gerade abgibt und in welcher Küche der Strom ankommt.' },
+    { id: 'konzept-kaffeemuehle-de', konzept: true, art: 'App', titel: 'Ersatzteil aus dem Foto', text: 'Kaputtes Teil fotografieren, die App erkennt Maße und Zähne und lässt es beim nächsten 3D-Drucker nachbauen.' },
+    { id: 'konzept-handwerk-de', konzept: true, art: 'Website', titel: 'Digitales Büro für Handwerksbetriebe', text: 'Vier KI-Kollegen schreiben Angebote, planen Termine, bestellen Material und stellen Rechnungen. Freigegeben wird von Hand.' },
     { id: 'konzept-baustoffe-de', konzept: true, art: 'Web-App', titel: 'Restbörse für Baustoffe', text: 'Was auf der einen Baustelle übrig bleibt, holt die nächste ab. Sortiert nach Material, Menge und Entfernung.' },
     { id: 'konzept-weinberg-de', konzept: true, art: 'Software', titel: 'Frostwarnung für Weingärten', text: 'Sagt für jede Parzelle voraus, wann die Temperatur unter null fällt, und stellt die Beregnung rechtzeitig.' },
-    { id: 'konzept-nachtzug-de', konzept: true, art: 'Website', titel: 'Buchung für Nachtzüge', text: 'Die Strecke als eine einzige Landschaft: links Abend in den Alpen, rechts Sonnenaufgang im Süden.' },
+    { id: 'konzept-winterzug-de', konzept: true, art: 'Website', titel: 'Buchung für Nachtzüge', text: 'Ein beleuchteter Zug im verschneiten Wald, darunter die Buchung in einer Zeile: Strecke, Abfahrt, Bett.' },
   ] satisfies Arbeit[],
 
   startups: {
@@ -596,11 +596,11 @@ const en: Inhalt = {
   /** Eigene Studien ohne Auftraggeber. In der Galerie immer als Konzept gekennzeichnet, nie als Referenz. */
   konzepte: [
     { id: 'konzept-tour-en', konzept: true, art: 'App', titel: 'Ski tours by time of day', text: 'The map works with sun, slope angle and time. When a face gets too warm, the route turns to the shaded side.' },
-    { id: 'konzept-ersatzteil-en', konzept: true, art: 'App', titel: 'Spare part from a photo', text: 'Photograph the broken part. The app recognises dimensions and teeth and sends the file to a 3D printer nearby.' },
-    { id: 'konzept-sonnenstrom-en', konzept: true, art: 'Software', titel: 'Solar power for the neighbourhood', text: 'Shows an energy community live which roof is sharing and whose kitchen the power ends up in.' },
+    { id: 'konzept-kaffeemuehle-en', konzept: true, art: 'App', titel: 'Spare part from a photo', text: 'Photograph the broken part. The app recognises dimensions and teeth and has it rebuilt by a 3D printer nearby.' },
+    { id: 'konzept-handwerk-en', konzept: true, art: 'Website', titel: 'Digital office for trade businesses', text: 'Four AI colleagues write quotes, plan visits, order material and send invoices. A person approves.' },
     { id: 'konzept-baustoffe-en', konzept: true, art: 'Web app', titel: 'Exchange for leftover materials', text: 'What one site has left over, the next one collects. Sorted by material, quantity and distance.' },
     { id: 'konzept-weinberg-en', konzept: true, art: 'Software', titel: 'Frost warning for vineyards', text: 'Predicts for every plot when the temperature drops below zero and sets the sprinklers in time.' },
-    { id: 'konzept-nachtzug-en', konzept: true, art: 'Website', titel: 'Booking for night trains', text: 'The whole route as one landscape: evening in the Alps on the left, sunrise in the south on the right.' },
+    { id: 'konzept-winterzug-en', konzept: true, art: 'Website', titel: 'Booking for night trains', text: 'A lit train in a snowy forest, with the booking in a single line below: route, departure, berth.' },
   ],
 
   startups: {
