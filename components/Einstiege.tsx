@@ -4,7 +4,17 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /** Glieder: erscheinen einzeln, sobald sie ins Bild kommen. Wie sie einsteigen, steht unter „Einstiege“ in globals.css */
-const GLIEDER = '.section .clearing > :not(dl), .criteria > div';
+const GLIEDER = [
+  '.section .clearing > :not(dl)',
+  '.criteria > div',
+  // Kontakt: Feld für Feld, zum Schluss der Knopf
+  '.contact h2',
+  '.contact .lead',
+  '.contact .direkt > li',
+  '.contact address',
+  '.kf > :not(.kf-zeile, .kf-hp, .kf-fehler, .kf-beamy)',
+  '.kf-zeile > .kf-feld',
+].join(', ');
 /** Auf den Unterseiten zusätzlich. Die Startseite hat mit Rosette, Galerie und Gewächsen schon genug Bewegung. */
 const GLIEDER_UNTERSEITEN = [
   '.section h2',
@@ -13,7 +23,6 @@ const GLIEDER_UNTERSEITEN = [
   '.section .badge',
   '.section .subhero__actions',
   '.section .list-title',
-  '.section form',
   '.section address',
   '.beleg',
   '.fragen details',
@@ -97,9 +106,9 @@ export function Einstiege() {
           const el = glieder.get(e.target);
           if (!e.isIntersecting || !el) continue;
           gliedIo.unobserve(e.target);
-          const block = el.closest('.clearing, .split > *, .leistung__text, .leistung__bilder, .section') ?? main;
-          // Die rechte von zwei Lichtungen folgt der linken mit kleinem Abstand.
-          const versatz = block.matches('.clearing') && block.getBoundingClientRect().left > innerWidth / 3 ? 180 : 0;
+          const block = el.closest('.clearing, .split > *, .leistung__text, .leistung__bilder, .contact__grid > *, .section') ?? main;
+          // Die rechte von zwei Spalten folgt der linken mit kleinem Abstand.
+          const versatz = block.matches('.clearing, .contact__formular') && block.getBoundingClientRect().left > innerWidth / 3 ? 180 : 0;
           const ab = Math.max(frei.get(block) ?? 0, jetzt + versatz);
           frei.set(block, ab + TAKT);
           el.style.setProperty('--ab', `${Math.round(Math.min(ab - jetzt, WARTEN_HOECHSTENS + versatz))}ms`);
