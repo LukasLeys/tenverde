@@ -52,10 +52,14 @@ export const DOMAIN = 'https://tenverde.at';
  */
 export const INDEXIEREN = process.env.TENVERDE_INDEXIEREN === '1';
 
-/** Öffentliche Adresse → Seite und Sprache, z. B. "/en/about" → { seite: "ueber", sprache: "en" }. */
+/** Öffentliche oder interne Adresse → Seite und Sprache, z. B. "/en/about" → { seite: "ueber", sprache: "en" }. */
 export function seiteVonPfad(pfadname: string): { seite: Seite | null; sprache: Sprache } {
   const p = pfadname.replace(/\/$/, '') || '/';
   const sprache: Sprache = p === '/en' || p.startsWith('/en/') ? 'en' : 'de';
-  const eintrag = (Object.keys(SEITEN) as Seite[]).find((k) => SEITEN[k][sprache] === p);
+  // Beim Vorbauen kennt Next nur die interne Adresse (/de/strategie, /en/strategie), im Browser die öffentliche.
+  const intern = p.replace(/^\/(de|en)(?=\/|$)/, '').slice(1);
+  const eintrag = (Object.keys(SEITEN) as Seite[]).find(
+    (k) => SEITEN[k][sprache] === p || (intern !== p.slice(1) && SEITEN[k].intern === intern),
+  );
   return { seite: eintrag ?? null, sprache };
 }
