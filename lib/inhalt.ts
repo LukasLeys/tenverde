@@ -411,7 +411,7 @@ const de = {
   kontakt: {
     titel: 'Kontakt',
     h1: 'Kontaktieren Sie uns.',
-    lead: 'Schreiben Sie uns über das Formular, per E-Mail, WhatsApp oder Telegram, oder fragen Sie Beamy, unseren KI-Assistenten. Sagen Sie kurz, worum es geht.',
+    lead: 'Schreiben Sie uns über das Formular, per E-Mail, WhatsApp oder Telegram, rufen Sie an oder fragen Sie Beamy, unseren KI-Assistenten. Sagen Sie kurz, worum es geht.',
     wege: [
       { titel: 'Startup', text: 'Pitch Deck, ein paar Sätze zu Team und Produkt, Stand der Runde.', cta: 'Pitch Deck senden', key: 'startups' },
       { titel: 'Immobilie', text: 'Lage, Zimmer, Fläche, Preisvorstellung, Exposé und Fotos.', cta: 'Exposé senden', key: 'immobilien' },
@@ -425,7 +425,7 @@ const de = {
       whatsapp: 'WhatsApp',
       telegram: 'Telegram',
       anrufen: 'Anrufen',
-      lead: 'Füllen Sie das Formular aus oder schreiben Sie uns dort, wo es Ihnen am liebsten ist.',
+      lead: 'Füllen Sie das Formular aus, schreiben Sie uns oder rufen Sie an, ganz wie es Ihnen am liebsten ist.',
       whatsappText: 'Hallo tenverde, ',
       beamy: 'Beamy fragen',
       beamyHinweis: 'Unser KI-Assistent beantwortet Fragen zu tenverde sofort.',
@@ -732,7 +732,7 @@ const en: Inhalt = {
   kontakt: {
     titel: 'Contact',
     h1: 'Contact us.',
-    lead: 'Write to us using the form, by email, on WhatsApp or Telegram, or ask Beamy, our AI assistant. Tell us briefly what it is about.',
+    lead: 'Write to us using the form, by email, on WhatsApp or Telegram, give us a call or ask Beamy, our AI assistant. Tell us briefly what it is about.',
     wege: [
       { titel: 'Startup', text: 'Pitch deck, a few sentences on team and product, status of the round.', cta: 'Send pitch deck', key: 'startups' },
       { titel: 'Property', text: 'Location, rooms, floor area, asking price, exposé and photos.', cta: 'Send exposé', key: 'immobilien' },
@@ -746,7 +746,7 @@ const en: Inhalt = {
       whatsapp: 'WhatsApp',
       telegram: 'Telegram',
       anrufen: 'Call us',
-      lead: 'Fill in the form or write to us wherever suits you best.',
+      lead: 'Fill in the form, write to us or give us a call, whichever you prefer.',
       whatsappText: 'Hello tenverde, ',
       beamy: 'Ask Beamy',
       beamyHinweis: 'Our AI assistant answers questions about tenverde right away.',
