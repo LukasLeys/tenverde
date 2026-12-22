@@ -21,7 +21,6 @@ export const ARBEITEN = [
   { id: 'marke', url: 'https://gaucho-vorschau.vercel.app/', verbergen: ['GAUCHO'], weich: ['video'], logo: ['header img', 'header svg', '[class*="logo" i]', '[class*="stamp" i]', '[class*="badge" i]', '[class*="seal" i]'] },
   { id: 'makex-app', url: 'https://makex-plattform-test.vercel.app/', vorher: { klick: /Ohne Passwort testen/i }, verbergen: ['MakeX', 'Diözese', 'St\\. Pölten', 'Pfarre \\w+', 'Innsbruck'], logo: [] },
   { id: 'verein', url: 'https://mein-verein-4auv.vercel.app/', verbergen: ['Mein\\s+Verein'], logo: ['header svg', 'header img', 'nav img', 'nav svg'] },
-  { id: 'strafverteidigung', url: 'https://www.strafrecht-oesterreich.at/', verbergen: ['Theresa', 'Paulus', 'strafrecht-oesterreich', '1090', '\\.law\\b'], logo: ['.hero__wm', 'svg[aria-label*="Paulus"]', 'header svg', 'header img'], personen: ['main img'] },
   { id: 'betrieb', url: 'https://beamwerk-lingsi-vorschau.vercel.app/', verbergen: ['Lingsi', 'Beamwerk', '\\bBeam[\\p{L}-]*'], logo: ['header svg', 'aside svg:first-child'] },
   { id: 'gruppe', url: 'https://iandi-vorschau.vercel.app/', verbergen: ['Immo & Invest Group', 'iandi'], logo: ['header svg', 'header img', '.stage__title'] },
   { id: 'immobily', url: 'https://www.immobily.io/', verbergen: ['\\bimmobily\\b', '\\bMobi\\b'], logo: ['header svg', 'header img'] },
