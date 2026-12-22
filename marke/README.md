@@ -12,6 +12,7 @@ Erzeugt mit `node tools/marke.mjs` gegen die laufende Website (`npm run build &&
   - PNG transparent, 2.000 px breit (Bildmarke 1.024 px)
 - `profilbild/`: dunkel (leuchtend), Waldgrün, hell; je SVG, 1.024 px und 400 px. Das Blatt liegt im inneren Kreis.
 - `banner/`: X 1.500 × 500, LinkedIn Profil 1.584 × 396, LinkedIn Unternehmensseite 1.128 × 191, dazu das Vorschaubild der Website 1.200 × 630.
+- `signatur/`: E-Mail-Signaturen zum Kopieren (`signatur.html`), erzeugt mit `node tools/signatur.mjs`. Aufbau wie bei NeoJuris und Beamwerk. Das Zeichen lädt von tenverde.at/apple-icon.png, der Schriftzug von tenverde.at/mail/signatur-logo.png.
 
 ## Einsatz
 
