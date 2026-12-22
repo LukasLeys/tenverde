@@ -12,9 +12,13 @@
 import { ImapFlow } from 'imapflow';
 import { after } from 'next/server';
 import nodemailer, { type Transporter } from 'nodemailer';
+import { grenze } from './anfrage';
+import { bestaetigung } from './bestaetigung';
 import { EMAIL } from './inhalt';
+import type { Sprache } from './routen';
 
-export type Nachricht = { betreff: string; text: string; antwortAn?: string };
+/** Ohne an und absender geht die Nachricht an tenverde selbst. */
+export type Nachricht = { betreff: string; text: string; html?: string; antwortAn?: string; an?: string; absender?: string; kopfzeilen?: Record<string, string> };
 
 let transport: Transporter | undefined;
 
@@ -27,7 +31,7 @@ export function versandBereit(): boolean {
   return ueberSmtp() || ueberResend();
 }
 
-async function sendeResend({ betreff, text, antwortAn }: Nachricht) {
+async function sendeResend(n: Nachricht) {
   const ctrl = new AbortController();
   const uhr = setTimeout(() => ctrl.abort(), 15000);
   try {
@@ -35,7 +39,7 @@ async function sendeResend({ betreff, text, antwortAn }: Nachricht) {
       method: 'POST',
       signal: ctrl.signal,
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: absender(), to: empfaenger(), reply_to: antwortAn || undefined, subject: betreff, text }),
+      body: JSON.stringify({ from: n.absender || absender(), to: n.an ? [n.an] : empfaenger(), reply_to: n.antwortAn || undefined, subject: n.betreff, text: n.text, html: n.html, headers: n.kopfzeilen }),
     });
     if (!r.ok) throw new Error(`Resend ${r.status} ${(await r.text()).slice(0, 200)}`);
   } finally {
@@ -85,6 +89,8 @@ async function inDenPosteingang(messageId: string) {
   }
 }
 
+const eigene = (adresse: string) => [...empfaenger(), process.env.SMTP_BENUTZER || ''].some((a) => a.toLowerCase() === adresse.toLowerCase());
+
 export async function senden(n: Nachricht): Promise<void> {
   if (!versandBereit()) throw new Error('Versand nicht eingerichtet');
   if (ueberResend()) return sendeResend(n);
@@ -98,7 +104,37 @@ export async function senden(n: Nachricht): Promise<void> {
     greetingTimeout: 10000,
     socketTimeout: 15000,
   });
-  const { messageId } = await transport.sendMail({ from: absender(), to: empfaenger(), replyTo: n.antwortAn, subject: n.betreff, text: n.text });
+  const { messageId } = await transport.sendMail({
+    from: n.absender || absender(),
+    to: n.an ? { name: '', address: n.an } : empfaenger(),
+    replyTo: n.antwortAn,
+    subject: n.betreff,
+    text: n.text,
+    html: n.html,
+    headers: n.kopfzeilen,
+  });
+  if (n.an && !eigene(n.an)) return;
   // Erst nach der Antwort an den Besucher. Geht das schief, ist die Nachricht trotzdem gesendet.
   if (imapHost()) after(() => inDenPosteingang(messageId).catch((e) => console.error('Versand: Ablegen im Posteingang fehlgeschlagen', (e as Error).message)));
+}
+
+const schonBestaetigt = grenze();
+
+/**
+ * Schickt der Person eine gestaltete Bestätigung, erst nach der Antwort an den Browser. Höchstens eine je Adresse und Stunde.
+ * Die Anfrage selbst ist da schon bei tenverde: Geht die Bestätigung schief, steht das nur im Protokoll.
+ */
+export function bestaetige({ name, email, anliegen, sprache }: { name: string; email: string; anliegen: string; sprache: Sprache }) {
+  if (schonBestaetigt(email.toLowerCase(), [[3600e3, 1]])) return;
+  const b = bestaetigung({ name, anliegen, sprache });
+  after(() =>
+    senden({
+      ...b,
+      an: email,
+      absender: `tenverde <${EMAIL}>`,
+      antwortAn: EMAIL,
+      // Damit Abwesenheitsnotizen und andere Automaten nicht zurückantworten.
+      kopfzeilen: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
+    }).catch((e) => console.error('Versand: Bestätigung fehlgeschlagen', (e as Error).message)),
+  );
 }

@@ -40,6 +40,7 @@ Stationen mit `pruefen: true` in `lib/inhalt.ts` stammen aus öffentlichen Profi
 - Kontaktwege: Formular am Ende jeder Inhaltsseite und auf der Kontaktseite (`app/api/kontakt`), WhatsApp, Telegram, Telefon und Beamy, der KI-Assistent (`components/Beamy.tsx`, `app/api/beamy`, `lib/beamy/`). Beamy antwortet über Mistral (Paris) nur aus den Texten in `lib/inhalt.ts` und speichert keine Gespräche. Umgebungsvariablen in Vercel:
   - `MISTRAL_API_KEY`: für Beamy. Ohne ihn zeigt Beamy E-Mail, WhatsApp und Telefon statt einer Antwort.
   - Mailversand für Formular und „Gespräch an tenverde senden“ (`lib/versand.ts`): `SMTP_BENUTZER` und `SMTP_PASSWORT` (bei Google Workspace ein App-Passwort), optional `SMTP_HOST` (Standard smtp.gmail.com), `SMTP_PORT` (465), `KONTAKT_AN` (lukas.leys@tenverde.at), `KONTAKT_ABSENDER`. Ohne Postfach geht auch `RESEND_API_KEY`. Ohne Versand bittet das Formular, direkt an lukas.leys@tenverde.at zu schreiben.
+  - Bestätigung an die anfragende Person (`lib/bestaetigung.ts`): gestaltete E-Mail in Deutsch oder Englisch, höchstens eine je Adresse und Stunde. Kopfbild `public/mail/kopf.jpg` aus `node tools/mail-bild.mjs`. Damit Gmail als Absender lukas.leys@tenverde.at zeigt, muss die Adresse im Google-Konto unter „Senden als“ stehen.
 - CI (`.github/workflows/ci.yml`): Typprüfung, Lint, Build und das Prüfskript über alle Seiten.
 - Die Szene schaltet auf langsamen Geräten in eine Sparstufe (nur jedes zweite Bild) und steht bei „Bewegung reduzieren“ still.
 

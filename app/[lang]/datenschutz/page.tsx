@@ -69,8 +69,8 @@ export default async function Datenschutz({ params }: { params: Promise<{ lang: 
         <h3 id="ds-formular">{de ? 'Kontaktformular' : 'Contact form'}</h3>
         <p>
           {de
-            ? 'Wenn Sie das Kontaktformular senden, schicken wir Ihre Angaben (Anliegen, Name, E-Mail-Adresse, auf Wunsch Telefonnummer und Firma, Ihre Nachricht) als E-Mail an unser Postfach. Wir verwenden sie nur, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Auf der Website selbst wird nichts gespeichert. Die E-Mail geht über '
-            : 'When you send the contact form, we send your details (topic, name, email address, optionally phone number and company, your message) as an email to our mailbox. We use them only to handle your enquiry (Art. 6(1)(b) GDPR). Nothing is stored on the website itself. The email is sent and stored via '}
+            ? 'Wenn Sie das Kontaktformular senden, schicken wir Ihre Angaben (Anliegen, Name, E-Mail-Adresse, auf Wunsch Telefonnummer und Firma, Ihre Nachricht) als E-Mail an unser Postfach. Wir verwenden sie nur, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Danach bekommen Sie automatisch eine Bestätigung an Ihre E-Mail-Adresse. Auf der Website selbst wird nichts gespeichert. Die E-Mails gehen über '
+            : 'When you send the contact form, we send your details (topic, name, email address, optionally phone number and company, your message) as an email to our mailbox. We use them only to handle your enquiry (Art. 6(1)(b) GDPR). You then automatically receive a confirmation at your email address. Nothing is stored on the website itself. The emails are sent and stored via '}
           Google Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, {de ? 'Irland' : 'Ireland'})
           {de
             ? ', auf Grundlage eines Auftragsverarbeitungsvertrags. Eine Übermittlung in die USA ist dabei nicht ausgeschlossen; sie erfolgt auf Grundlage der Standardvertragsklauseln der Europäischen Kommission.'

@@ -9,7 +9,7 @@ import { MAIL_MUSTER, TEL_MUSTER, antwort, eigeneHerkunft, grenze, ipVon, kurz, 
 import { ANLIEGEN, beantworte, zusammenfassen, type Verlauf } from '@/lib/beamy/agent';
 import { EMAIL, TELEFON } from '@/lib/inhalt';
 import type { Sprache } from '@/lib/routen';
-import { senden, versandBereit } from '@/lib/versand';
+import { bestaetige, senden, versandBereit } from '@/lib/versand';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -127,5 +127,6 @@ async function sende(d: Record<string, unknown>, ip: string, sprache: Sprache) {
     console.error('Beamy: Senden fehlgeschlagen', (e as Error).message);
     return antwort(502, { ok: false, fehler: T.sendenFehler + T.kontakt });
   }
+  if (mailOk) bestaetige({ name: f.name, email: f.email, anliegen: f.anliegen, sprache });
   return antwort(200, { ok: true, meldung: T.gesendet });
 }

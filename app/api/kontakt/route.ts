@@ -3,7 +3,7 @@
 import type { NextRequest } from 'next/server';
 import { MAIL_MUSTER, TEL_MUSTER, antwort, eigeneHerkunft, grenze, ipVon, kurz, liesJson, schwaerze } from '@/lib/anfrage';
 import { EMAIL } from '@/lib/inhalt';
-import { senden, versandBereit } from '@/lib/versand';
+import { bestaetige, senden, versandBereit } from '@/lib/versand';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -60,5 +60,6 @@ export async function POST(req: NextRequest) {
     console.error('Kontakt: Versand fehlgeschlagen', (e as Error).message);
     return antwort(502, { ok: false, fehler: nichtErreichbar });
   }
+  bestaetige({ name: f.name, email: f.email, anliegen: f.anliegen, sprache: en ? 'en' : 'de' });
   return antwort(200, { ok: true });
 }
