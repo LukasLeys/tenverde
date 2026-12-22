@@ -107,7 +107,7 @@ const de = {
       'tenverde ist eine Software- und Beteiligungsgesellschaft aus Innsbruck. Wir bauen Websites, Apps und Software, für unsere eigenen Unternehmen und für Kunden. Und wir investieren in Startups und Immobilien in Innsbruck und Wien.',
     cta1: 'Projekt anfragen',
     cta2: 'Was wir suchen',
-    kiH2: 'An der KI‑Revolution\nbauen wir mit.',
+    kiH2: 'Die KI‑Revolution\ngestalten wir mit.',
     kiFelder: [
       { titel: 'Eigene Produkte', text: 'Wir entwickeln KI‑Software für Recht, Immobilien und Unternehmen und führen die Firmen dahinter selbst.' },
       { titel: 'Projekte für Kunden', text: 'Wir bringen KI dorthin, wo sie Arbeit abnimmt: in Kanzleien, Vereine, Marken und Betriebe.' },
@@ -504,7 +504,7 @@ const en: Inhalt = {
       'tenverde is a software and investment company from Innsbruck. We build websites, apps and software, for our own companies and for clients. And we invest in startups and real estate in Innsbruck and Vienna.',
     cta1: 'Start a project',
     cta2: 'What we look for',
-    kiH2: 'We are helping build\nthe AI revolution.',
+    kiH2: 'We are helping shape\nthe AI revolution.',
     kiFelder: [
       { titel: 'Our own products', text: 'We develop AI software for law, real estate and businesses, and we run the companies behind it ourselves.' },
       { titel: 'Client projects', text: 'We bring AI to where it takes work off people: law firms, associations, brands and businesses.' },

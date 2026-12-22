@@ -237,9 +237,9 @@ Leuchtpillen: weich, hell, leise aufsteigend.
 Es gibt keine Formulare. Kontakt läuft ausschließlich per E-Mail. Der einzige Bedienknopf außerhalb der Links ist **Adresse kopieren** (dunkle Pille mit Innenrand, Hover in Cyan).
 
 ### Navigation
-- Fester Kopf mit Verlauf von Loam nach transparent; Marke links mit glühendem Blatt.
-- Links als Pillen in Geist 500 mit Textlicht; aktive Seite in Weißblüte auf zartem Cyan.
-- Sprachumschalter als Pillenpaar, gewählte Sprache gefüllt in Weißblüte.
+- Der Kopf tritt zurück: fester Verlauf von Loam nach transparent, keine Pillen, kein Schein. Marke links in Weißblüte.
+- Links in Text 2, 0.9375rem, normale Stärke; Hover und aktive Seite nur durch Weißblüte.
+- Sprachumschalter als „DE EN“ ohne Rahmen, gewählte Sprache in Text, die andere in Text 3.
 - Unter 1024px ein Menüknopf; das Menü öffnet sich als Liste mit großen Zeilen.
 
 ### Gewächs (Signatur)

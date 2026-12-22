@@ -57,13 +57,11 @@ export function Kopf({ sprache, nav, ui }: Props) {
           </ul>
         </nav>
         <div className="lang" role="group" aria-label={ui.sprache}>
-          <Link href={pfad(seite ?? 'start', 'de')} hrefLang="de" lang="de" aria-current={sprache === 'de' ? 'true' : undefined}>
-            <span className="lang__kurz">DE</span>
-            <span className="lang__voll">Deutsch</span>
+          <Link href={pfad(seite ?? 'start', 'de')} hrefLang="de" lang="de" aria-label="Deutsch" aria-current={sprache === 'de' ? 'true' : undefined}>
+            DE
           </Link>
-          <Link href={pfad(seite ?? 'start', 'en')} hrefLang="en" lang="en" aria-current={sprache === 'en' ? 'true' : undefined}>
-            <span className="lang__kurz">EN</span>
-            <span className="lang__voll">English</span>
+          <Link href={pfad(seite ?? 'start', 'en')} hrefLang="en" lang="en" aria-label="English" aria-current={sprache === 'en' ? 'true' : undefined}>
+            EN
           </Link>
         </div>
         <button
