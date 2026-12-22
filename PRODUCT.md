@@ -40,8 +40,8 @@ Ein Gründer, der selbst Software baut (Recht, Immobilien, KI) und mit eigenem K
 - Strategie Immobilien (bestätigt 2026-10-20, ersetzt „Tirol und Westösterreich“): sucht Immobilien im Raum Innsbruck und Wien. Eigenes Ankaufsprofil (aktualisiert 2026-10-21): primär Wohnungen mit 1 bis 5 Zimmern, bevorzugt Neubau, Immobilien für Airbnb-Vermietung immer gern. Direkt von Eigentümern oder über Makler, auch off-market.
 - Lukas Leys ist Airbnb Superhost (vom Nutzer genannt).
 - Projekte bauen: Lukas baut auch selbst gern Projekte. Wer etwas mit ihm bauen oder umsetzen möchte, meldet sich; Projekte werden gemeinsam angeschaut.
-- Seiten: Startseite, Strategie, Ankaufsprofil, Projekte bauen, Über uns mit Lebenslauf, Kontakt, Impressum, Datenschutz; DE und EN.
-- Lebenslauf: nur bestätigte Stationen live zeigen. Stationen aus öffentlichen Profilen (LinkedIn, TheOrg) sind unbestätigt und werden bis zur Freigabe nur in der Vorschau angezeigt.
+- Seiten: Startseite, Strategie, Ankaufsprofil, Projekte bauen, Über uns mit aktuellen Projekten, Kontakt, Impressum, Datenschutz; DE und EN.
+- Kein Lebenslauf (entschieden 2026-12-22): „Über uns“ zeigt die aktuellen Projekte.
 - Adresse: tenverde GmbH, Kirschentalgasse 14/D21, 6020 Innsbruck, Österreich.
 - Schriften selbst hosten (DSGVO), keine Einbindung von Google Fonts im Livebetrieb.
 - Offen: E-Mail-Adresse bestätigen; Firmenbuchnummer, UID, Kammer, Aufsichtsbehörde; Hosting-Anbieter; Beschreibungen von immobily.io und beamwerk.ai vom Kunden bestätigen.

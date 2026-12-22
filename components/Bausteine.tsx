@@ -110,8 +110,12 @@ export function Kriterien({ liste }: { liste: Kriterium[] }) {
     <dl className="criteria">
       {liste.map((k) => (
         <div key={k.k} style={{ display: 'contents' }}>
-          <dt>{k.k}</dt>
-          <dd>{k.v}</dd>
+          <dt>
+            <span>{k.k}</span>
+          </dt>
+          <dd>
+            <span>{k.v}</span>
+          </dd>
         </div>
       ))}
     </dl>

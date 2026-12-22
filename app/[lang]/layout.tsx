@@ -7,6 +7,7 @@ import { Beamy } from '@/components/Beamy';
 import { Sprite } from '@/components/Blatt';
 import { Fuss } from '@/components/Fuss';
 import { Kopf } from '@/components/Kopf';
+import { Einstiege } from '@/components/Einstiege';
 import { Unterholz } from '@/components/Unterholz';
 import { ADRESSE, EMAIL, LINKEDIN, TELEFON, inhalt } from '@/lib/inhalt';
 import { DOMAIN, INDEXIEREN, SPRACHEN, istSprache } from '@/lib/routen';
@@ -95,6 +96,7 @@ export default async function Layout({ children, params }: { children: ReactNode
           <Fuss sprache={lang} />
         </div>
         <Beamy sprache={lang} />
+        <Einstiege />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

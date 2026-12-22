@@ -562,9 +562,24 @@ p { margin: 0; }
 }
 .criteria dt,
 .criteria dd {
+  position: relative;
   padding: 0.95rem 0;
-  border-top: 1px solid color-mix(in oklab, var(--c) 22%, transparent);
+  border-top: 1px solid transparent;
 }
+/* Trennlinie als eigenes Element, damit sie sich beim Einstieg aufziehen kann */
+.criteria dt::before,
+.criteria dd::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: color-mix(in oklab, var(--c) 22%, transparent);
+  transform-origin: left;
+}
+.criteria dt > span,
+.criteria dd > span { display: block; }
 .criteria dt {
   color: color-mix(in oklab, var(--c) 70%, var(--text));
   font-weight: 500;
@@ -793,6 +808,7 @@ p { margin: 0; }
   .criteria { grid-template-columns: minmax(0, 1fr); }
   .criteria dt { padding-bottom: 0.15rem; }
   .criteria dd { border-top: 0; padding-top: 0; }
+  .criteria dd::before { display: none; }
   .clearing { padding-inline: 1.25rem; }
   .hero__actions .btn { width: 100%; }
   .brand span { font-size: 1.25rem; }
@@ -987,60 +1003,6 @@ p { margin: 0; }
 .about__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
 .about__links .textlink { margin-top: 0; }
 
-/* Lebenslauf als Wurzel */
-.timeline {
-  list-style: none;
-  margin: clamp(3rem, 6vw, 5rem) 0 0;
-  padding: 0;
-  position: relative;
-  max-width: 52rem;
-}
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 7.5rem;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 1px;
-  background: linear-gradient(to bottom, rgba(243, 255, 247, 0.7), rgba(134, 232, 223, 0.45) 40%, rgba(187, 168, 244, 0.25) 80%, transparent);
-}
-.timeline li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0 2.5rem;
-  padding: 0 0 2.5rem;
-}
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: calc(7.5rem - 5px);
-  top: 0.55rem;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--bloom);
-  box-shadow: 0 0 0 4px rgba(134, 232, 223, 0.16), 0 0 18px rgba(134, 232, 223, 0.8);
-}
-.timeline__zeit { color: var(--text-2); font-size: 0.9375rem; font-weight: 500; padding-top: 0.25rem; padding-right: 1.5rem; text-align: right; }
-.timeline__body { padding-left: 0.5rem; }
-.timeline h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); color: var(--bloom); }
-.timeline__ort { color: var(--text-3); font-weight: 400; }
-.timeline p { margin-top: 0.4rem; color: var(--text-2); max-width: 36rem; }
-.timeline a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--cyan); font-weight: 500; text-decoration: none; }
-.timeline a span { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: rgba(134, 232, 223, 0.5); }
-.timeline a:hover { color: var(--bloom); }
-.timeline li.is-pruefen::before { background: transparent; box-shadow: 0 0 0 1px var(--lilac) inset, 0 0 12px rgba(187, 168, 244, 0.5); }
-.pruefen {
-  display: inline-block;
-  margin-top: 0.6rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  color: var(--lilac);
-  box-shadow: 0 0 0 1px rgba(187, 168, 244, 0.5) inset;
-}
-
 /* Themen */
 .chips { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .chips li {
@@ -1144,11 +1106,6 @@ p { margin: 0; }
 }
 
 @media (max-width: 600px) {
-  .timeline::before { left: 0.45rem; }
-  .timeline li { grid-template-columns: minmax(0, 1fr); padding-left: 2rem; }
-  .timeline li::before { left: calc(0.45rem - 5px); }
-  .timeline__zeit { text-align: left; padding: 0; }
-  .timeline__body { padding-left: 0; }
   .foot__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1436,3 +1393,88 @@ p { margin: 0; }
   .bauen-band { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; }
   .arbeit__leiste { height: 1.75rem; }
 }
+
+/* ===================== Einstiege =====================
+   Gesteuert von components/Einstiege.tsx: data-glied und data-ader stehen auf „wartet“, bis das Element ins Bild kommt.
+   Im Wartezustand nur Deckkraft und Beschnitt, keine Verschiebung: Das Unterholz misst dort die Ankerpunkte der Wurzeln.
+   Füllmodus „backwards“, damit danach wieder die normalen Stile samt Hover gelten. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Ader: Linie wächst, Punkte leuchten auf, an der Spitze wandert ein Licht mit */
+  :is(.vein-list, .principles) { --ader-kurve: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  [data-ader="wartet"]::before,
+  [data-ader="wartet"] > li::before { opacity: 0; }
+  [data-ader="waechst"]::before { animation: aderLinie var(--ader-dauer) var(--ader-kurve) backwards; }
+  [data-ader="waechst"][data-richtung="quer"]::before { animation-name: aderLinieQuer; }
+  [data-ader="waechst"] > li::before { animation: aderPunkt 0.7s var(--ease) var(--ader-ab, 0s) backwards; }
+  [data-ader="waechst"]::after {
+    content: "";
+    position: absolute;
+    left: calc(0.5rem - 2px);
+    top: calc(0.6rem - 2px);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bloom);
+    box-shadow: 0 0 10px 2px color-mix(in oklab, var(--c, var(--cyan)) 80%, transparent), 0 0 26px 6px color-mix(in oklab, var(--c, var(--cyan)) 45%, transparent);
+    animation: aderSpitze var(--ader-dauer) var(--ader-kurve) both, aderVerglimmen 0.6s ease-out calc(var(--ader-dauer) - 0.25s) both;
+    pointer-events: none;
+  }
+  .principles[data-ader="waechst"]::after { left: 0; top: calc(0.45rem - 2px); }
+  .principles[data-richtung="abwaerts"]::after { display: none; }
+
+  /* Glieder: Grundform steigt leicht auf */
+  [data-glied="wartet"]:not(.criteria > *) { opacity: 0; }
+  [data-glied="da"]:not(.criteria > *, h2, .fields > *, .steps > *, .growths > *) { animation: gliedAuf 0.8s var(--ease) var(--ab, 0s) backwards; }
+
+  /* Überschriften: Wörter tauchen nacheinander aus dem Dunkel auf, wie auf der Startseite */
+  h2[data-glied="da"] { animation: gliedAn 0.6s linear var(--ab, 0s) backwards; }
+  h2[data-glied="da"] .w { animation: emerge 1.1s var(--ease) calc(var(--ab, 0s) + var(--i, 0) * 70ms) backwards; }
+
+  /* Kriterien: Trennlinien ziehen sich auf, der Begriff leuchtet kurz nach */
+  [data-glied="wartet"] > :is(dt, dd) > span { opacity: 0; }
+  [data-glied="wartet"] > :is(dt, dd)::before { transform: scaleX(0); }
+  .criteria > [data-glied="da"] > :is(dt, dd)::before,
+  .subhero .criteria > :not([data-glied]) > :is(dt, dd)::before { animation: gliedLinie 1.1s var(--ease) var(--ab, 0s) backwards; }
+  .criteria > [data-glied="da"] > dd::before,
+  .subhero .criteria > :not([data-glied]) > dd::before { animation-delay: calc(var(--ab, 0s) + 0.14s); }
+  .criteria > [data-glied="da"] > dt > span,
+  .subhero .criteria > :not([data-glied]) > dt > span {
+    animation: gliedAuf 0.8s var(--ease) calc(var(--ab, 0s) + 0.12s) backwards, gliedLeuchten 1.4s ease-out calc(var(--ab, 0s) + 0.12s) backwards;
+  }
+  .criteria > [data-glied="da"] > dd > span,
+  .subhero .criteria > :not([data-glied]) > dd > span { animation: gliedAuf 0.8s var(--ease) calc(var(--ab, 0s) + 0.24s) backwards; }
+
+  /* Gewächse sprießen aus dem Boden, dann folgt der Text */
+  [data-glied="da"] > .species { animation: spriessen 1.2s var(--ease) var(--ab, 0s) backwards; }
+  .fields > [data-glied="da"] > :not(.species),
+  .growths > [data-glied="da"] > :not(.species) { animation: gliedAuf 0.8s var(--ease) calc(var(--ab, 0s) + 0.25s) backwards; }
+
+  /* Schritte: Die Ringe zünden der Reihe nach */
+  .steps > [data-glied="da"]::before { animation: ringZuendet 1s var(--ease) calc(var(--ab, 0s) * 2.4) backwards; }
+  .steps > [data-glied="da"] > * { animation: gliedAuf 0.8s var(--ease) calc(var(--ab, 0s) * 2.4 + 0.2s) backwards; }
+
+  /* Seitenkopf der Unterseiten: läuft beim Laden, ohne JavaScript */
+  .subhero h1 .w { animation: emerge 1.4s var(--ease) calc(var(--i, 0) * 80ms + 80ms) backwards; }
+  .subhero:not(.legal) :is(.lead, .role) { animation: gliedAuf 0.9s var(--ease) 0.3s backwards; }
+  .subhero:not(.legal) :is(.subhero__actions, .prose, .kontakt-mail) { animation: gliedAuf 0.9s var(--ease) 0.42s backwards; }
+  .subhero:not(.legal) :is(.about__links, .kontakt-schnell) { animation: gliedAuf 0.9s var(--ease) 0.54s backwards; }
+  .subhero .clearing > :is(h2, h3) { animation: gliedAuf 0.9s var(--ease) 0.3s backwards; }
+  .subhero .criteria > :not([data-glied]) { --ab: 0.4s; }
+  .subhero .criteria > :not([data-glied]):nth-child(2) { --ab: 0.5s; }
+  .subhero .criteria > :not([data-glied]):nth-child(3) { --ab: 0.6s; }
+  .subhero .criteria > :not([data-glied]):nth-child(4) { --ab: 0.7s; }
+  .subhero .criteria > :not([data-glied]):nth-child(n + 5) { --ab: 0.8s; }
+  .subhero .portrait { animation: portraetErwacht 1.6s var(--ease) backwards; }
+}
+@keyframes aderLinie { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes aderLinieQuer { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes aderPunkt { from { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; transform: scale(1.5); } }
+@keyframes aderSpitze { to { transform: translate(var(--ader-weg)); } }
+@keyframes aderVerglimmen { from { opacity: 1; } to { opacity: 0; } }
+@keyframes gliedAn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gliedAuf { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes gliedLinie { from { transform: scaleX(0); } }
+@keyframes gliedLeuchten { from, 35% { color: var(--bloom); text-shadow: 0 0 18px color-mix(in oklab, var(--c) 90%, transparent); } }
+@keyframes spriessen { from { opacity: 0; transform: translateY(35%) scale(0.35) rotate(-14deg); filter: brightness(2) drop-shadow(0 0 24px var(--c)); } }
+@keyframes ringZuendet { from { opacity: 0; transform: scale(0.6); } 40% { opacity: 1; box-shadow: 0 0 0 1px var(--bloom) inset, 0 0 48px rgba(187, 168, 244, 0.95); } }
+@keyframes portraetErwacht { from { opacity: 0.2; filter: brightness(0.35) blur(6px); } }

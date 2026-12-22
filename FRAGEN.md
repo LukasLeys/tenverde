@@ -20,16 +20,7 @@ Stand: 20.10.2026. Zu jeder Frage steht, was die Website heute zeigt, und meine 
 11. **immobily.io:** Passt der Text, den ich von der Website übernommen habe? „KI-Agent für Immobilien in Österreich. Behält Immobilie, Markt und Recht im Blick, erkennt Chancen und erinnert rechtzeitig. Für Eigentümer, Vermieter, Makler und Investoren.“
 12. **neojuris.ai:** Passt „KI-Software für juristische Arbeit. Recherche, Entwürfe und Prüfung von Dokumenten für Kanzleien und Rechtsabteilungen.“?
 13. **Die Kryptologen:** Welche Rolle hast du dort (Gründer, Host, Mitherausgeber)? Stimmt „Der Krypto-Podcast aus Wien“?
-14. **Lebenslauf aus öffentlichen Profilen:** Was davon stimmt, mit welchen Jahreszahlen, und was soll auf die Seite? *Heute:* nicht sichtbar, nur in der Vorschau mit `TENVERDE_VORSCHAU=1`.
-    - kontractory, Wien, Gründer und CEO, seit 2020. Laut Firmenbuch gegründet 2018, und es ist dieselbe GmbH, die zur tenverde GmbH wird. Soll die Station dann wegfallen oder als Vorgeschichte von tenverde stehen?
-    - Rechtsfux, Gründer, 2018
-    - Podcast Krypto.Logisch, 2021 bis 2023
-    - Validvent, Mitgründer, Krypto-Beratung und Staking
-    - Chainlink Community Advocate Österreich
-    - NEOS, Co-Leitung einer Arbeitsgruppe zur Kryptoökonomie
-    - Insticore, frühere Station
-15. **Ausbildung:** Studium, Abschlüsse, Jahre? Soll der juristische Hintergrund sichtbar werden? *Heute:* fehlt ganz.
-16. **Jahreszahlen der aktuellen Stationen:** Seit wann gibt es tenverde, neojuris.ai, immobily.io, beamwerk.ai und Die Kryptologen? *Heute:* „heute“.
+14. **Lebenslauf, Ausbildung, Jahreszahlen (14 bis 16):** Erledigt am 22.12.2026. Kein Lebenslauf auf der Website, „Über uns“ zeigt die aktuellen Projekte.
 17. **Porträt:** Erledigt am 21.10.2026, Foto auf Start und Über uns (Ausschnitt 1080 × 1024 px). Ein Original in höherer Auflösung würde auf großen Bildschirmen noch schärfer wirken.
 18. **Airbnb Superhost:** Soll dein Airbnb-Profil verlinkt werden? Darf die Seite sagen, wie viele Wohnungen du vermietest? *Heute:* nur „Airbnb Superhost“ ohne Zahlen und ohne Link.
 19. **Ticketgröße:** Soll eine Spanne für Startup-Beteiligungen stehen, z. B. „ab € 25.000“? *Heute:* „nach Absprache“.

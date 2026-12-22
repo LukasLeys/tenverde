@@ -27,9 +27,9 @@ Bilder der Galerie: `tools/werkstatt-bilder.mjs` nimmt die echten Arbeiten auf u
 - Schrift Geist wird selbst gehostet (`lib/schriften.ts`, Datei aus `@fontsource-variable/geist`).
 - `vorschlaege/` und `design_handoff_tenverde_website/`: Entwurfsrunden und ursprüngliche Bauanleitung, nicht Teil des Builds.
 
-## Lebenslauf
+## Einstiegsanimationen
 
-Stationen mit `pruefen: true` in `lib/inhalt.ts` stammen aus öffentlichen Profilen und sind noch nicht bestätigt. Live werden sie nicht gezeigt. Mit `TENVERDE_VORSCHAU=1` erscheinen sie markiert, zum Durchsehen. Nach Bestätigung `pruefen` entfernen.
+`components/Einstiege.tsx` steuert auf allen Seiten, was beim Hinscrollen einsteigt (Listen der Selektoren oben in der Datei), die Bewegungen stehen in `app/globals.css` unter „Einstiege“. Jede läuft einmal. Ohne JavaScript und bei reduzierter Bewegung ist alles sofort sichtbar.
 
 ## Betrieb
 

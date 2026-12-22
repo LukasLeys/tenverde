@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { ExternerLink, KontaktBereich, Portraet, spracheAus } from '@/components/Bausteine';
+import { ExternerLink, KontaktBereich, Portraet, Projekte, spracheAus } from '@/components/Bausteine';
 import { Leuchtwort } from '@/components/Leuchtwort';
-import { inhalt, LINKEDIN, ZEIGE_UNBESTAETIGT } from '@/lib/inhalt';
+import { inhalt, LINKEDIN } from '@/lib/inhalt';
 import { seitenMeta } from '@/lib/meta';
 import { SPRACHEN } from '@/lib/routen';
 
@@ -19,7 +19,6 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
   const sprache = await spracheAus(params);
   const t = inhalt(sprache);
   const u = t.ueber;
-  const stationen = u.stationen.filter((s) => !s.pruefen || ZEIGE_UNBESTAETIGT);
 
   return (
     <>
@@ -45,32 +44,14 @@ export default async function UeberMich({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="section wrap" aria-labelledby="lebenslauf-title">
+      <section className="section wrap" aria-labelledby="projekte-title">
         <div className="section__head" data-calm="">
-          <Leuchtwort as="h2" id="lebenslauf-title">
-            {u.lebenslaufH2}
+          <Leuchtwort as="h2" id="projekte-title">
+            {u.projekteH2}
           </Leuchtwort>
+          <p className="lead">{t.start.projekteLead}</p>
         </div>
-        <ol className="timeline" data-calm="" data-anchor="">
-          {stationen.map((s, i) => (
-            <li key={s.titel} className={s.pruefen ? 'is-pruefen' : undefined}>
-              <p className="timeline__zeit">{s.zeit && s.zeit !== stationen[i - 1]?.zeit ? s.zeit : ''}</p>
-              <div className="timeline__body">
-                <h3>
-                  {s.titel}
-                  {s.ort ? <span className="timeline__ort">, {s.ort}</span> : null}
-                </h3>
-                <p>{s.text}</p>
-                {s.link ? (
-                  <ExternerLink href={s.link.href} neuerTab={t.ui.neuerTab}>
-                    {s.link.text}
-                  </ExternerLink>
-                ) : null}
-                {s.pruefen ? <p className="pruefen">{u.pruefenHinweis}</p> : null}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Projekte projekte={t.projekte} neuerTab={t.ui.neuerTab} websiteFolgt={t.start.websiteFolgt} vertraulich={t.projekteVertraulich} />
       </section>
 
       <section className="section wrap" aria-labelledby="themen-title">

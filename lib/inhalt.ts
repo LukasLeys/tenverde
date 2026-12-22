@@ -58,16 +58,6 @@ export type Arbeit = {
 
 export type Kriterium = { k: string; v: string };
 
-export type Station = {
-  zeit?: string;
-  titel: string;
-  ort?: string;
-  text: string;
-  link?: { href: string; text: string };
-  /** true: aus öffentlichem Profil übernommen und noch nicht von Lukas bestätigt. Wird live nicht gezeigt. */
-  pruefen?: boolean;
-};
-
 function mailto(betreff: string, text?: string) {
   const q = new URLSearchParams({ subject: betreff });
   if (text) q.set('body', text);
@@ -338,71 +328,7 @@ const de = {
     ],
     portraet: 'Lukas Leys, Gründer und Geschäftsführer der tenverde GmbH',
     superhost: 'Airbnb Superhost',
-    lebenslaufH2: 'Lebenslauf',
-    pruefenHinweis: 'Aus öffentlichem Profil übernommen, bitte bestätigen',
-    stationen: [
-      {
-        zeit: 'heute',
-        titel: 'tenverde GmbH',
-        ort: 'Innsbruck',
-        text: 'Gründer und Geschäftsführer. Software- und Beteiligungsgesellschaft für eigene Softwareprodukte, Startup-Beteiligungen und Immobilien.',
-      },
-      {
-        zeit: 'heute',
-        titel: 'neojuris.ai',
-        ort: 'Innsbruck',
-        text: 'Aufbau einer KI-Software für juristische Arbeit: Recherche, Entwürfe und Prüfung von Dokumenten.',
-        link: { href: 'https://neojuris.ai', text: 'neojuris.ai' },
-      },
-      {
-        zeit: 'heute',
-        titel: 'immobily.io',
-        text: 'Aufbau eines KI-Agenten für Immobilien in Österreich, für Eigentümer, Vermieter, Makler und Investoren.',
-        link: { href: 'https://immobily.io', text: 'immobily.io' },
-      },
-      {
-        zeit: 'heute',
-        titel: 'beamwerk.ai',
-        text: 'Aufbau von KI-Anwendungen, die Abläufe in Unternehmen automatisieren.',
-        link: { href: 'https://beamwerk.ai', text: 'beamwerk.ai' },
-      },
-      {
-        zeit: 'heute',
-        titel: 'Die Kryptologen',
-        ort: 'Wien',
-        text: 'Podcast über Bitcoin, Blockchain und Kryptoökonomie.',
-        link: { href: 'https://diekryptologen.com/', text: 'diekryptologen.com' },
-      },
-      {
-        zeit: 'seit 2020',
-        titel: 'kontractory',
-        ort: 'Wien',
-        text: 'Gründer und CEO eines Legal-Tech-Unternehmens.',
-        pruefen: true,
-      },
-      {
-        zeit: '2021 bis 2023',
-        titel: 'Podcast Krypto.Logisch',
-        text: 'Gastgeber eines Podcasts über Krypto.',
-        pruefen: true,
-      },
-      {
-        titel: 'Validvent',
-        text: 'Mitgründer. Beratung zu Krypto und Staking.',
-        pruefen: true,
-      },
-      {
-        zeit: '2018',
-        titel: 'Rechtsfux',
-        text: 'Gründer.',
-        pruefen: true,
-      },
-      {
-        titel: 'Ehrenamt',
-        text: 'Chainlink Community Advocate in Österreich. Co-Leitung einer NEOS-Arbeitsgruppe zur Kryptoökonomie.',
-        pruefen: true,
-      },
-    ] satisfies Station[],
+    projekteH2: 'Aktuelle Projekte',
     themenH2: 'Themen, die uns beschäftigen',
     themen: ['Recht und LegalTech', 'Künstliche Intelligenz', 'Immobilien', 'Kurzzeitvermietung', 'Krypto und Blockchain', 'Frühe Startups'],
     linkedin: 'Profil auf LinkedIn',
@@ -710,20 +636,7 @@ const en: Inhalt = {
     ],
     portraet: 'Lukas Leys, founder and managing director of tenverde GmbH',
     superhost: 'Airbnb Superhost',
-    lebenslaufH2: 'Résumé',
-    pruefenHinweis: 'Taken from a public profile, please confirm',
-    stationen: [
-      { ...de.ueber.stationen[0], zeit: 'today', text: 'Founder and managing director. Software and investment company for our own software products, startup stakes and real estate.' },
-      { ...de.ueber.stationen[1], zeit: 'today', text: 'Building AI software for legal work: research, drafting and document review.' },
-      { ...de.ueber.stationen[2], zeit: 'today', text: 'Building an AI agent for real estate in Austria, for owners, landlords, agents and investors.' },
-      { ...de.ueber.stationen[3], zeit: 'today', text: 'Building AI applications that automate workflows in companies.', },
-      { ...de.ueber.stationen[4], zeit: 'today', ort: 'Vienna', text: 'Podcast about bitcoin, blockchain and the crypto economy.' },
-      { ...de.ueber.stationen[5], zeit: 'since 2020', ort: 'Vienna', text: 'Founder and CEO of a legal tech company.' },
-      { ...de.ueber.stationen[6], zeit: '2021 to 2023', titel: 'Podcast Krypto.Logisch', text: 'Host of a podcast about crypto.' },
-      { ...de.ueber.stationen[7], text: 'Co-founder. Crypto and staking consultancy.' },
-      { ...de.ueber.stationen[8], text: 'Founder.' },
-      { ...de.ueber.stationen[9], titel: 'Volunteering', text: 'Chainlink Community Advocate in Austria. Co-lead of a NEOS working group on the crypto economy.' },
-    ],
+    projekteH2: 'Current projects',
     themenH2: 'Topics we work on',
     themen: ['Law and LegalTech', 'Artificial intelligence', 'Real estate', 'Short-term rentals', 'Crypto and blockchain', 'Early-stage startups'],
     linkedin: 'Profile on LinkedIn',
@@ -810,5 +723,3 @@ export function inhalt(sprache: Sprache): Inhalt {
   return INHALT[sprache];
 }
 
-/** Unbestätigte Lebenslaufstationen nur in der Vorschau zeigen (TENVERDE_VORSCHAU=1), nie live. */
-export const ZEIGE_UNBESTAETIGT = process.env.TENVERDE_VORSCHAU === '1';
