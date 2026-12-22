@@ -2,20 +2,37 @@ import { createElement, type ReactNode } from 'react';
 
 type Props = { as?: 'h1' | 'h2' | 'h3' | 'p'; id?: string; className?: string; children: string };
 
-/** Setzt jedes Wort als eigenes Element, damit das Unterholz es in Zeigernähe aufleuchten lässt. */
+/**
+ * Setzt jedes Wort als eigenes Element, damit das Unterholz es in Zeigernähe aufleuchten lässt.
+ * Enthält der Text Zeilenumbrüche (\n), wird jede Zeile ein eigener Block und bricht nicht weiter um.
+ */
 export function Leuchtwort({ as = 'h2', id, className, children }: Props) {
-  const teile: ReactNode[] = [];
-  children.split(/[ \t\n]+/).forEach((wort, i, alle) => {
-    const letztes = i === alle.length - 1;
-    teile.push(
-      <span key={i} className={letztes && as === 'h1' ? 'w w--trieb' : 'w'} style={{ ['--i' as string]: i }}>
-        {wort}
-        {letztes && as === 'h1' ? <Trieb /> : null}
-      </span>,
+  const zeilen = children.split('\n').map((z) => z.split(/[ \t]+/));
+  const anzahl = zeilen.flat().length;
+  let i = -1;
+  const inhalt = zeilen.map((worte, nr) => {
+    const teile: ReactNode[] = [];
+    worte.forEach((wort, n) => {
+      i++;
+      const trieb = i === anzahl - 1 && as === 'h1';
+      if (n) teile.push(' ');
+      teile.push(
+        <span key={i} className={trieb ? 'w w--trieb' : 'w'} style={{ ['--i' as string]: i }}>
+          {wort}
+          {trieb ? <Trieb /> : null}
+        </span>,
+      );
+    });
+    if (zeilen.length === 1) return teile;
+    // Das Leerzeichen am Zeilenende trennt die Wörter für Vorleseprogramme und beim Kopieren.
+    return (
+      <span key={`z${nr}`} className="zeile">
+        {teile}
+        {nr < zeilen.length - 1 ? ' ' : null}
+      </span>
     );
-    if (!letztes) teile.push(' ');
   });
-  return createElement(as, { id, className, 'data-lit': '' }, teile);
+  return createElement(as, { id, className, 'data-lit': '' }, inhalt);
 }
 
 /** Ein Trieb mit Knoten wächst aus dem letzten Buchstaben jeder Hauptüberschrift. */
