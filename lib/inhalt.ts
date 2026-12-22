@@ -146,7 +146,7 @@ const de = {
     ueberText:
       'Lukas Leys hat tenverde gegründet und führt die Gesellschaft. Wir bauen Software für uns und für Kunden, investieren in junge Firmen und kaufen Immobilien. Was wir aufbauen, wollen wir lange halten und in Ruhe wachsen lassen.',
     ueberCta: 'Mehr über uns',
-    kontaktH2: 'Schreiben Sie uns.',
+    kontaktH2: 'Kontaktieren Sie uns.',
   },
 
   projekte: [
@@ -410,7 +410,7 @@ const de = {
 
   kontakt: {
     titel: 'Kontakt',
-    h1: 'Schreiben Sie uns.',
+    h1: 'Kontaktieren Sie uns.',
     lead: 'Schreiben Sie uns über das Formular, per E-Mail, WhatsApp oder Telegram, oder fragen Sie Beamy, unseren KI-Assistenten. Sagen Sie kurz, worum es geht.',
     wege: [
       { titel: 'Startup', text: 'Pitch Deck, ein paar Sätze zu Team und Produkt, Stand der Runde.', cta: 'Pitch Deck senden', key: 'startups' },
@@ -554,7 +554,7 @@ const en: Inhalt = {
     ueberText:
       'Lukas Leys founded tenverde and runs the company. We build software for ourselves and for clients, invest in young businesses and buy real estate. What we build, we intend to hold for a long time and let grow at its own pace.',
     ueberCta: 'More about us',
-    kontaktH2: 'Write to us.',
+    kontaktH2: 'Contact us.',
   },
 
   projekte: [
@@ -731,7 +731,7 @@ const en: Inhalt = {
 
   kontakt: {
     titel: 'Contact',
-    h1: 'Write to us.',
+    h1: 'Contact us.',
     lead: 'Write to us using the form, by email, on WhatsApp or Telegram, or ask Beamy, our AI assistant. Tell us briefly what it is about.',
     wege: [
       { titel: 'Startup', text: 'Pitch deck, a few sentences on team and product, status of the round.', cta: 'Send pitch deck', key: 'startups' },
